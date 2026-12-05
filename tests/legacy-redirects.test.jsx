@@ -1,3 +1,4 @@
+import { existsSync, readFileSync } from 'node:fs';
 import { render, screen, cleanup } from '@testing-library/react';
 import { afterEach, describe, it, expect } from 'vitest';
 import App from '../src/App';
@@ -32,5 +33,30 @@ describe('client-side legacy redirect fallback', () => {
     window.history.pushState({}, '', '/ai-check');
     render(<App />);
     expect(await screen.findByText('Where could your organization be losing time and money?')).toBeInTheDocument();
+  });
+});
+
+describe('Cloudflare profile redirects', () => {
+  it('preserves all ten temporary homepage redirects and their campaign tags', () => {
+    const config = 'public/_redirects';
+    expect(existsSync(config)).toBe(true);
+    const rules = readFileSync(config, 'utf8').split(/\r?\n/).map(line => line.trim().split(/\s+/));
+    const sourceByAlias = {
+      tiktok: 'tiktok',
+      instagram: 'instagram',
+      ig: 'instagram',
+      youtube: 'youtube',
+      yt: 'youtube',
+      linkedin: 'linkedin',
+      li: 'linkedin',
+      facebook: 'facebook',
+      fb: 'facebook',
+      threads: 'threads',
+    };
+    for (const [alias, source] of Object.entries(sourceByAlias)) {
+      const path = `/${alias}`;
+      const url = `/?utm_source=${source}&utm_medium=bio&utm_campaign=profile`;
+      expect(rules.filter(([from]) => from === path), path).toEqual([[path, url, '302']]);
+    }
   });
 });

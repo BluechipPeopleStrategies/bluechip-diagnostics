@@ -1,0 +1,11 @@
+# Profile bio links retain their Squarespace tracking tags.
+/tiktok /?utm_source=tiktok&utm_medium=bio&utm_campaign=profile 302
+/instagram /?utm_source=instagram&utm_medium=bio&utm_campaign=profile 302
+/ig /?utm_source=instagram&utm_medium=bio&utm_campaign=profile 302
+/youtube /?utm_source=youtube&utm_medium=bio&utm_campaign=profile 302
+/yt /?utm_source=youtube&utm_medium=bio&utm_campaign=profile 302
+/linkedin /?utm_source=linkedin&utm_medium=bio&utm_campaign=profile 302
+/li /?utm_source=linkedin&utm_medium=bio&utm_campaign=profile 302
+/facebook /?utm_source=facebook&utm_medium=bio&utm_campaign=profile 302
+/fb /?utm_source=facebook&utm_medium=bio&utm_campaign=profile 302
+/threads /?utm_source=threads&utm_medium=bio&utm_campaign=profile 302
