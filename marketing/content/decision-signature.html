@@ -1,0 +1,342 @@
+<!-- ============================================================
+     BlueChip — The Decision Signature
+     Paste this entire block into a Squarespace CODE BLOCK on a
+     new page (e.g. /decision-signature). All styles are scoped
+     to #ds-app so they will not affect the rest of your site.
+     CTA opens the BlueChip chat widget (Clarity Call retired Oct 2026).
+     ============================================================ -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap');
+
+#ds-app{
+  --navy:#0A2540;
+  --blue:#092782;
+  --gold:#C9A961;
+  --gold-soft:#F0E7D2;
+  --bg:#E0E0DB;
+  --card:#FFFFFF;
+  --line:#CDCDC6;
+  --text:#1A1F26;
+  --muted:#5A6470;
+  --good:#3E6B4F;
+  --shadow:0 1px 2px rgba(10,37,64,.06),0 10px 34px rgba(10,37,64,.09);
+  --radius:8px;
+
+  font-family:'Roboto',sans-serif;
+  color:var(--text);
+  line-height:1.6;
+  max-width:760px;
+  margin:0 auto;
+  padding:8px 4px 40px;
+  -webkit-font-smoothing:antialiased;
+}
+#ds-app *{box-sizing:border-box;margin:0;padding:0}
+#ds-app .brand{display:flex;align-items:center;gap:10px;font-family:'Montserrat';font-weight:700;letter-spacing:.16em;font-size:11px;text-transform:uppercase;color:var(--muted)}
+#ds-app .brand .dot{width:9px;height:9px;background:var(--gold);border-radius:50%;display:inline-block}
+#ds-app .eyebrow{font-family:'Montserrat';font-weight:600;letter-spacing:.2em;text-transform:uppercase;font-size:11px;color:var(--gold);margin-top:26px}
+#ds-app h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(2.3rem,6.5vw,3.6rem);line-height:1.0;letter-spacing:0;margin:12px 0 0;color:var(--navy)}
+#ds-app h1 em{font-style:italic;color:var(--gold)}
+#ds-app .lede{font-size:1.05rem;color:var(--muted);max-width:54ch;margin-top:18px}
+#ds-app .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+#ds-app .screen{animation:dsfade .5s ease both}
+@keyframes dsfade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#ds-app .hidden{display:none}
+
+#ds-app .pick-label{font-family:'Montserrat';font-weight:600;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:36px 0 14px}
+#ds-app .picker{display:flex;flex-direction:column;gap:10px}
+#ds-app .opt{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);cursor:pointer;transition:.18s;text-align:left;font:inherit;color:inherit;width:100%}
+#ds-app .opt:hover{border-color:var(--navy);transform:translateY(-1px);box-shadow:var(--shadow)}
+#ds-app .opt.sel{border-color:var(--navy);background:linear-gradient(0deg,rgba(10,37,64,.04),rgba(10,37,64,.04)),var(--card);box-shadow:var(--shadow)}
+#ds-app .opt .tick{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:0 0 auto;display:grid;place-items:center;transition:.18s}
+#ds-app .opt.sel .tick{border-color:var(--navy);background:var(--navy)}
+#ds-app .opt.sel .tick:after{content:"";width:7px;height:7px;border-radius:50%;background:#fff}
+#ds-app .opt .ot{font-weight:600;font-size:1rem;color:var(--navy)}
+#ds-app .opt .od{font-size:.85rem;color:var(--muted)}
+
+#ds-app .btn{font-family:'Montserrat';font-weight:600;font-size:.92rem;letter-spacing:.02em;border:1px solid var(--navy);border-radius:999px;padding:14px 28px;cursor:pointer;transition:.18s;display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+#ds-app .btn-primary{background:var(--navy);color:#fff}
+#ds-app .btn-primary:hover{background:var(--blue);border-color:var(--blue);transform:translateY(-1px)}
+#ds-app .btn-primary:disabled{background:#AEB6BF;border-color:#AEB6BF;cursor:not-allowed;transform:none}
+#ds-app .btn-ghost{background:#F7F7F5;color:var(--navy)}
+#ds-app .btn-ghost:hover{border-color:var(--navy)}
+#ds-app .btn-row{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+#ds-app .micro{font-size:.8rem;color:var(--muted)}
+
+#ds-app .qhead{position:sticky;top:0;background:rgba(224,224,219,.94);backdrop-filter:blur(8px);padding:14px 0 12px;z-index:5;border-bottom:1px solid var(--line)}
+#ds-app .progress{height:6px;background:var(--gold-soft);border-radius:99px;overflow:hidden;margin-top:10px}
+#ds-app .bar{height:100%;width:0;background:var(--gold);border-radius:99px;transition:width .35s ease}
+#ds-app .scale-key{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);margin-top:9px}
+#ds-app .qlist{margin-top:24px;display:flex;flex-direction:column;gap:14px}
+#ds-app .q{padding:18px 18px 16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);transition:.18s}
+#ds-app .q.done{border-color:rgba(62,107,79,.45)}
+#ds-app .q .qt{font-size:1rem;font-weight:500;margin-bottom:14px;color:var(--navy)}
+#ds-app .likert{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+#ds-app .lk{position:relative}
+#ds-app .lk input{position:absolute;opacity:0;inset:0;cursor:pointer}
+#ds-app .lk span{display:grid;place-items:center;padding:10px 4px;border:1px solid var(--line);border-radius:6px;font-family:'Montserrat';font-size:.78rem;font-weight:600;color:var(--muted);text-align:center;line-height:1.2;transition:.14s;min-height:52px}
+#ds-app .lk input:hover+span{border-color:var(--navy)}
+#ds-app .lk input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
+
+#ds-app .sig-tag{display:inline-flex;align-items:center;gap:8px;font-family:'Montserrat';font-size:.74rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+#ds-app .sig-name{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(2.2rem,6.5vw,3.2rem);line-height:1.02;margin:10px 0 6px;color:var(--navy)}
+#ds-app .sig-essence{font-size:1.05rem;color:var(--muted);max-width:56ch}
+#ds-app .block{padding:26px 24px;border-top:1px solid var(--line)}
+#ds-app .block:first-child{border-top:none}
+#ds-app .block h3{font-family:'Montserrat';font-weight:700;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+#ds-app .block p{font-size:1rem;color:var(--text)}
+#ds-app .profile{display:flex;flex-direction:column;gap:13px;margin-top:4px}
+#ds-app .row{display:grid;grid-template-columns:108px 1fr 38px;align-items:center;gap:12px}
+#ds-app .row .nm{font-family:'Montserrat';font-size:.84rem;font-weight:600;color:var(--navy)}
+#ds-app .row .track{height:12px;background:var(--bg);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+#ds-app .row .fill{height:100%;width:0;background:var(--blue);border-radius:99px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+#ds-app .row.top .fill{background:var(--gold)}
+#ds-app .row.top .nm{color:var(--gold)}
+#ds-app .row .val{font-family:'Montserrat';font-size:.8rem;font-weight:600;color:var(--muted);text-align:right}
+#ds-app .gap-box{background:var(--gold-soft);border:1px solid #E2D4B0;border-radius:var(--radius);padding:22px}
+#ds-app .gap-box .g-lead{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.4rem;line-height:1.3;color:var(--navy)}
+#ds-app .cta{background:var(--navy);border-radius:var(--radius);padding:32px 26px;color:#fff;text-align:center}
+#ds-app .cta h3{color:rgba(255,255,255,.7)}
+#ds-app .cta p{color:#fff;font-size:1.08rem;max-width:48ch;margin:0 auto}
+#ds-app .cta .btn-primary{background:var(--gold);border-color:var(--gold);color:var(--navy);margin-top:18px}
+#ds-app .cta .btn-primary:hover{background:#D8BC76;border-color:#D8BC76}
+#ds-app .signoff{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.15rem;color:rgba(255,255,255,.85);margin-top:18px;max-width:52ch;margin-left:auto;margin-right:auto}
+#ds-app .foot{margin-top:32px;font-size:.76rem;color:var(--muted);line-height:1.6}
+#ds-app .foot a{color:var(--navy)}
+#ds-app .restart{margin-top:22px}
+@media(min-width:560px){#ds-app .row{grid-template-columns:120px 1fr 42px}}
+</style>
+
+<div id="ds-app">
+
+  <!-- INTRO -->
+  <section id="dsIntro" class="screen">
+    <div class="brand"><span class="dot"></span> BlueChip People Strategies</div>
+    <p class="eyebrow">The Decision Signature</p>
+    <h1>How you decide is <em>how your people perform.</em></h1>
+    <p class="lede">Twenty-five questions, about four minutes. You will get a validated read on your decision-making style and, more useful, the one gap it tends to create in the people you lead.</p>
+
+    <p class="pick-label">First, which fits you best?</p>
+    <div class="picker" id="dsPicker">
+      <button class="opt" data-aud="public"><span class="tick"></span><span><span class="ot">Public sector or post-secondary</span><br><span class="od">You lead in a municipality, agency, or institution</span></span></button>
+      <button class="opt" data-aud="founder"><span class="tick"></span><span><span class="ot">Founder or small business owner</span><br><span class="od">You have promoted your first managers from the team</span></span></button>
+      <button class="opt" data-aud="hr"><span class="tick"></span><span><span class="ot">HR or people leader</span><br><span class="od">You are accountable for how supervisors perform</span></span></button>
+    </div>
+
+    <div class="btn-row">
+      <button id="dsStart" class="btn btn-primary" disabled="">Start the assessment</button>
+      <span class="micro">No email required, and your answers stay on your device.</span>
+    </div>
+  </section>
+
+  <!-- QUESTIONS -->
+  <section id="dsQuiz" class="screen hidden">
+    <div class="qhead">
+      <div class="brand"><span class="dot"></span> The Decision Signature</div>
+      <div class="progress"><div class="bar" id="dsBar"></div></div>
+      <div class="scale-key"><span id="dsCount">0 of 25</span><span>Strongly disagree &nbsp;→&nbsp; Strongly agree</span></div>
+    </div>
+    <div class="qlist" id="dsQlist"></div>
+    <div class="btn-row">
+      <button id="dsSee" class="btn btn-primary" disabled="">See your profile</button>
+      <span class="micro" id="dsRemaining">Answer all 25 to continue.</span>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="dsResults" class="screen hidden">
+    <div class="brand"><span class="dot"></span> Your Decision Signature</div>
+    <div class="card" style="margin-top:20px;overflow:hidden">
+      <div class="block">
+        <span class="sig-tag" id="dsSigTag">● Your strongest tendency</span>
+        <div class="sig-name" id="dsSigName">—</div>
+        <p class="sig-essence" id="dsSigEssence">—</p>
+      </div>
+      <div class="block">
+        <h3>Your five styles, read together</h3>
+        <div class="profile" id="dsProfile"></div>
+        <p class="micro" id="dsCloseNote" style="margin-top:16px"></p>
+      </div>
+      <div class="block"><h3>What you bring</h3><p id="dsStrength">—</p></div>
+      <div class="block"><h3>The watch-out</h3><p id="dsRisk">—</p></div>
+      <div class="block">
+        <h3>The gap worth a conversation</h3>
+        <div class="gap-box"><p class="g-lead" id="dsGap">—</p></div>
+        <p id="dsLens" style="margin-top:16px">—</p>
+      </div>
+      <div class="cta">
+        <h3>What this means is the part worth talking about</h3>
+        <p id="dsCtaCopy">The score is the easy part. What it means for the people you lead is the conversation.</p>
+        <a id="dsCtaBtn" class="btn btn-primary" href="#chat" data-bcw-open="">Start the conversation</a>
+        <p class="signoff" id="dsSignoff">—</p>
+      </div>
+    </div>
+    <p class="foot" id="dsFoot"></p>
+    <button class="btn btn-ghost restart" onclick="dsReset()">Start over</button>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  var ITEMS=[
+    {id:1,d:'rational',t:'I plan my important decisions carefully.'},
+    {id:2,d:'rational',t:'I double-check my information sources to be sure I have the right facts before making decisions.'},
+    {id:3,d:'rational',t:'I make decisions in a logical and systematic way.'},
+    {id:4,d:'rational',t:'My decision making requires careful thought.'},
+    {id:5,d:'rational',t:'When making a decision, I consider various options in terms of a specific goal.'},
+    {id:6,d:'intuitive',t:'When making decisions, I rely upon my instincts.'},
+    {id:7,d:'intuitive',t:'When I make decisions, I tend to rely on my intuition.'},
+    {id:8,d:'intuitive',t:'I generally make decisions which feel right to me.'},
+    {id:9,d:'intuitive',t:'When I make a decision, it is more important for me to feel the decision is right than to have a rational reason for it.'},
+    {id:10,d:'intuitive',t:'When I make a decision, I trust my inner feelings and reactions.'},
+    {id:11,d:'dependent',t:'I often need the assistance of other people when making important decisions.'},
+    {id:12,d:'dependent',t:'I rarely make important decisions without consulting other people.'},
+    {id:13,d:'dependent',t:'If I have the support of others, it is easier for me to make important decisions.'},
+    {id:14,d:'dependent',t:'I use the advice of other people in making my important decisions.'},
+    {id:15,d:'dependent',t:'I like to have someone to steer me in the right direction when I am faced with important decisions.'},
+    {id:16,d:'avoidant',t:'I avoid making important decisions until the pressure is on.'},
+    {id:17,d:'avoidant',t:'I postpone decision making whenever possible.'},
+    {id:18,d:'avoidant',t:'I often procrastinate when it comes to making important decisions.'},
+    {id:19,d:'avoidant',t:'I generally make important decisions at the last minute.'},
+    {id:20,d:'avoidant',t:'I put off making many decisions because thinking about them makes me uneasy.'},
+    {id:21,d:'spontaneous',t:'I generally make snap decisions.'},
+    {id:22,d:'spontaneous',t:'I often make decisions on the spur of the moment.'},
+    {id:23,d:'spontaneous',t:'I make quick decisions.'},
+    {id:24,d:'spontaneous',t:'I often make impulsive decisions.'},
+    {id:25,d:'spontaneous',t:'When making decisions, I do what seems natural at the moment.'}
+  ];
+  var DIMS=['rational','intuitive','dependent','avoidant','spontaneous'];
+  var LBL={rational:'Rational',intuitive:'Intuitive',dependent:'Dependent',avoidant:'Avoidant',spontaneous:'Spontaneous'};
+  var SCALE=['Strongly disagree','Disagree','Neither','Agree','Strongly agree'];
+
+  var SIG={
+    rational:{name:'The Architect',essence:'You decide by building the case. Structure, evidence, and a clear line from option to goal.',
+      strength:'You bring rigor that holds up under scrutiny. Your decisions are defensible, documented, and rarely reckless. People trust that you have done the work.',
+      risk:'Rigor has a speed limit. The risk is that careful tips into slow, that you become the bottleneck every call routes through, and that the standard you set is one only you can meet.',
+      gap:'The gap is between the quality of your thinking and the speed your team needs you to decide.',
+      lens:{public:'In a public-sector setting your rigor is an asset under audit. The watch-out is whether your supervisors learn to decide on their own, or learn to wait for you.',
+        founder:'In a founder-led business your analysis carried the early calls. The watch-out is whether the managers you promoted are building their own judgment, or quietly deferring every decision back to you.',
+        hr:'Across a supervisor population your standard for evidence is the bar. The watch-out is whether supervisors can clear it without you, or whether good decisions stall waiting for sign-off.'}},
+    intuitive:{name:'The Read',essence:'You decide by reading the situation. Fast pattern recognition, a feel for people, and a trust in your own signal.',
+      strength:'You see things others need a spreadsheet to catch, and you move on them. In ambiguous moments your instinct is often right and almost always quick.',
+      risk:'Instinct is hard to hand over. "It felt right" does not transfer to the people you lead, and it does not hold up well when someone asks you to show your work.',
+      gap:'The gap is between what you can sense and what you can teach the people around you to do.',
+      lens:{public:'In a public-sector setting, a call you cannot explain is a call you cannot defend. The watch-out is turning your read into reasoning others can follow.',
+        founder:'In a founder-led business your gut is the product, until you need ten managers to have it too. The watch-out is that you cannot clone instinct into the people you promoted.',
+        hr:'Your instinct is effective and almost impossible to coach. The watch-out is building a way for supervisors to reach good calls without your read in the room.'}},
+    dependent:{name:'The Convener',essence:'You decide by bringing people in. You gather input, build agreement, and rarely commit alone.',
+      strength:'You build buy-in before you need it, surface blind spots others miss, and make people feel like owners of the outcome. Decisions you make tend to stick.',
+      risk:'Consultation can blur into diffusion. When everyone weighed in, no one quite owns it, and under time pressure the habit of checking first can read as indecision.',
+      gap:'The gap is between the buy-in you build and the clear ownership a decision needs to actually move.',
+      lens:{public:'In a public-sector setting, inclusive process is a genuine strength and a genuine slowdown. The watch-out is where consultation ends and accountability begins.',
+        founder:'In a founder-led business, asking around works until speed matters. The watch-out is whether your managers can own a call, or whether they have learned to wait for consensus.',
+        hr:'Your collaborative instinct models good process. The watch-out is whether supervisors hold clear ownership, or whether decisions dissolve into the group.'}},
+    avoidant:{name:'The Deferrer',essence:'You decide by waiting. You hold off, let things develop, and rarely commit before you have to.',
+      strength:'You almost never make a rash call, and you resist committing before the picture is clear. In a world of premature decisions, that restraint has real value.',
+      risk:'The cost is timing. Decisions postponed do not disappear, they get made at the last minute under pressure, which is exactly when quality drops and the people downstream feel the strain.',
+      gap:'The gap is between the decisions you are putting off and the cost of making them late.',
+      lens:{public:'In a public-sector setting, a deferred decision becomes someone else\u2019s emergency. The watch-out is the pattern of resolving things at the deadline rather than ahead of it.',
+        founder:'In a founder-led business, the calls you avoid land on the managers you promoted, usually with no time left. The watch-out is what your delay costs the people below you.',
+        hr:'This is the pattern most worth a closer look across a supervisor population. The watch-out is decisions made under last-minute pressure, and the performance cost that follows.'}},
+    spontaneous:{name:'The Mover',essence:'You decide fast and in the moment. Bias to action, momentum, and a low tolerance for sitting on things.',
+      strength:'You unstick teams. While others deliberate, you move, and that momentum is often worth more than a marginally better answer that arrives too late.',
+      risk:'Speed has a tail. Snap calls create rework, send mixed signals, and leave the people around you cleaning up or guessing what the standard actually is.',
+      gap:'The gap is between the speed you bring and the consistency your team can count on.',
+      lens:{public:'In a public-sector setting, fast and consistent are not the same thing. The watch-out is whether your pace leaves a trail others can follow and rely on.',
+        founder:'In a founder-led business your speed set the tempo. The watch-out is whether the managers you promoted can predict your standard, or are always guessing at it.',
+        hr:'Your bias to action is a real asset. The watch-out is the rework and mixed signals it creates for the supervisors who have to operate inside your pace.'}}
+  };
+
+  var AUD={
+    public:{cta:'You just saw your own decision signature. The more useful version of this looks at the supervisors across your organization, where the gaps actually cost you.',btn:'Start the conversation',signoff:'We help fix how supervisors perform.'},
+    founder:{cta:'You just saw your own decision signature. The version that changes things looks at the first-time managers you promoted, and the gap between how you decide and how they do.',btn:'Start the conversation',signoff:'We help fix how supervisors perform.'},
+    hr:{cta:'You just saw your own decision signature. The version worth your time runs across your supervisor population and shows you the patterns, backed by data not guesswork.',btn:'Start the conversation',signoff:'We help fix how supervisors perform.'}
+  };
+
+  var audience=null, answers={};
+  var $=function(id){return document.getElementById(id);};
+
+  $('dsPicker').querySelectorAll('.opt').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      $('dsPicker').querySelectorAll('.opt').forEach(function(b){b.classList.remove('sel');});
+      btn.classList.add('sel'); audience=btn.dataset.aud; $('dsStart').disabled=false;
+    });
+  });
+
+  $('dsStart').addEventListener('click',function(){
+    $('dsIntro').classList.add('hidden'); $('dsQuiz').classList.remove('hidden'); buildQuiz();
+    $('ds-app').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+
+  function buildQuiz(){
+    var list=$('dsQlist'); list.innerHTML='';
+    ITEMS.forEach(function(it,idx){
+      var q=document.createElement('div'); q.className='q'; q.id='dsq'+it.id;
+      var opts='';
+      for(var v=1;v<=5;v++){opts+='<label class="lk"><input type="radio" name="dsi'+it.id+'" value="'+v+'"><span>'+v+'<br><small style="font-weight:500;font-size:.6rem;opacity:.8">'+SCALE[v-1]+'</small></span></label>';}
+      q.innerHTML='<div class="qt">'+(idx+1)+'. '+it.t+'</div><div class="likert">'+opts+'</div>';
+      list.appendChild(q);
+    });
+    list.addEventListener('change',function(e){
+      if(e.target.name && e.target.name.indexOf('dsi')===0){
+        var id=+e.target.name.slice(3); answers[id]=+e.target.value;
+        $('dsq'+id).classList.add('done'); updateProgress();
+      }
+    });
+  }
+  function updateProgress(){
+    var n=Object.keys(answers).length;
+    $('dsBar').style.width=(n/25*100)+'%'; $('dsCount').textContent=n+' of 25';
+    if(n===25){$('dsSee').disabled=false; $('dsRemaining').textContent='All set. See your profile.';}
+    else{$('dsSee').disabled=true; $('dsRemaining').textContent=(25-n)+' to go.';}
+  }
+
+  $('dsSee').addEventListener('click',function(){
+    $('dsQuiz').classList.add('hidden'); $('dsResults').classList.remove('hidden'); render();
+    $('ds-app').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+
+  function render(){
+    var means={};
+    DIMS.forEach(function(d){
+      var vals=ITEMS.filter(function(i){return i.d===d;}).map(function(i){return answers[i.id];});
+      means[d]=vals.reduce(function(a,b){return a+b;},0)/vals.length;
+    });
+    var ranked=DIMS.slice().sort(function(a,b){return means[b]-means[a];});
+    var top=ranked[0], s=SIG[top], a=AUD[audience];
+
+    $('dsSigName').textContent=s.name; $('dsSigEssence').textContent=s.essence;
+    $('dsStrength').textContent=s.strength; $('dsRisk').textContent=s.risk;
+    $('dsGap').textContent=s.gap; $('dsLens').textContent=s.lens[audience];
+    $('dsCtaCopy').textContent=a.cta; $('dsCtaBtn').textContent=a.btn;
+    var seg={public:'Public sector / post-secondary',founder:'Founder / small business',hr:'HR leader'}[audience];
+    var note='Decision Signature: '+s.name+' | Segment: '+seg;
+
+    $('dsSignoff').textContent='\u201C'+a.signoff+'\u201D';
+
+    var prof=$('dsProfile'); prof.innerHTML='';
+    ranked.forEach(function(d){
+      var pct=(means[d]/5*100);
+      var row=document.createElement('div'); row.className='row'+(d===top?' top':'');
+      row.innerHTML='<div class="nm">'+LBL[d]+'</div><div class="track"><div class="fill"></div></div><div class="val">'+means[d].toFixed(1)+'</div>';
+      prof.appendChild(row);
+      (function(r){requestAnimationFrame(function(){setTimeout(function(){r.querySelector('.fill').style.width=pct+'%';},60);});})(row);
+    });
+
+    var note=$('dsCloseNote');
+    note.textContent=(means[ranked[0]]-means[ranked[1]]<=0.3)
+      ? 'Your profile is nearly as strong on '+LBL[ranked[1]]+' as on '+LBL[ranked[0]]+'. Read them together: a blended style is its own pattern, and worth unpacking in person.'
+      : '';
+
+    $('dsFoot').innerHTML='Scores are based on the General Decision-Making Style scale (Scott, S. G., &amp; Bruce, R. A., 1995, <em>Educational and Psychological Measurement</em>, 55, 818&ndash;831), used and adapted under a <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> license. The five style scores are validated. The named signature is an interpretive lens BlueChip applies for development conversations, not a clinical type or a selection instrument, and no normative benchmarking is implied.';
+  }
+
+  window.dsReset=function(){
+    answers={}; audience=null;
+    $('dsResults').classList.add('hidden'); $('dsQuiz').classList.add('hidden'); $('dsIntro').classList.remove('hidden');
+    $('dsStart').disabled=true; $('dsPicker').querySelectorAll('.opt').forEach(function(b){b.classList.remove('sel');});
+    $('dsBar').style.width='0'; $('dsCount').textContent='0 of 25';
+    $('ds-app').scrollIntoView({behavior:'smooth',block:'start'});
+  };
+})();
+</script>

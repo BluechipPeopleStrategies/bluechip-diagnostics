@@ -1,0 +1,84 @@
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { JSDOM } from 'jsdom';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+
+const checkSite = 'https://check.bluechip-people-strategies.com';
+const output = mkdtempSync(join(tmpdir(), 'bluechip-marketing-'));
+const read = (path) => readFileSync(join(output, path), 'utf8');
+const page = (name) => new JSDOM(read(name + '.html')).window.document;
+
+beforeAll(() => {
+  execFileSync(process.execPath, ['scripts/build-marketing.mjs', output], { stdio: 'pipe' });
+});
+afterAll(() => rmSync(output, { recursive: true, force: true }));
+
+describe('Cloudflare marketing build', () => {
+  it('puts leadership first and keeps published homepage anchors and offers', () => {
+    const home = page('index');
+    const start = [...home.querySelectorAll('.srow')].map((row) => row.getAttribute('href'));
+    expect(home.querySelector('h1').textContent).toMatch(/Stronger leaders\.\s*Clearer people decisions\./);
+    expect(start).toEqual(['/leadership', '/embedded-hr-retainers', '/governance-evaluations', '#practical-ai']);
+    for (const id of ['how', 'also', 'practical-ai', 'offerDlg']) expect(home.getElementById(id)).toBeTruthy();
+    expect(home.querySelector('#practical-ai a').href).toBe(checkSite + '/ai-opportunity-check');
+    expect(home.querySelector('.bc-mobile-nav summary').textContent).toBe('Menu');
+  });
+
+  it('includes the missing service and policy pages as readable HTML', () => {
+    for (const name of ['leadership', 'leadership-cohort', 'workplace-investigations', 'org-architecture', 'refund-policy']) {
+      const doc = page(name);
+      expect(doc.querySelector('h1').textContent.trim().length, name).toBeGreaterThan(8);
+      expect(doc.querySelector('link[rel=canonical]').href).toBe('https://www.bluechip-people-strategies.com/' + name);
+    }
+  });
+
+  it('publishes a click-through destination even when bridge scripts are disabled', () => {
+    const destinations = {
+      'li-handoff': checkSite + '/ai-handoff-plan',
+      'li-pulse': checkSite + '/ai-opportunity-check',
+      'li-updates': 'https://stats.sender.net/forms/b68O7R/view',
+      'li-ai-at-work': 'https://www.tiktok.com/@aiatwork.bcps',
+    };
+    for (const [slug, destination] of Object.entries(destinations)) {
+      const doc = page(slug);
+      const link = new URL(doc.querySelector('[data-marketing-bridge]').href);
+      expect(link.origin + link.pathname).toBe(destination);
+      expect(link.searchParams.get('utm_source')).toBe('linkedin');
+      expect(link.searchParams.get('utm_medium')).toBe('bio');
+      expect(link.searchParams.get('utm_campaign')).toBe('profile');
+      expect(link.searchParams.get('utm_content')).toMatch(/^thomas-featured-/);
+      expect(doc.querySelector('meta[name=robots]').content).toBe('noindex');
+      expect(read('sitemap.xml')).not.toContain('/' + slug);
+    }
+  });
+
+  it('links every published local page and asset and keeps lead intake on Vercel', () => {
+    const paths = new Set(readdirSync(output));
+    const assets = new Set(readdirSync(join(output, 'marketing-assets')));
+    const redirects = new Set(read('_redirects').split('\n').filter((line) => line.startsWith('/')).map((line) => line.split(' ')[0]));
+    for (const file of [...paths].filter((name) => name.endsWith('.html'))) {
+      const source = read(file);
+      const { window } = new JSDOM(source);
+      for (const element of window.document.querySelectorAll('a[href^="/"], img[src^="/"]')) {
+        const url = new URL(element.getAttribute('href') || element.getAttribute('src'), 'https://www.bluechip-people-strategies.com');
+        const route = url.pathname === '/' ? 'index' : url.pathname.slice(1);
+        if (route.startsWith('marketing-assets/')) {
+          expect(assets.has(route.split('/')[1]), url.pathname).toBe(true);
+        } else {
+          expect(paths.has(route + '.html') || redirects.has(url.pathname), file + ' ' + url.pathname).toBe(true);
+        }
+      }
+      window.close();
+    }
+    expect(read('contact.html')).toContain(checkSite + '/api/lead');
+    expect(read('contact.html')).toContain("location.href = '/contact-thanks'");
+    expect(page('contact-thanks').querySelector('h1').textContent).toBe('Message sent.');
+    expect(page('contact-thanks').querySelector('meta[name=robots]').content).toBe('noindex');
+    expect(read('sitemap.xml')).not.toContain('/contact-thanks');
+    expect(read('_redirects')).toContain('/org-pulse/result/* ' + checkSite + '/org-pulse/result/:splat 302');
+    expect(read('_redirects')).toContain('/yt /?utm_source=youtube&utm_medium=bio&utm_campaign=profile 302');
+    expect(read('404.html')).toContain('Page not found');
+  });
+});
