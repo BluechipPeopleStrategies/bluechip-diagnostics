@@ -43,6 +43,15 @@ describe('Cloudflare marketing build', () => {
     expect(faq.querySelector('a[href="/governance-eval-readiness"]')).toBeTruthy();
   });
 
+  it('keeps the links in Terms on the current site', () => {
+    const links = [...page('terms').querySelectorAll('main a[href]')];
+    const policyLinks = links
+      .filter((link) => ['Privacy Policy', 'Refund Policy'].includes(link.textContent.trim()))
+      .map((link) => link.getAttribute('href'));
+
+    expect(policyLinks.sort()).toEqual(['/privacy', '/refund-policy', '/refund-policy']);
+  });
+
   it('publishes a click-through destination even when bridge scripts are disabled', () => {
     const destinations = {
       'li-handoff': checkSite + '/ai-handoff-plan',
