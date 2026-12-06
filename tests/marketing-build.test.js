@@ -72,6 +72,34 @@ describe('Cloudflare marketing build', () => {
     }
   });
 
+  it('sends the visitor email as the contact and notification reply address', () => {
+    const doc = new JSDOM(read('contact.html'), { runScripts: 'outside-only' });
+    try {
+      const { window } = doc;
+      const requests = [];
+      window.fetch = (url, options) => {
+        requests.push({ url, body: JSON.parse(options.body) });
+        return Promise.resolve({ ok: false });
+      };
+      const script = [...window.document.scripts].find((entry) => entry.text.includes(checkSite + '/api/lead'));
+      window.eval(script.text);
+      const form = window.document.querySelector('.bc-contact-form');
+      const address = 'preview-qa@example.invalid';
+      form.elements.name.value = 'Private QA';
+      form.elements.email.value = address;
+      form.elements.message.value = 'Synthetic launch test';
+      form.requestSubmit();
+
+      expect(requests).toHaveLength(1);
+      expect(requests[0]).toMatchObject({
+        url: checkSite + '/api/lead',
+        body: { contact: address, email: address, consent: false, source: 'contact form' },
+      });
+    } finally {
+      doc.window.close();
+    }
+  });
+
   it('links every published local page and asset and keeps lead intake on Vercel', () => {
     const paths = new Set(readdirSync(output));
     const assets = new Set(readdirSync(join(output, 'marketing-assets')));

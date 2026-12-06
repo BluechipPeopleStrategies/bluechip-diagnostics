@@ -334,6 +334,7 @@ body{background:#081426!important}
     // The thank-you page follows a successful send only (Formspree retired Oct 9, 2026).
     var topic = fd.get('topic') || '';
     var org = fd.get('organization') || '';
+    var email = fd.get('email') || '';
     var msg = fd.get('message') || '';
     var need = (topic ? topic + ': ' : '') + msg + (org ? ' (Org: ' + org + ')' : '');
     fetch('https://check.bluechip-people-strategies.com/api/lead', {
@@ -341,7 +342,8 @@ body{background:#081426!important}
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         name: fd.get('name') || '',
-        contact: fd.get('email') || '',
+        contact: email,
+        email: email,
         need: need,
         consent: false,
         source: 'contact form',
