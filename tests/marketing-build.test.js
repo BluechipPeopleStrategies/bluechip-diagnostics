@@ -34,6 +34,15 @@ describe('Cloudflare marketing build', () => {
     }
   });
 
+  it('keeps Decision Signature out of the marketing candidate', () => {
+    expect(readdirSync(output)).not.toContain('decision-signature.html');
+    expect(read('sitemap.xml')).not.toContain('/decision-signature');
+    expect(read('_redirects')).not.toContain('/decision-signature');
+    const faq = page('faq');
+    expect(faq.body.textContent).not.toMatch(/decision signature/i);
+    expect(faq.querySelector('a[href="/governance-eval-readiness"]')).toBeTruthy();
+  });
+
   it('publishes a click-through destination even when bridge scripts are disabled', () => {
     const destinations = {
       'li-handoff': checkSite + '/ai-handoff-plan',
