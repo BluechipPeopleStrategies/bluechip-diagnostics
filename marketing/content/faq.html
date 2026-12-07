@@ -286,13 +286,6 @@ body{background:#081426!important}
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where do I start?", "acceptedAnswer": {"@type": "Answer", "text": "Start with the free AI Pulse: about 4 minutes, no email. For leadership, tell us what's prompting it and we'll suggest a size."}}, {"@type": "Question", "name": "Are there other free checks?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The Governance Health Check is free for boards and councils."}}, {"@type": "Question", "name": "Not sure we're the right fit?", "acceptedAnswer": {"@type": "Answer", "text": "Ask. If someone else fits better, we'll tell you and point you to them."}}, {"@type": "Question", "name": "What happens when I get in touch?", "acceptedAnswer": {"@type": "Answer", "text": "You'll hear back within two business days. We talk it through, and if you go ahead, the scope, timing and fee go in writing first."}}, {"@type": "Question", "name": "Is it safe to put our information into AI tools?", "acceptedAnswer": {"@type": "Answer", "text": "We only set things up in tools your organization already allows, and your AI plan says what should and shouldn't go into each one."}}, {"@type": "Question", "name": "Will AI replace people on our team?", "acceptedAnswer": {"@type": "Answer", "text": "Your AI plan looks for time your organization can redirect, not people to cut."}}, {"@type": "Question", "name": "How much of our team's time does the AI Handoff Plan take?", "acceptedAnswer": {"@type": "Answer", "text": "About two hours each for one or two people who do the work: 60-minute discovery, 45-minute findings and a 15-minute check-in. You join the findings call; if you are one of those participants, it is already included in your two hours."}}, {"@type": "Question", "name": "We're a public body. Can we pay by purchase order?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We book the discovery session once your purchase order is issued, and you pay on your normal terms."}}, {"@type": "Question", "name": "Do we have to sign up for ongoing help?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your AI plan is yours to put in place yourself or with another provider. If you'd like our help, we scope it to what you need."}}, {"@type": "Question", "name": "What's the smallest way to start?", "acceptedAnswer": {"@type": "Answer", "text": "Start with a half-day team session or a short assessment. Cohorts and more are on the leadership page."}}, {"@type": "Question", "name": "Can one organization run its own Leadership Cohort?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A cohort is usually up to 15 senior leaders at a similar level. If you only have a few, a regional cohort can pool neighbouring organizations."}}, {"@type": "Question", "name": "Are assessment results confidential?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Individual reports go to the person, team reports to the team, and how results are used is agreed up front."}}, {"@type": "Question", "name": "Who sees a governance evaluation report?", "acceptedAnswer": {"@type": "Answer", "text": "The chair and the leader being evaluated. The full council or board reviews it in closed session, and we don't share it further."}}, {"@type": "Question", "name": "Can you investigate a complaint about a senior leader?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, independently. If we're already your HR partner, we refer it to another independent investigator, and we agree the route with you up front."}}, {"@type": "Question", "name": "Do you handle payroll, benefits or compliance?", "acceptedAnswer": {"@type": "Answer", "text": "We focus on people decisions and practical AI. For payroll, benefits or compliance, we'll point you to a specialist."}}, {"@type": "Question", "name": "Where do you work?", "acceptedAnswer": {"@type": "Answer", "text": "We're based in Edmonton and work across Canada and the United States, in person and virtually. Any travel is listed separately in your proposal."}}, {"@type": "Question", "name": "Why aren't prices published?", "acceptedAnswer": {"@type": "Answer", "text": "Most work depends on scope, so we agree on the investment with you once we understand what you need. The current one-time investment for the AI Handoff Plan is C$795. Pricing for future bookings may change at BlueChip's sole discretion. Your fee is confirmed before you book."}}, {"@type": "Question", "name": "How soon can you start?", "acceptedAnswer": {"@type": "Answer", "text": "Assessments usually within one to two weeks, governance evaluations six to eight weeks out. A Leadership Cohort starts on a date agreed with you, with the length set to fit your leaders."}}]}</script>
 <script>
-/* Which FAQ questions people open (GA4 bc_faq_open; the header injection mirrors bc_* events to PostHog). No personal data. */
-(function(){ document.querySelectorAll('#bcx .fq-item').forEach(function(d){ d.addEventListener('toggle', function(){
-  if (!d.open || typeof window.gtag !== 'function') return;
-  try { window.gtag('event', 'bc_faq_open', { question: d.querySelector('summary').textContent.trim().slice(0, 90), page_path: location.pathname }); } catch (e) {}
-}); }); })();
-</script>
-<script>
 (function(){
   var root = document.getElementById('fqroot'); if (!root) return;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -334,15 +327,7 @@ body{background:#081426!important}
   clear.addEventListener('click', function(){ input.value = ''; apply(true); input.focus(); });
   chips.forEach(function(c){ c.addEventListener('click', function(){
     group = c.getAttribute('data-g'); chips.forEach(function(x){ x.setAttribute('aria-pressed', String(x === c)); }); apply(false);
-    if (typeof window.gtag === 'function') try { window.gtag('event', 'bc_faq_filter', { topic: group, page_path: location.pathname }); } catch (e) {}
   }); });
-  /* searches people type (no personal data expected; trimmed and capped), sent once they pause */
-  var sent = '', st = null;
-  input.addEventListener('input', function(){ clearTimeout(st); st = setTimeout(function(){
-    var q = input.value.trim().slice(0, 60); if (q.length < 3 || q === sent || typeof window.gtag !== 'function') return; sent = q;
-    try { window.gtag('event', 'bc_faq_search', { search_term: q, results: items.filter(function(d){ return !d.hidden; }).length, page_path: location.pathname }); } catch (e) {}
-  }, 1500); });
-
   /* rotating example questions in the search box */
   var samples = ['Is our information safe?', 'Can we pay by purchase order?', "What's the smallest way to start?", 'Who sees the report?', 'Where do you work?'];
   if (!reduce) { var si = 0, ci = 0, del = false;
@@ -385,31 +370,3 @@ body{background:#081426!important}
 
 
 </div>
-<script>
-/* BlueChip click analytics (Oct 2026): every link, button, option and offer tile inside #bcx sends a GA4 event
-   through the site's existing gtag (G-VZBXPJQXWK). No personal data: label, destination, page area, page. */
-(function(){
-  if (window.__bcTrack) return; window.__bcTrack = 1;
-  function send(n, p){ try { if (typeof window.gtag === 'function') window.gtag('event', n, p); } catch (e) {} }
-  document.addEventListener('click', function(e){
-    var el = e.target && e.target.closest && e.target.closest('#bcx a, #bcx button, #bcx [role="radio"], #bcx [data-offer]');
-    if (!el) return;
-    var label = (el.getAttribute('aria-label') || el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 90);
-    var box = el.closest('dialog, section, header, footer, nav');
-    var head = box && box.querySelector('h1, h2');
-    var area = box ? (box.id || (head ? head.innerText.replace(/\s+/g, ' ').trim().slice(0, 60) : box.tagName.toLowerCase())) : '';
-    var href = el.getAttribute('href') || '';
-    var kind = el.hasAttribute('data-bcw-open') ? 'chat'
-      : /ai-opportunity-check/.test(href) ? 'ai_pulse'
-      : /ai-handoff-plan/.test(href) ? 'ai_handoff_plan'
-      : (/^https?:/.test(href) && href.indexOf(location.hostname) < 0) ? 'outbound'
-      : href ? 'internal' : 'control';
-    var p = { link_text: label, link_url: href, click_kind: kind, page_area: area, page_path: location.pathname, transport_type: 'beacon' };
-    send('bc_click', p);
-    if (kind === 'chat') send('bc_chat_open', p);
-    if (kind === 'ai_pulse') send('bc_ai_pulse_click', p);
-    if (kind === 'ai_handoff_plan') send('bc_handoff_plan_click', p);
-    if (el.hasAttribute('data-offer')) send('bc_offer_open', { offer: el.getAttribute('data-offer'), page_path: location.pathname });
-  }, true);
-})();
-</script>

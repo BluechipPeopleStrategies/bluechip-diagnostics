@@ -65,8 +65,6 @@ body{background:#081426!important}
   -webkit-backdrop-filter:blur(10px) saturate(130%);backdrop-filter:blur(10px) saturate(130%);
   box-shadow:0 14px 30px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.24)}#bcx .chip b{font-weight:600;font-size:1em;line-height:1.25;color:var(--bone);letter-spacing:.005em}#bcx .chip span{font-size:.92em;line-height:1.3;color:#C3CAD6}#bcx .chip i{position:absolute;left:.95em;top:50%;width:.7em;height:.7em;margin-top:-.35em;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFF3D0,#C9A24B 70%);box-shadow:0 0 10px rgba(226,194,122,.75)}
 
-/* experience band */#bcx .era{display:grid;grid-template-columns:auto 1fr;gap:10px 36px;align-items:center;padding:30px 36px}#bcx .era-year{font-family:var(--display);font-weight:700;font-size:clamp(64px,8vw,112px);line-height:.9;color:var(--gold-soft);font-variant-numeric:tabular-nums;letter-spacing:-.02em}#bcx .era-text{display:grid;gap:10px;min-width:0}#bcx .era-text h2{font-size:clamp(22px,2.4vw,30px);line-height:1.25}#bcx .era-line{grid-column:1/-1;display:flex;flex-direction:row-reverse;align-items:center;gap:12px;font-size:12px;letter-spacing:.14em;color:var(--muted)}#bcx .era-track{position:relative;flex:1;height:100px}#bcx .era-bar{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:var(--line);overflow:hidden;border-radius:2px}#bcx .tick{position:absolute;top:0;bottom:0;width:0}#bcx .tick::before{content:"";position:absolute;top:50%;left:-4.5px;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--gold-soft);box-shadow:0 0 0 3px rgba(226,194,122,.15)}#bcx .tick .lab{position:absolute;left:0;transform:translateX(-50%);white-space:nowrap;text-align:center;font-size:12px;letter-spacing:.04em;line-height:1.25;color:var(--muted)}#bcx .tick.up .lab{bottom:calc(50% + 12px)}#bcx .tick.dn .lab{top:calc(50% + 12px)}#bcx .tick .lab b{display:block;font-family:var(--display);font-size:16px;letter-spacing:0;color:var(--bone)}#bcx .tick.conf::before{width:13px;height:13px;left:-6.5px;margin-top:-6.5px;background:var(--gold);box-shadow:0 0 14px 4px rgba(201,162,75,.45)}#bcx .tick.conf .lab,#bcx .tick.conf .lab b{color:var(--gold-soft)}#bcx .tick.conf .lab b{font-size:18px}#bcx .era-dot{position:absolute;top:50%;left:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#FFF3D0;box-shadow:0 0 16px 6px rgba(226,194,122,.6)}#bcx .era-bar i{position:absolute;inset:0;background:linear-gradient(90deg,var(--gold-soft),var(--gold));transform-origin:right}
-
 
 /* ---------- QA fixes (Oct 9) ---------- */#bcx .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}#bcx .links a[aria-current="page"]{color:var(--gold-soft);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}#bcx .btn-ghost{all:unset;box-sizing:border-box;cursor:pointer;border:1.5px solid rgba(226,194,122,.7);color:var(--gold-soft);font-weight:600;border-radius:999px;padding:11px 20px;font-size:15px}#bcx .btn-ghost:hover{background:var(--gold-wash)}#bcx .btn-ghost:focus-visible{outline:3px solid var(--gold);outline-offset:3px}#bcx footer .flinks{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px}#bcx footer .flinks a{color:var(--muted);text-decoration:none}#bcx footer .flinks a:hover{color:var(--bone);text-decoration:underline}#bcx .paused *,#bcx .paused *::before,#bcx .paused *::after{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){#bcx .pause{display:none}}
@@ -84,7 +82,7 @@ body{background:#081426!important}
 @media (prefers-reduced-motion:no-preference){#bcx .dlg[open] .dlg-in{animation:rise .35s cubic-bezier(.2,.7,.2,1) both}}#bcx .tile:hover{border-color:rgba(201,162,75,.55);transform:translateY(-2px)}#bcx .tile .tt{font-weight:600;font-size:16.5px}#bcx .tile .tl{color:var(--muted);font-size:14px}#bcx .tile .tm{color:var(--gold-soft);font-weight:600;font-size:13.5px;margin-top:4px}#bcx .tile .tm::after{content:"  \2192"}#bcx footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:var(--muted);margin-top:-48px}#bcx footer .tag{font-family:var(--display);font-style:italic;color:var(--gold-soft);font-size:18px}
 
 /* motion: purposeful and quiet; nothing is hidden at rest */
-@media (prefers-reduced-motion:no-preference){#bcx .rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}#bcx .d1{animation-delay:.05s}#bcx .d2{animation-delay:.18s}#bcx .d3{animation-delay:.32s}#bcx .d4{animation-delay:.46s}#bcx .d5{animation-delay:.6s}#bcx h1 .l2{animation:rise .8s cubic-bezier(.2,.7,.2,1) .18s both,sheen 3.2s ease-in-out 1.2s 1 both}#bcx .proof li::before{animation:draw .9s cubic-bezier(.2,.7,.2,1) .7s both}#bcx .proof li:nth-child(2)::before{animation-delay:.85s}#bcx .proof li:nth-child(3)::before{animation-delay:1s}#bcx .cube.moving .l3{animation:f1 7s ease-in-out infinite}#bcx .cube.moving .l4{animation:f2 8s ease-in-out infinite}#bcx .cube.moving .l5{animation:f1 9s ease-in-out infinite reverse}#bcx .cube.moving .l6{animation:f2 6.5s ease-in-out infinite}#bcx .cube.moving .l2{animation:f2 10s ease-in-out infinite reverse}#bcx .journey.lit .jlink::before{animation:hop .9s ease-in-out .4s 1 both}#bcx .journey.lit .jlink.k2::before{animation-delay:1.2s}#bcx .btn:hover::after{transform:translateX(120%);transition:transform .9s ease}#bcx .rolepanel.swap,#bcx .seat-line.swap{animation:fade .35s ease both}#bcx .track{animation:marquee 70s linear infinite}#bcx .tk-window:hover .track{animation-play-state:paused}#bcx .glow{animation:spin 40s linear infinite}#bcx .orbit .nf{animation:flow 3.6s ease-in-out infinite}#bcx .hub{animation:bob 7s ease-in-out infinite}#bcx .hub::before{animation:spin 30s linear infinite}#bcx .stars.a{animation:twinkle 5s ease-in-out infinite alternate}#bcx .stars.b{animation:twinkle 7s ease-in-out infinite alternate-reverse}#bcx .era.arm .era-bar i{transform:scaleX(0)}#bcx .era.arm .era-dot{left:100%}#bcx .era.arm .tick{opacity:.3}#bcx .era.arm.lit .era-bar i{animation:rewind 1.6s cubic-bezier(.33,1,.68,1) both}#bcx .era.arm.lit .era-dot{animation:ride 1.6s cubic-bezier(.33,1,.68,1) both}#bcx .era.arm.lit .tick{animation:tickon .35s ease-out var(--d) both}
+@media (prefers-reduced-motion:no-preference){#bcx .rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}#bcx .d1{animation-delay:.05s}#bcx .d2{animation-delay:.18s}#bcx .d3{animation-delay:.32s}#bcx .d4{animation-delay:.46s}#bcx .d5{animation-delay:.6s}#bcx h1 .l2{animation:rise .8s cubic-bezier(.2,.7,.2,1) .18s both,sheen 3.2s ease-in-out 1.2s 1 both}#bcx .proof li::before{animation:draw .9s cubic-bezier(.2,.7,.2,1) .7s both}#bcx .proof li:nth-child(2)::before{animation-delay:.85s}#bcx .proof li:nth-child(3)::before{animation-delay:1s}#bcx .cube.moving .l3{animation:f1 7s ease-in-out infinite}#bcx .cube.moving .l4{animation:f2 8s ease-in-out infinite}#bcx .cube.moving .l5{animation:f1 9s ease-in-out infinite reverse}#bcx .cube.moving .l6{animation:f2 6.5s ease-in-out infinite}#bcx .cube.moving .l2{animation:f2 10s ease-in-out infinite reverse}#bcx .journey.lit .jlink::before{animation:hop .9s ease-in-out .4s 1 both}#bcx .journey.lit .jlink.k2::before{animation-delay:1.2s}#bcx .btn:hover::after{transform:translateX(120%);transition:transform .9s ease}#bcx .rolepanel.swap,#bcx .seat-line.swap{animation:fade .35s ease both}#bcx .track{animation:marquee 70s linear infinite}#bcx .tk-window:hover .track{animation-play-state:paused}#bcx .glow{animation:spin 40s linear infinite}#bcx .orbit .nf{animation:flow 3.6s ease-in-out infinite}#bcx .hub{animation:bob 7s ease-in-out infinite}#bcx .hub::before{animation:spin 30s linear infinite}#bcx .stars.a{animation:twinkle 5s ease-in-out infinite alternate}#bcx .stars.b{animation:twinkle 7s ease-in-out infinite alternate-reverse}
 }
 @keyframes rise{from{opacity:.15;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes sheen{from{background-position:100% 0}to{background-position:0 0}}
@@ -96,9 +94,6 @@ body{background:#081426!important}
 @keyframes fade{from{opacity:.3}to{opacity:1}}
 @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @keyframes spin{to{transform:rotate(360deg)}}
-@keyframes rewind{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@keyframes ride{from{left:100%}to{left:0}}
-@keyframes tickon{from{opacity:.3;transform:scale(.6)}to{opacity:1;transform:none}}
 @keyframes flow{0%{stroke-dashoffset:246;opacity:0}15%{opacity:.9}85%{opacity:.9}100%{stroke-dashoffset:0;opacity:0}}
 @keyframes twinkle{from{opacity:.3}to{opacity:1}}
 @keyframes bob{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,calc(-50% - 5px))}}
@@ -108,7 +103,7 @@ body{background:#081426!important}
 @media (max-width:359px){#bcx .lcd-num{font-size:34px;white-space:nowrap}#bcx .calc-body{padding:20px}#bcx .device{padding:12px}#bcx .hrow{grid-template-columns:1fr 32px 46px 32px}#bcx .keys.seats .key{font-size:12.5px}#bcx .key.task{font-size:12.5px}}
 @media (max-width:640px){#bcx .hub span{display:none}#bcx .lcd-num{white-space:nowrap}#bcx .tile .tmx{display:none}#bcx .orbit{aspect-ratio:auto;display:grid;grid-template-columns:1fr;gap:8px;padding-top:196px}#bcx .orbit-svg{display:none}#bcx .hub{top:88px;width:140px}#bcx .stars{inset:0 0 auto 0;height:190px}#bcx .chip{position:relative;left:auto!important;top:auto!important;transform:none;opacity:1;width:auto;max-width:none;font-size:13.5px;padding:.75em 1em .75em 2.3em}
 }
-@media (max-width:900px){#bcx .wrap{gap:72px}#bcx .hero,#bcx .capacity,#bcx .why,#bcx .roles-grid{grid-template-columns:1fr}#bcx .hero{margin-top:-40px}#bcx .proof,#bcx .why-list{grid-template-columns:1fr}#bcx .tiles{grid-template-columns:1fr}#bcx .journey{grid-template-columns:1fr}#bcx .jlink{width:2px;height:36px;margin:0 auto;background:linear-gradient(180deg,rgba(201,162,75,.25),var(--gold))}#bcx .jlink::after{right:auto;top:auto;left:-4px;bottom:0;transform:rotate(135deg)}#bcx .jlink::before{left:-2px;top:0}#bcx .journey.lit .jlink::before{animation-name:hopy}#bcx .era{grid-template-columns:1fr;padding:24px}#bcx .era-track{height:76px}#bcx .tick:not(.conf) .lab{display:none}#bcx .tick.r .lab{transform:translateX(-14%);text-align:left}#bcx .calc{grid-template-columns:1fr}#bcx .calc-photo{min-height:200px}#bcx .keys.seats,#bcx .keys.tasks{grid-template-columns:repeat(2,1fr)}#bcx .calc-body{padding:26px}#bcx .tiles{grid-template-columns:1fr}#bcx .ticker{margin-top:-40px;flex-direction:column;align-items:flex-start;gap:10px}#bcx .tk-label{border-right:0;padding-right:0}#bcx .tk-window{width:100%}#bcx .leader{grid-template-columns:1fr;text-align:left}#bcx .roles-photo{min-height:220px}
+@media (max-width:900px){#bcx .wrap{gap:72px}#bcx .hero,#bcx .capacity,#bcx .why,#bcx .roles-grid{grid-template-columns:1fr}#bcx .hero{margin-top:-40px}#bcx .proof,#bcx .why-list{grid-template-columns:1fr}#bcx .tiles{grid-template-columns:1fr}#bcx .journey{grid-template-columns:1fr}#bcx .jlink{width:2px;height:36px;margin:0 auto;background:linear-gradient(180deg,rgba(201,162,75,.25),var(--gold))}#bcx .jlink::after{right:auto;top:auto;left:-4px;bottom:0;transform:rotate(135deg)}#bcx .jlink::before{left:-2px;top:0}#bcx .journey.lit .jlink::before{animation-name:hopy}#bcx .calc{grid-template-columns:1fr}#bcx .calc-photo{min-height:200px}#bcx .keys.seats,#bcx .keys.tasks{grid-template-columns:repeat(2,1fr)}#bcx .calc-body{padding:26px}#bcx .tiles{grid-template-columns:1fr}#bcx .ticker{margin-top:-40px;flex-direction:column;align-items:flex-start;gap:10px}#bcx .tk-label{border-right:0;padding-right:0}#bcx .tk-window{width:100%}#bcx .leader{grid-template-columns:1fr;text-align:left}#bcx .roles-photo{min-height:220px}
 }#bcx .lockup{display:flex;align-items:center;gap:12px;text-decoration:none}#bcx .lockup .ps{font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-soft);font-weight:600;line-height:1.2;border-left:1px solid rgba(201,162,75,.45);padding-left:12px;max-width:9.5em}
 @media (max-width:560px){#bcx .lockup .ps{display:none}}
 @media (max-width:440px){#bcx .equals{font-size:15px;padding:14px 8px;white-space:nowrap}}
@@ -169,16 +164,6 @@ body{background:#081426!important}
     </ol>
 
 
-  </section>
-
-  <section class="era glass" aria-labelledby="erah">
-    <div class="era-year"><span id="eraYear" data-to="1854">1854</span></div>
-    <div class="era-text">
-      <div class="eyebrow">Hundreds of years of combined experience</div>
-      <h2 id="erah">Add up the BlueChip network's experience and you'd be back in 1854, before Canada was even a country.</h2>
-      <p class="fine">Combined working years across the people BlueChip draws on. Still growing.</p>
-    </div>
-    <div class="era-line" aria-hidden="true"><span class="era-now">2026</span><div class="era-track"><span class="era-bar"><i></i></span><span class="tick up" style="left:74.4%;--d:0.15s"><span class="lab"><b>1982</b>The Charter</span></span><span class="tick dn" style="left:64.5%;--d:0.22s"><span class="lab"><b>1965</b>Maple Leaf flag</span></span><span class="tick up" style="left:29.7%;--d:0.53s"><span class="lab"><b>1905</b>Alberta joins</span></span><span class="tick dn r" style="left:18.0%;--d:0.70s"><span class="lab"><b>1885</b>The last spike</span></span><span class="tick up conf r" style="left:7.6%;--d:0.92s"><span class="lab"><b>1867</b>Confederation</span></span><span class="era-dot"></span></div><span class="era-then">1854</span></div>
   </section>
 
   <section class="why" id="why" aria-labelledby="whyh">
@@ -262,12 +247,6 @@ if('IntersectionObserver' in window && !reduceMotion){
   const io=new IntersectionObserver(es=>es.forEach(en=>{
     if(!en.isIntersecting) return;
     if(en.target.id==='journey'){ en.target.classList.add('lit'); }
-    if(en.target.classList.contains('era')){
-      en.target.classList.add('lit');
-      const el=document.getElementById('eraYear'), to=+el.dataset.to, from=2026, t0=performance.now();
-      const step=t=>{const p=Math.min(1,(t-t0)/1600); el.textContent=Math.round(from-(from-to)*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(step);};
-      requestAnimationFrame(step);
-    }
     if(false){
       const el=en.target, to=+el.dataset.to, t0=performance.now();
       const step=t=>{const p=Math.min(1,(t-t0)/1200); el.textContent=Math.round(to*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(step);};
@@ -276,37 +255,8 @@ if('IntersectionObserver' in window && !reduceMotion){
     io.unobserve(en.target);
   }),{threshold:.45});
   io.observe(document.getElementById('journey'));
-  const era=document.querySelector('.era'); era.classList.add('arm'); document.getElementById('eraYear').textContent='2026'; io.observe(era);
 }
 </script>
 
 </div>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://www.bluechip-people-strategies.com/#org", "name": "BlueChip People Strategies", "url": "https://www.bluechip-people-strategies.com/", "email": "hello@bluechip-people-strategies.com", "description": "Practical AI and leadership for municipalities and small businesses. Routine tasks add up: we help your people hand the right ones to AI, and grow the leaders your organization runs on.", "founder": {"@type": "Person", "name": "Thomas Slifka"}, "address": {"@type": "PostalAddress", "addressLocality": "Edmonton", "addressRegion": "AB", "addressCountry": "CA"}, "areaServed": [{"@type": "Country", "name": "Canada"}, {"@type": "Country", "name": "United States"}], "makesOffer": [{"@type": "Offer", "name": "AI Pulse", "price": "0", "priceCurrency": "CAD", "url": "https://check.bluechip-people-strategies.com/ai-opportunity-check", "description": "A free check of where your team's time goes and where AI could help. About 4 minutes, no email needed."}, {"@type": "Offer", "name": "The AI Handoff Plan", "price": "795", "priceCurrency": "CAD", "url": "https://check.bluechip-people-strategies.com/ai-handoff-plan", "description": "A practical plan for the agreed people and work, with a findings-based fee-back guarantee."}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Leadership development", "url": "https://www.bluechip-people-strategies.com/leadership"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Governance evaluations", "url": "https://www.bluechip-people-strategies.com/governance-evaluations"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Practical AI and/or Embedded HR", "url": "https://www.bluechip-people-strategies.com/embedded-hr-retainers"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "BlueChip Leadership Cohort", "url": "https://www.bluechip-people-strategies.com/leadership-cohort"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Workplace investigations", "url": "https://www.bluechip-people-strategies.com/workplace-investigations"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Assessments", "url": "https://www.bluechip-people-strategies.com/assessments"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Org architecture", "url": "https://www.bluechip-people-strategies.com/org-architecture"}}]}</script>
-<script>
-/* BlueChip click analytics (Oct 2026): every link, button, option and offer tile inside #bcx sends a GA4 event
-   through the site's existing gtag (G-VZBXPJQXWK). No personal data: label, destination, page area, page. */
-(function(){
-  if (window.__bcTrack) return; window.__bcTrack = 1;
-  function send(n, p){ try { if (typeof window.gtag === 'function') window.gtag('event', n, p); } catch (e) {} }
-  document.addEventListener('click', function(e){
-    var el = e.target && e.target.closest && e.target.closest('#bcx a, #bcx button, #bcx [role="radio"], #bcx [data-offer]');
-    if (!el) return;
-    var label = (el.getAttribute('aria-label') || el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 90);
-    var box = el.closest('dialog, section, header, footer, nav');
-    var head = box && box.querySelector('h1, h2');
-    var area = box ? (box.id || (head ? head.innerText.replace(/\s+/g, ' ').trim().slice(0, 60) : box.tagName.toLowerCase())) : '';
-    var href = el.getAttribute('href') || '';
-    var kind = el.hasAttribute('data-bcw-open') ? 'chat'
-      : /ai-opportunity-check/.test(href) ? 'ai_pulse'
-      : /ai-handoff-plan/.test(href) ? 'ai_handoff_plan'
-      : (/^https?:/.test(href) && href.indexOf(location.hostname) < 0) ? 'outbound'
-      : href ? 'internal' : 'control';
-    var p = { link_text: label, link_url: href, click_kind: kind, page_area: area, page_path: location.pathname, transport_type: 'beacon' };
-    send('bc_click', p);
-    if (kind === 'chat') send('bc_chat_open', p);
-    if (kind === 'ai_pulse') send('bc_ai_pulse_click', p);
-    if (kind === 'ai_handoff_plan') send('bc_handoff_plan_click', p);
-    if (el.hasAttribute('data-offer')) send('bc_offer_open', { offer: el.getAttribute('data-offer'), page_path: location.pathname });
-  }, true);
-})();
-</script>

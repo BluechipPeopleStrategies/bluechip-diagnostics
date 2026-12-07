@@ -166,31 +166,3 @@ body{background:#081426!important}
 
 </div>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Workplace investigations", "url": "https://www.bluechip-people-strategies.com/workplace-investigations", "audience": "For employers who want an independent view", "description": "Independent, fair and documented. For organizations we don't already advise, an impartial, arm's-length investigator from outside your reporting lines. Interviews with the people involved and a careful review of the evidence. A written finding of fact your organization can act on. Decisions about discipline stay with you. If we're your HR partner, we handle lower-risk investigations ourselves. Higher-risk ones, including any complaint about a senior leader, go to an independent investigator we'll refer you to.", "provider": {"@type": "ProfessionalService", "@id": "https://www.bluechip-people-strategies.com/#org", "name": "BlueChip People Strategies", "url": "https://www.bluechip-people-strategies.com/"}, "areaServed": [{"@type": "Country", "name": "Canada"}, {"@type": "Country", "name": "United States"}], "offers": {"@type": "Offer", "description": "Scoped to what you need. The investment follows the conversation."}}</script>
-<script>
-/* BlueChip click analytics (Oct 2026): every link, button, option and offer tile inside #bcx sends a GA4 event
-   through the site's existing gtag (G-VZBXPJQXWK). No personal data: label, destination, page area, page. */
-(function(){
-  if (window.__bcTrack) return; window.__bcTrack = 1;
-  function send(n, p){ try { if (typeof window.gtag === 'function') window.gtag('event', n, p); } catch (e) {} }
-  document.addEventListener('click', function(e){
-    var el = e.target && e.target.closest && e.target.closest('#bcx a, #bcx button, #bcx [role="radio"], #bcx [data-offer]');
-    if (!el) return;
-    var label = (el.getAttribute('aria-label') || el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 90);
-    var box = el.closest('dialog, section, header, footer, nav');
-    var head = box && box.querySelector('h1, h2');
-    var area = box ? (box.id || (head ? head.innerText.replace(/\s+/g, ' ').trim().slice(0, 60) : box.tagName.toLowerCase())) : '';
-    var href = el.getAttribute('href') || '';
-    var kind = el.hasAttribute('data-bcw-open') ? 'chat'
-      : /ai-opportunity-check/.test(href) ? 'ai_pulse'
-      : /ai-handoff-plan/.test(href) ? 'ai_handoff_plan'
-      : (/^https?:/.test(href) && href.indexOf(location.hostname) < 0) ? 'outbound'
-      : href ? 'internal' : 'control';
-    var p = { link_text: label, link_url: href, click_kind: kind, page_area: area, page_path: location.pathname, transport_type: 'beacon' };
-    send('bc_click', p);
-    if (kind === 'chat') send('bc_chat_open', p);
-    if (kind === 'ai_pulse') send('bc_ai_pulse_click', p);
-    if (kind === 'ai_handoff_plan') send('bc_handoff_plan_click', p);
-    if (el.hasAttribute('data-offer')) send('bc_offer_open', { offer: el.getAttribute('data-offer'), page_path: location.pathname });
-  }, true);
-})();
-</script>

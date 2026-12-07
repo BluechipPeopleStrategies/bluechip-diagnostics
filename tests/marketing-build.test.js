@@ -26,6 +26,46 @@ describe('Cloudflare marketing build', () => {
     expect(home.querySelector('.bc-mobile-nav summary').textContent).toBe('Menu');
   });
 
+  it('keeps the homepage network without the unverified experience date', () => {
+    expect(read('index.html')).not.toMatch(/\b1854\b|eraYear/);
+    expect(page('index').querySelector('.orbit[aria-label]').getAttribute('aria-label')).toContain('BlueChip network');
+  });
+
+  it('serves marketing pages without analytics and keeps the chat widget on public hosts', () => {
+    for (const name of readdirSync(output).filter((file) => file.endsWith('.html'))) {
+      const doc = new JSDOM(read(name));
+      try {
+        for (const script of doc.window.document.scripts) {
+          expect(script.src + script.text, name).not.toMatch(/gtag|posthog|googletagmanager|google-analytics|click-tracking/i);
+        }
+      } finally {
+        doc.window.close();
+      }
+    }
+
+    const loader = read('marketing-assets/site-services.js');
+    for (const [host, expected] of [
+      ['www.bluechip-people-strategies.com', [checkSite + '/widget.js']],
+      ['bluechip-people-strategies.com', [checkSite + '/widget.js']],
+      ['migration-review.bluechip-migration-staging.pages.dev', []],
+    ]) {
+      const doc = new JSDOM('<!doctype html><head></head><body></body>', {
+        runScripts: 'outside-only',
+        url: 'https://' + host + '/?bc_internal=0',
+      });
+      try {
+        doc.window.eval(loader);
+        expect([...doc.window.document.scripts].map((script) => script.src), host).toEqual(expected);
+        expect(doc.window.gtag, host).toBeUndefined();
+        expect(doc.window.posthog, host).toBeUndefined();
+      } finally {
+        doc.window.close();
+      }
+    }
+
+    expect(page('privacy').body.textContent).toContain('We do not use analytics or session recording on our marketing website.');
+  });
+
   it('includes the missing service and policy pages as readable HTML', () => {
     for (const name of ['leadership', 'leadership-cohort', 'workplace-investigations', 'org-architecture', 'refund-policy']) {
       const doc = page(name);
