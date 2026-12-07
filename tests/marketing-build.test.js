@@ -235,6 +235,7 @@ describe('Cloudflare marketing build', () => {
     const introduction = page('leadership').querySelector('section[aria-labelledby="h1"]');
     expect(introduction.querySelector('.eyebrow').textContent).toBe('Leadership and team development');
     expect(introduction.querySelector('.lead').textContent).toMatch(/critical conversations.*team values.*succession/);
+    expect(introduction.querySelector(".lead span + span").textContent).toBe("Our organization design work clarifies who makes decisions and who’s accountable.");
     expect(introduction.querySelector('a[href="#path"]')).toBeTruthy();
   });
 
