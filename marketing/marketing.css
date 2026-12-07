@@ -206,6 +206,31 @@ body { margin: 0; }
 }
 #bcx .bc-assessment-deliverable { margin-top: 18px; }
 
+#bcx .bc-founder {
+  display: grid;
+  grid-template-columns: minmax(112px, 175px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(18px, 3vw, 32px);
+  padding: clamp(20px, 3.5vw, 38px);
+}
+#bcx .bc-founder img { width: 100%; height: auto; border-radius: 12px; }
+#bcx .bc-founder h2 { margin: 0; }
+#bcx .bc-founder .bc-founder-role { margin: 4px 0 12px; color: #f1d395; font-weight: 600; }
+#bcx .bc-founder p { margin: 0 0 8px; max-width: 70ch; }
+#bcx .bc-founder p:last-child { margin-bottom: 0; }
+#bcx .bc-related-note { margin-top: 18px; }
+#bcx .bc-related-note a, #bcx .bc-contact-alternative a, #bcx .ct-side a {
+  color: #f1d395;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+#bcx .bc-contact-alternative { margin: 0 0 18px; }
+#bcx .bc-contact-form #safe-intake-note { margin: 0; color: #d7dce7; font-size: .875rem; }
+@media (max-width: 550px) {
+  #bcx .bc-founder { grid-template-columns: minmax(0, 1fr); }
+  #bcx .bc-founder img { width: 112px; }
+}
+
 /* Subcontracting partner page. */
 #bcx a.bc-partner-about-link { color: #f1d395; text-decoration: underline; text-underline-offset: .2em; }
 .bc-partner {

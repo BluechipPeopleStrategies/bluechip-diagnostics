@@ -218,8 +218,7 @@ body{background:#081426!important}
 @media (hover:hover){#bcx .fq-clear:hover{background:rgba(245,239,230,.1)}}#bcx .fq-chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}#bcx .fq-chip{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--bone);font-size:14px;line-height:1.2;transition:border-color .2s,background .2s,transform .2s}#bcx .fq-chip span{font-size:12px;color:var(--muted)}
 @media (hover:hover){#bcx .fq-chip:hover{border-color:rgba(201,162,75,.6);transform:translateY(-1px)}}#bcx .fq-chip[aria-pressed="true"]{background:rgba(201,162,75,.16);border-color:var(--gold-soft)}#bcx .fq-chip[aria-pressed="true"]::before{content:"\2713";color:var(--gold-soft);font-weight:700}#bcx .fq-chip:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px}#bcx .fq-count{min-height:1.4em;margin:12px 0 0;font-size:14px;color:var(--muted)}#bcx .fq-item{position:relative;overflow:hidden;--mx:50%;--my:50%;transition:border-color .25s,box-shadow .3s,opacity .5s,transform .5s}#bcx .fq-item::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(320px circle at var(--mx) var(--my),rgba(226,194,122,.12),transparent 60%)}
 @media (hover:hover){#bcx .fq-item:hover::before{opacity:1}}#bcx .fq-item summary:focus-visible{outline:2px solid var(--gold-soft);outline-offset:-2px;border-radius:16px}#bcx .fq-item summary::after{transition:transform .3s}#bcx .fq-item[open] summary::after{transform:translateY(-50%) rotate(180deg)}#bcx .fq-a{overflow:hidden}#bcx .fq-item mark{background:rgba(201,162,75,.28);color:inherit;border-radius:4px;padding:0 2px}#bcx .fq-empty{margin-top:22px;padding:24px;max-width:880px}#bcx .fq-empty b{display:block;font-size:18px;margin-bottom:6px}#bcx .fq-empty p{margin:0 0 14px;color:var(--muted)}#bcx .js-anim .fq-item.pre{opacity:0;transform:translateY(12px)}
-/* contact */#bcx .ct-form{transition:border-color .3s,box-shadow .4s}#bcx .ct-form:focus-within{border-color:rgba(226,194,122,.55);box-shadow:0 0 0 1px rgba(226,194,122,.25),0 24px 70px rgba(201,162,75,.14)}#bcx .ct-form input,#bcx .ct-form select,#bcx .ct-form textarea{transition:border-color .2s,background .2s,box-shadow .2s}#bcx .ct-form input:focus,#bcx .ct-form select:focus,#bcx .ct-form textarea:focus{background:rgba(245,239,230,.09);box-shadow:0 0 0 3px rgba(201,162,75,.18)}#bcx .ct-chips{display:flex;flex-wrap:wrap;gap:8px}#bcx .ct-chip{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:9px 13px;border:1px solid var(--line);border-radius:999px;background:rgba(245,239,230,.05);color:var(--bone);font-size:14px;line-height:1.2;transition:border-color .2s,background .2s,transform .15s}
-@media (hover:hover){#bcx .ct-chip:hover{border-color:rgba(201,162,75,.6)}}#bcx .ct-chip:active{transform:scale(.97)}#bcx .ct-chip[aria-checked="true"]{background:rgba(201,162,75,.18);border-color:var(--gold-soft)}#bcx .ct-chip[aria-checked="true"]::before{content:"\2713";color:var(--gold-soft);font-weight:700}#bcx .ct-chip:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px}#bcx .ct-topic-select{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}#bcx .ct-form button[type=submit][disabled]{background:linear-gradient(100deg,#B98F36 20%,#E8CB86 40%,#B98F36 60%);background-size:220% 100%;animation:sheen2 1.2s linear infinite}
+/* contact */#bcx .ct-form{transition:border-color .3s,box-shadow .4s}#bcx .ct-form:focus-within{border-color:rgba(226,194,122,.55);box-shadow:0 0 0 1px rgba(226,194,122,.25),0 24px 70px rgba(201,162,75,.14)}#bcx .ct-form input,#bcx .ct-form select,#bcx .ct-form textarea{transition:border-color .2s,background .2s,box-shadow .2s}#bcx .ct-form input:focus,#bcx .ct-form select:focus,#bcx .ct-form textarea:focus{background:rgba(245,239,230,.09);box-shadow:0 0 0 3px rgba(201,162,75,.18)}#bcx .ct-form button[type=submit][disabled]{background:linear-gradient(100deg,#B98F36 20%,#E8CB86 40%,#B98F36 60%);background-size:220% 100%;animation:sheen2 1.2s linear infinite}
 @keyframes sheen2{from{background-position:120% 0}to{background-position:-120% 0}}#bcx .ct-photo{padding:0!important;overflow:hidden}#bcx .ct-photo img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
 @media (hover:hover){#bcx .ct-photo:hover img{transform:scale(1.04)}}#bcx .ct-photo .ct-pad{padding:18px 20px}
 @media (prefers-reduced-motion:reduce){#bcx .gcube.moving img,#bcx .fq-visual::after{animation:none!important}#bcx .gcube img,#bcx .fq-item,#bcx .ct-photo img{transition:none!important}#bcx .js-anim .fq-item.pre{opacity:1;transform:none}#bcx .ct-form button[type=submit][disabled]{animation:none}}
@@ -240,6 +239,7 @@ body{background:#081426!important}
       <p class="who rise d3">A question, a project or just a hunch. We reply within two business days.</p>
     </div>
     <form method="POST" class="bc-contact-form ct-form glass" aria-label="Send us a message">
+    <p class="bc-contact-alternative">You can also <a href="mailto:thomas@bluechip-people-strategies.com">email Thomas at BlueChip</a>.</p>
     <div class="bc-form-row">
       <label for="name">Your name <span class="bc-required">*</span></label>
       <input type="text" id="name" name="name" required="">
@@ -256,22 +256,23 @@ body{background:#081426!important}
     </div>
 
     <div class="bc-form-row">
-      <label id="topic-l">What's this about?</label><div class="ct-chips" role="radiogroup" aria-label="What's this about? (optional)"><button type="button" class="ct-chip" role="radio" aria-checked="false" tabindex="-1" data-v="The AI Handoff Plan">The AI Handoff Plan</button><button type="button" class="ct-chip" role="radio" aria-checked="false" tabindex="-1" data-v="Practical AI and/or Embedded HR">Practical AI and/or Embedded HR</button><button type="button" class="ct-chip" role="radio" aria-checked="false" tabindex="-1" data-v="Leadership development">Leadership development</button><button type="button" class="ct-chip" role="radio" aria-checked="false" tabindex="-1" data-v="Assessment">Assessment</button><button type="button" class="ct-chip" role="radio" aria-checked="false" tabindex="-1" data-v="Governance evaluation">Governance evaluation</button><button type="button" class="ct-chip" role="radio" aria-checked="false" tabindex="-1" data-v="Workplace investigation">Workplace investigation</button><button type="button" class="ct-chip" role="radio" aria-checked="false" tabindex="-1" data-v="Org architecture">Org architecture</button><button type="button" class="ct-chip" role="radio" aria-checked="false" tabindex="-1" data-v="Subcontracting partnership">Subcontracting partnership</button><button type="button" class="ct-chip" role="radio" aria-checked="false" tabindex="-1" data-v="Something else">Something else</button></div>
-      <select id="topic" name="topic" class="ct-topic-select" tabindex="-1" aria-hidden="true">
+      <label for="topic">What’s this about?</label>
+      <select id="topic" name="topic">
         <option value="">Select one (optional)</option>
-        <option value="The AI Handoff Plan">The AI Handoff Plan</option>
-        <option value="AI Pulse result">AI Pulse result</option>
-        <option value="Practical AI and/or Embedded HR">One-off or embedded HR support</option>
-        <option value="Leadership development">Leadership development</option>
-        <option value="Leadership Cohort">Leadership Cohort</option>
-        <option value="Governance evaluation">Governance evaluation</option>
-        <option value="Workplace investigation">Workplace investigation</option>
-        <option value="Org architecture">Org architecture</option>
-        <option value="Assessment">Assessment</option>
-        <option value="Speaking">Speaking</option>
-        <option value="Subcontracting partnership">Subcontracting partnership</option>
-        <option value="General question">General question</option>
-        <option value="Something else">Something else</option>
+        <option data-topic="one-off-hr">One-off HR support</option>
+        <option data-topic="embedded-hr">Embedded HR</option>
+        <option data-topic="workplace-investigation">Workplace investigation</option>
+        <option data-topic="leadership-development">Leadership development</option>
+        <option data-topic="leadership-cohort">Leadership Cohort</option>
+        <option data-topic="governance-evaluation">Governance evaluation</option>
+        <option data-topic="assessment">Assessment</option>
+        <option data-topic="organization-design">Organization design</option>
+        <option>The AI Handoff Plan</option>
+        <option>AI Pulse result</option>
+        <option data-topic="partnership">Subcontracting partnership</option>
+        <option>Speaking</option>
+        <option>General question</option>
+        <option>Something else</option>
       </select>
     </div>
     <div class="bc-form-row">
@@ -294,8 +295,9 @@ body{background:#081426!important}
     </div>
     <div class="bc-form-row">
       <label for="message">Message <span class="bc-required">*</span></label>
+      <p id="safe-intake-note"><strong>Sensitive workplace issue?</strong> Ask us to arrange a call. Leave out names, case details and documents.</p>
       <p id="partnership-message-hint" hidden>For a subcontracting inquiry, include the scope, the deadline and whether you’re preparing a bid or delivering a project.</p>
-      <textarea id="message" name="message" rows="4" required="" placeholder="What would you like to talk about?"></textarea>
+      <textarea id="message" name="message" aria-describedby="safe-intake-note" rows="4" required="" placeholder="What would you like to talk about?"></textarea>
     </div>
 
     <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
@@ -305,7 +307,7 @@ body{background:#081426!important}
     </div>
   </form>
     <div class="ct-side">
-      <div class="glass ct-photo"><img src="/marketing-assets/fc978ba95ddc6742ee86.webp" alt="Two armchairs and a low table set for a conversation" loading="lazy"><div class="ct-pad"><b>Prefer to chat?</b><p style="margin-bottom:12px">Ask in the chat and we'll reply personally.</p><button class="btn-ghost" type="button" data-bcw-open="">Start the conversation</button></div></div>
+      <div class="glass"><b>What happens next</b><p>We’ll ask a few questions about what you need. If we go ahead, we agree on scope, timing and fee in writing first.</p><p><a href="/faq">Read frequently asked questions</a></p></div>
       <div class="glass"><b>Where we work</b><p>We're based in Edmonton and work across Canada and the United States, in person and virtually.</p></div>
     </div>
   </section>
@@ -373,43 +375,27 @@ body{background:#081426!important}
 <script>
 (function(){
   var form = document.querySelector('.bc-contact-form'); if (!form) return;
-  var sel = form.querySelector('#topic');
-  var chips = Array.from(form.querySelectorAll('.ct-chip'));
-  var ta = form.querySelector('#message');
+  var topic = form.elements.topic;
+  var message = form.elements.message;
   var hint = form.querySelector('#partnership-message-hint');
-  var partnerTopic = 'Subcontracting partnership';
-
-  function setTopic(chip, on) {
-    chips.forEach(function (choice) {
-      choice.setAttribute('aria-checked', String(on && choice === chip));
-      choice.tabIndex = choice === chip ? 0 : -1;
-    });
-    sel.value = on ? chip.dataset.v : '';
-    hint.hidden = sel.value !== partnerTopic;
-    if (hint.hidden) ta.removeAttribute('aria-describedby');
-    else ta.setAttribute('aria-describedby', hint.id);
-  }
-
-  chips.forEach(function (chip, index) {
-    chip.addEventListener('click', function () {
-      setTopic(chip, chip.getAttribute('aria-checked') !== 'true');
-    });
-    chip.addEventListener('keydown', function (event) {
-      var step = {ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1}[event.key];
-      if (!step) return;
-      event.preventDefault();
-      var next = chips[(index + step + chips.length) % chips.length];
-      setTopic(next, true);
-      next.focus();
-    });
+  var requested = new URLSearchParams(window.location.search).get('topic');
+  var option = Array.from(topic.options).find(function (choice) {
+    return choice.dataset.topic === requested;
   });
-  if (chips.length) chips[0].tabIndex = 0;
-  if (new URLSearchParams(window.location.search).get('topic') === 'partnership') {
-    var partner = chips.find(function (chip) { return chip.dataset.v === partnerTopic; });
-    if (partner) setTopic(partner, true);
+  if (option) topic.value = option.value;
+
+  function updateMessageHelp() {
+    hint.hidden = topic.value !== 'Subcontracting partnership';
+    message.setAttribute('aria-describedby', hint.hidden ? 'safe-intake-note' : 'safe-intake-note ' + hint.id);
   }
+  topic.addEventListener('change', updateMessageHelp);
+  updateMessageHelp();
+
   /* message box grows with the text */
-  if (ta) { var grow = function(){ ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight + 2, 420) + 'px'; }; ta.addEventListener('input', grow); }
+  message.addEventListener('input', function () {
+    message.style.height = 'auto';
+    message.style.height = Math.min(message.scrollHeight + 2, 420) + 'px';
+  });
 })();
 </script>
 

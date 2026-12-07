@@ -177,6 +177,10 @@ describe('Cloudflare marketing build', () => {
 
   it.each([
     ['/contact?topic=partnership', 'Subcontracting partnership', false],
+    ['/contact?topic=one-off-hr', 'One-off HR support', true],
+    ['/contact?topic=embedded-hr', 'Embedded HR', true],
+    ['/contact?topic=workplace-investigation', 'Workplace investigation', true],
+    ['/contact?topic=governance-evaluation', 'Governance evaluation', true],
     ['/contact', '', true],
     ['/contact?topic=other', '', true],
   ])('keeps the contact handoff specific to %s', (path, topic, hidden) => {
@@ -198,18 +202,18 @@ describe('Cloudflare marketing build', () => {
       expect(form.elements.topic.value).toBe(topic);
       const hint = form.querySelector('#partnership-message-hint');
       expect(hint.hidden).toBe(hidden);
-      const chip = form.querySelector('[data-v="Subcontracting partnership"]');
-      expect(chip.getAttribute('aria-checked')).toBe(String(!hidden));
+      const select = form.elements.topic;
+      const description = hidden ? 'safe-intake-note' : 'safe-intake-note ' + hint.id;
+      expect(form.elements.message.getAttribute('aria-describedby')).toBe(description);
       if (!hidden) {
-        expect(chip.tabIndex).toBe(0);
-        chip.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'ArrowRight' }));
-        expect(form.elements.topic.value).toBe('Something else');
+        select.value = 'Something else';
+        select.dispatchEvent(new window.Event('change'));
         expect(hint.hidden).toBe(true);
-        chip.click();
+        expect(form.elements.message.getAttribute('aria-describedby')).toBe('safe-intake-note');
+        select.value = topic;
+        select.dispatchEvent(new window.Event('change'));
         expect(hint.hidden).toBe(false);
       }
-      expect(form.elements.message.getAttribute('aria-describedby'))
-        .toBe(hidden ? null : hint.id);
       form.elements.name.value = 'Test Partner';
       form.elements.email.value = 'partner@example.invalid';
       form.elements.message.value = 'Proposal and due date';
@@ -254,6 +258,41 @@ describe('Cloudflare marketing build', () => {
       'Individual', 'Team', 'Organization',
     ]);
     expect(scope.textContent).toMatch(/confidential report and a structured debrief/);
+  });
+
+  it('makes the founder, safe contact path and FAQ findable across marketing entry points', () => {
+    const about = page('about');
+    expect(about.querySelector('#founder h2').textContent).toBe('Thomas Slifka');
+    expect(about.querySelector('.lhero .ctas a').getAttribute('href')).toBe('/contact');
+    expect(about.querySelector('[aria-labelledby="doorsh"] .bc-choice-grid').querySelectorAll('article')).toHaveLength(4);
+    for (const slug of ['index', 'about', 'services', 'leadership', 'contact', 'terms', 'partner-with-bluechip']) {
+      expect(page(slug).querySelectorAll('footer a[href="/faq"]'), slug).toHaveLength(1);
+    }
+    const contact = page('contact');
+    expect(contact.querySelector('#safe-intake-note').textContent).toMatch(/Leave out names, case details and documents/);
+    expect(contact.querySelector('form a[href^="mailto:"]')).toBeTruthy();
+    const confirmation = page('contact-thanks');
+    expect(confirmation.querySelector('section[aria-labelledby="h1"] a[href="/faq"]')).toBeTruthy();
+    expect(confirmation.querySelector('section[aria-labelledby="h1"]').textContent).toMatch(/reply within two business days/);
+    expect(confirmation.querySelector('a[href*="ai-opportunity-check"]')).toBeNull();
+  });
+
+  it('carries key service choices into the existing form with useful logistics', () => {
+    for (const [slug, fragment] of [
+      ['governance-evaluations', 'governance-evaluation'],
+      ['workplace-investigations', 'workplace-investigation'],
+      ['leadership', 'leadership-development'],
+      ['leadership-cohort', 'leadership-cohort'],
+      ['embedded-hr-retainers', 'one-off-hr'],
+      ['embedded-hr-retainers', 'embedded-hr'],
+    ]) {
+      const doc = page(slug);
+      expect(doc.querySelector(`section a[href="/contact?topic=${fragment}"]`), slug).toBeTruthy();
+    }
+    const governance = page('governance-evaluations').querySelector('[aria-labelledby="evaluation-logistics"]');
+    expect(governance.textContent).toMatch(/six to eight weeks.*?written report.*?closed session/s);
+    expect(governance.querySelector('a[href="/governance-eval-readiness"]')).toBeTruthy();
+    expect(page('leadership').querySelector('.ladder a[href="/leadership-cohort"]')).toBeTruthy();
   });
 
   it('links every published local page and asset and keeps lead intake on Vercel', () => {
