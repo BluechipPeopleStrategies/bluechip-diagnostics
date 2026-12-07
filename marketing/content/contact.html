@@ -222,6 +222,24 @@ body{background:#081426!important}
 @keyframes sheen2{from{background-position:120% 0}to{background-position:-120% 0}}#bcx .ct-photo{padding:0!important;overflow:hidden}#bcx .ct-photo img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
 @media (hover:hover){#bcx .ct-photo:hover img{transform:scale(1.04)}}#bcx .ct-photo .ct-pad{padding:18px 20px}
 @media (prefers-reduced-motion:reduce){#bcx .gcube.moving img,#bcx .fq-visual::after{animation:none!important}#bcx .gcube img,#bcx .fq-item,#bcx .ct-photo img{transition:none!important}#bcx .js-anim .fq-item.pre{opacity:1;transform:none}#bcx .ct-form button[type=submit][disabled]{animation:none}}
+
+/* Contact topic checkboxes */
+#bcx .topic-picker{min-inline-size:0;margin:0 0 16px;padding:0;border:0}
+#bcx .topic-picker legend{padding:0;font-size:14px;font-weight:700}
+#bcx #topic-hint{display:inline-block;margin:3px 8px 9px 0;color:var(--muted);font-size:13px}
+#bcx .topic-status{display:inline-block;margin:3px 0 9px;color:var(--gold-soft);font-size:13px}
+#bcx .topic-status:empty{display:none}
+#bcx .topic-choices{display:flex;flex-wrap:wrap;gap:7px}
+#bcx .ct-form .topic-choice{display:flex;align-items:center;gap:7px;min-height:44px;min-width:0;max-width:100%;box-sizing:border-box;padding:7px 10px;border:1px solid var(--line);border-radius:12px;background:var(--panel);cursor:pointer;line-height:1.25}
+#bcx .ct-form .topic-choice input{appearance:auto;accent-color:var(--gold-soft);flex:0 0 16px;width:16px;height:16px;margin:0;padding:0;box-shadow:none}
+#bcx .topic-choice svg{flex:0 0 18px;width:18px;height:18px;fill:none;stroke:var(--gold-soft);stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+#bcx .topic-choice:has(input:checked){border-color:var(--gold-soft);background:var(--gold-wash)}
+#bcx .topic-choice:has(input:focus-visible),#bcx .topic-details summary:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px}
+#bcx .topic-details{margin-top:8px;border-top:1px solid var(--line)}
+#bcx .topic-details summary{box-sizing:border-box;min-height:44px;padding:11px 0;color:var(--gold-soft);cursor:pointer;font-size:14px;font-weight:600}
+#bcx .topic-count{margin-inline-start:8px;color:var(--muted);font-size:13px;font-weight:400}
+#bcx .topic-count:empty{display:none}
+@media (hover:hover){#bcx .topic-choice:hover{border-color:var(--gold-soft)}}
 </style>
 <div id="bcx">
 
@@ -234,8 +252,7 @@ body{background:#081426!important}
 
   <section class="ct-hero" aria-labelledby="h1">
     <div class="hero-text">
-      <div class="eyebrow rise d1">Contact</div>
-      <h1 id="h1" class="rise d2">Tell us what's going on.</h1>
+      <h1 id="h1" class="rise d2">What’s going on?</h1>
       <p class="who rise d3">A question, a project or just a hunch. We reply within two business days.</p>
     </div>
     <form method="POST" class="bc-contact-form ct-form glass" aria-label="Send us a message">
@@ -255,26 +272,102 @@ body{background:#081426!important}
       <input type="text" id="organization" name="organization" placeholder="Company or municipality">
     </div>
 
-    <div class="bc-form-row">
-      <label for="topic">What’s this about?</label>
-      <select id="topic" name="topic">
-        <option value="">Select one (optional)</option>
-        <option data-topic="one-off-hr">One-off HR support</option>
-        <option data-topic="embedded-hr">Embedded HR</option>
-        <option data-topic="workplace-investigation">Workplace investigation</option>
-        <option data-topic="leadership-development">Leadership development</option>
-        <option data-topic="leadership-cohort">Leadership Cohort</option>
-        <option data-topic="governance-evaluation">Governance evaluation</option>
-        <option data-topic="assessment">Assessment</option>
-        <option data-topic="organization-design">Organizational design</option>
-        <option data-topic="ai-handoff-plan">The AI Handoff Plan</option>
-        <option>AI Pulse result</option>
-        <option data-topic="partnership">Subcontracting partnership</option>
-        <option>Speaking</option>
-        <option>General question</option>
-        <option>Something else</option>
-      </select>
-    </div>
+    <fieldset class="topic-picker" data-max-topics="6" aria-describedby="topic-hint">
+      <legend>What’s this about?</legend>
+      <p id="topic-hint">Optional. Choose up to 6 topics.</p>
+      <p class="topic-status" role="status"></p>
+      <div class="topic-choices">
+          <label class="topic-choice">
+            <input type="checkbox" name="topic" data-topic="leadership-development" value="Leadership development">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 17l6-6 4 4 8-8m-6 0h6v6"/></svg><span>Leadership development</span>
+          </label>
+          <label class="topic-choice">
+            <input type="checkbox" name="topic" data-topic="one-off-hr" value="One-off HR support">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16v14H4zM8 6V3h8v3M4 11h16m-9 0v3h2v-3"/></svg><span>One-off HR support</span>
+          </label>
+          <label class="topic-choice">
+            <input type="checkbox" name="topic" data-topic="workplace-investigation" value="Workplace investigation">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 17a6 6 0 1 0 0-12 6 6 0 0 0 0 12Zm4.5-1.5L20 21"/></svg><span>Workplace investigation</span>
+          </label>
+          <label class="topic-choice">
+            <input type="checkbox" name="topic" data-topic="governance-evaluation" value="Governance evaluation">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9l8-5 8 5H4zm2 2v6m6-6v6m6-6v6M4 20h16"/></svg><span>Governance evaluation</span>
+          </label>
+          <label class="topic-choice">
+            <input type="checkbox" name="topic" data-topic="organization-design" value="Organizational design">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3h6v5H9zm-6 13h6v5H3zm12 0h6v5h-6zm-3-8v4m-6 4v-4h12v4"/></svg><span>Organizational design</span>
+          </label>
+          <label class="topic-choice">
+            <input type="checkbox" name="topic" data-topic="assessment" value="Assessment">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 20V10m7 10V4m7 16v-8M3 20h18"/></svg><span>Assessment</span>
+          </label>
+          <label class="topic-choice">
+            <input type="checkbox" name="topic" data-topic="embedded-hr" value="Embedded HR">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 8h18v12H3zM8 8V4h8v4M8 13h8m-8 3h5"/></svg><span>Embedded HR</span>
+          </label>
+          <label class="topic-choice">
+            <input type="checkbox" name="topic" data-topic="practical-ai" value="Practical AI">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3z"/></svg><span>Practical AI</span>
+          </label>
+          <label class="topic-choice">
+            <input type="checkbox" name="topic" data-topic="ai-handoff-plan" value="The AI Handoff Plan">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3h7l4 4v14H7zM14 3v5h4m-8 5h5m-5 4h5"/></svg><span>The AI Handoff Plan</span>
+          </label>
+          <label class="topic-choice">
+            <input type="checkbox" name="topic" data-topic="ai-pulse-result" value="AI Pulse result">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12h4l3-6 4 12 3-6h4"/></svg><span>AI Pulse result</span>
+          </label>
+          <label class="topic-choice">
+            <input type="checkbox" name="topic" data-topic="partnership" value="Subcontracting partnership">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 7L8 5 3 10l5 5 4-4m2-4 2-2 5 5-5 5-4-4m-2 5 2 2 2-2"/></svg><span>Subcontracting partnership</span>
+          </label>
+          <label class="topic-choice">
+            <input type="checkbox" name="topic" data-topic="speaking" value="Speaking">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6a3 3 0 1 1 6 0v5a3 3 0 1 1-6 0zm-3 5a6 6 0 0 0 12 0m-6 6v4m-3 0h6"/></svg><span>Speaking</span>
+          </label>
+          <label class="topic-choice">
+            <input type="checkbox" name="topic" data-topic="something-else" value="Something else">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11h-9l-5 4v-4H4zM8 10h8"/></svg><span>Something else</span>
+          </label>
+      </div>
+      <details class="topic-details">
+        <summary>Specific leadership topics<span class="topic-count"></span></summary>
+        <div class="topic-choices">
+          <label class="topic-choice">
+            <input type="checkbox" name="topic" data-topic="manager-readiness" value="New managers and leadership readiness">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 20h6v-4h6v-4h6m-8-5 4-4 4 4m-4-4v6"/></svg><span>New managers and leadership readiness</span>
+          </label>
+          <label class="topic-choice">
+            <input type="checkbox" name="topic" data-topic="critical-conversations" value="Critical conversations">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5h14v10H9l-4 3v-3H3zm8 13h5l4 3V9"/></svg><span>Critical conversations</span>
+          </label>
+          <label class="topic-choice">
+            <input type="checkbox" name="topic" data-topic="team-cohesion" value="Team cohesion">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm10 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM2 20v-2a5 5 0 0 1 10 0v2m0 0v-2a5 5 0 0 1 10 0v2"/></svg><span>Team cohesion</span>
+          </label>
+          <label class="topic-choice">
+            <input type="checkbox" name="topic" data-topic="managing-change" value="Managing change">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 8a8 8 0 0 0-13-2L4 9m0-5v5h5m-5 7a8 8 0 0 0 13 2l3-3m-5 0h5v5"/></svg><span>Managing change</span>
+          </label>
+          <label class="topic-choice">
+            <input type="checkbox" name="topic" data-topic="succession-planning" value="Succession planning">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 16h5v5H5zm9-13h5v5h-5zM8 16v-5h9V8m-3 5 3-2 3 2"/></svg><span>Succession planning</span>
+          </label>
+          <label class="topic-choice">
+            <input type="checkbox" name="topic" data-topic="team-values" value="Team values and working agreements">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4h12v16H6zm3 5 2 2 4-4m-6 8h6"/></svg><span>Team values and working agreements</span>
+          </label>
+          <label class="topic-choice">
+            <input type="checkbox" name="topic" data-topic="accountability" value="Decision-making and accountability">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 4h7v5H3zm11 11h7v5h-7zM7 9v8h7m-2-2 2 2-2 2"/></svg><span>Decision-making and accountability</span>
+          </label>
+          <label class="topic-choice">
+            <input type="checkbox" name="topic" data-topic="leadership-cohort" value="Leadership Cohort">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 9l10-5 10 5-10 5-10-5zm5 3v5l5 3 5-3v-5"/></svg><span>Leadership Cohort</span>
+          </label>
+        </div>
+      </details>
+    </fieldset>
     <div class="bc-form-row">
       <label for="heard_about">How did you hear about us?</label>
       <select id="heard_about" name="heard_about">
@@ -336,11 +429,11 @@ body{background:#081426!important}
 
     // Send the message: BlueChip gets a text and an email copy (check./api/lead).
     // The thank-you page follows a successful send only (Formspree retired Oct 9, 2026).
-    var topic = fd.get('topic') || '';
+    var topics = fd.getAll('topic').join(', ');
     var org = fd.get('organization') || '';
     var email = fd.get('email') || '';
     var msg = fd.get('message') || '';
-    var need = (topic ? topic + ': ' : '') + msg + (org ? ' (Org: ' + org + ')' : '');
+    var need = (topics ? topics + ': ' : '') + msg + (org ? ' (Org: ' + org + ')' : '');
     fetch('https://check.bluechip-people-strategies.com/api/lead', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -375,21 +468,46 @@ body{background:#081426!important}
 <script>
 (function(){
   var form = document.querySelector('.bc-contact-form'); if (!form) return;
-  var topic = form.elements.topic;
+  var picker = form.querySelector('.topic-picker');
   var message = form.elements.message;
   var hint = form.querySelector('#partnership-message-hint');
-  var requested = new URLSearchParams(window.location.search).get('topic');
-  var option = Array.from(topic.options).find(function (choice) {
-    return choice.dataset.topic === requested;
-  });
-  if (option) topic.value = option.value;
+  var partnership = picker.querySelector('[data-topic="partnership"]');
+  var leadership = picker.querySelector('[data-topic="leadership-development"]');
+  var details = picker.querySelector('.topic-details');
+  var count = details.querySelector('.topic-count');
+  var status = picker.querySelector('.topic-status');
+  var maxTopics = Number(picker.dataset.maxTopics);
+  var prefilled = 0;
+  var requested = new URLSearchParams(window.location.search).getAll('topic');
 
-  function updateMessageHelp() {
-    hint.hidden = topic.value !== 'Subcontracting partnership';
+  picker.querySelectorAll('input[name="topic"]').forEach(function (choice) {
+    if (prefilled < maxTopics && requested.includes(choice.dataset.topic)) {
+      choice.checked = true;
+      prefilled++;
+    }
+  });
+
+  function updateTopicHelp(topicCount, limitReached) {
+    status.textContent = topicCount + ' of ' + maxTopics + ' selected' +
+      (limitReached ? '. Clear one to choose another.' : '');
+    var selected = details.querySelectorAll('input:checked').length;
+    count.textContent = selected ? selected + ' selected' : '';
+    hint.hidden = !partnership.checked;
     message.setAttribute('aria-describedby', hint.hidden ? 'safe-intake-note' : 'safe-intake-note ' + hint.id);
   }
-  topic.addEventListener('change', updateMessageHelp);
-  updateMessageHelp();
+
+  picker.addEventListener('change', function (event) {
+    var topicCount = picker.querySelectorAll('input:checked').length;
+    var limitReached = topicCount > maxTopics;
+    if (limitReached) {
+      event.target.checked = false;
+      topicCount--;
+    }
+    if (event.target === leadership && leadership.checked) details.open = true;
+    updateTopicHelp(topicCount, limitReached);
+  });
+  if (leadership.checked || details.querySelector('input:checked')) details.open = true;
+  updateTopicHelp(prefilled, false);
 
   /* message box grows with the text */
   message.addEventListener('input', function () {

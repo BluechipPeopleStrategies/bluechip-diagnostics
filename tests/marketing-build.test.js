@@ -181,6 +181,8 @@ describe('Cloudflare marketing build', () => {
     ['/contact?topic=embedded-hr', 'Embedded HR', true],
     ['/contact?topic=workplace-investigation', 'Workplace investigation', true],
     ['/contact?topic=governance-evaluation', 'Governance evaluation', true],
+    ['/contact?topic=leadership-development', 'Leadership development', true],
+    ['/contact?topic=leadership-cohort', 'Leadership Cohort', true],
     ['/contact', '', true],
     ['/contact?topic=other', '', true],
   ])('keeps the contact handoff specific to %s', (path, topic, hidden) => {
@@ -199,19 +201,23 @@ describe('Cloudflare marketing build', () => {
         if (!script.src) window.eval(script.text);
       }
       const form = window.document.querySelector('.bc-contact-form');
-      expect(form.elements.topic.value).toBe(topic);
+      const checked = [...form.querySelectorAll('[name="topic"]:checked')];
+      expect(checked.map(choice => choice.value)).toEqual(topic ? [topic] : []);
       const hint = form.querySelector('#partnership-message-hint');
       expect(hint.hidden).toBe(hidden);
-      const select = form.elements.topic;
       const description = hidden ? 'safe-intake-note' : 'safe-intake-note ' + hint.id;
       expect(form.elements.message.getAttribute('aria-describedby')).toBe(description);
       if (!hidden) {
-        select.value = 'Something else';
-        select.dispatchEvent(new window.Event('change'));
+        const [partnership] = checked;
+        const other = form.querySelector('[data-topic="something-else"]');
+        other.click();
+        expect(hint.hidden).toBe(false);
+        partnership.click();
         expect(hint.hidden).toBe(true);
         expect(form.elements.message.getAttribute('aria-describedby')).toBe('safe-intake-note');
-        select.value = topic;
-        select.dispatchEvent(new window.Event('change'));
+        expect(other.checked).toBe(true);
+        other.click();
+        partnership.click();
         expect(hint.hidden).toBe(false);
       }
       form.elements.name.value = 'Test Partner';
@@ -220,6 +226,73 @@ describe('Cloudflare marketing build', () => {
       form.requestSubmit();
       expect(requests).toHaveLength(1);
       expect(requests[0].need).toBe(topic ? topic + ': Proposal and due date' : 'Proposal and due date');
+    } finally {
+      doc.window.close();
+    }
+  });
+
+  it('sends each chosen topic and preserves leadership choices when the group is collapsed', () => {
+    const doc = new JSDOM(read('contact.html'), {
+      runScripts: 'outside-only',
+      url: 'https://preview.example.test/contact?topic=embedded-hr&topic=managing-change&topic=unknown',
+    });
+    try {
+      const { window } = doc;
+      const requests = [];
+      window.fetch = (_url, options) => {
+        requests.push(JSON.parse(options.body));
+        return new Promise(() => {});
+      };
+      for (const script of window.document.scripts) {
+        if (!script.src) window.eval(script.text);
+      }
+      const form = window.document.querySelector('.bc-contact-form');
+      const more = form.querySelector('.topic-details');
+      expect(more.open).toBe(true);
+      expect(form.querySelector('[data-topic="managing-change"]').checked).toBe(true);
+      form.querySelector('[data-topic="team-cohesion"]').click();
+      expect(more.querySelector('.topic-count').textContent).toBe('2 selected');
+      expect(form.querySelector('[data-topic="leadership-development"]').checked).toBe(false);
+      more.open = false;
+      form.elements.name.value = 'Test Lead';
+      form.elements.email.value = 'lead@example.invalid';
+      form.elements.message.value = 'Can we set up a call?';
+      form.requestSubmit();
+      expect(requests).toHaveLength(1);
+      expect(requests[0].need).toBe('Embedded HR, Team cohesion, Managing change: Can we set up a call?');
+    } finally {
+      doc.window.close();
+    }
+  });
+
+  it('keeps lower-priority topics below core services and caps prefilled and manual topics at six', () => {
+    const doc = new JSDOM(read('contact.html'), {
+      runScripts: 'outside-only',
+      url: 'https://preview.example.test/contact?topic=leadership-development&topic=one-off-hr&topic=workplace-investigation&topic=governance-evaluation&topic=organization-design&topic=assessment&topic=embedded-hr',
+    });
+    try {
+      const { window } = doc;
+      for (const script of window.document.scripts) {
+        if (!script.src) window.eval(script.text);
+      }
+      const form = window.document.querySelector('.bc-contact-form');
+      const topLevel = [...form.querySelector('.topic-choices').querySelectorAll('input')];
+      expect(topLevel.slice(0, 9).map(choice => choice.dataset.topic)).toEqual([
+        'leadership-development', 'one-off-hr', 'workplace-investigation', 'governance-evaluation',
+        'organization-design', 'assessment', 'embedded-hr', 'practical-ai', 'ai-handoff-plan',
+      ]);
+      const status = form.querySelector('.topic-status');
+      const managingChange = form.querySelector('[data-topic="managing-change"]');
+      expect(form.querySelectorAll('input[name="topic"]:checked')).toHaveLength(6);
+      expect(status.textContent).toBe('6 of 6 selected');
+      managingChange.click();
+      expect(managingChange.checked).toBe(false);
+      expect(status.textContent).toBe('6 of 6 selected. Clear one to choose another.');
+      topLevel[1].click();
+      expect(status.textContent).toBe('5 of 6 selected');
+      managingChange.click();
+      expect(managingChange.checked).toBe(true);
+      expect(status.textContent).toBe('6 of 6 selected');
     } finally {
       doc.window.close();
     }
