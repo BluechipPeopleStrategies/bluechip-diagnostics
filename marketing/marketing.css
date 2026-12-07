@@ -192,7 +192,14 @@ body { margin: 0; }
 }
 #bcx .bc-specialist-list { padding: 0; list-style: none; }
 #bcx .bc-specialist-list .bc-stat { gap: 2px; border-color: #475974; }
-#bcx .bc-specialist-list h3 a { font-size: inherit; }
+#bcx .bc-specialist-list .bc-stat > a {
+  color: var(--gold-soft);
+  justify-self: start;
+  margin-top: 10px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 #bcx .bc-step-number {
   display: inline-grid;
   place-items: center;
@@ -294,6 +301,22 @@ body { margin: 0; }
 #bcx .bc-founder .bc-founder-role { margin: 4px 0 12px; color: #f1d395; font-weight: 600; }
 #bcx .bc-founder p { margin: 0 0 8px; max-width: 70ch; }
 #bcx .bc-founder p:last-child { margin-bottom: 0; }
+#bcx .bc-service-proof {
+  display: grid;
+  gap: 8px;
+  max-width: 63ch;
+  padding-inline-start: 14px;
+  border-inline-start: 1px solid rgba(226, 194, 122, .35);
+}
+#bcx .bc-service-proof p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+#bcx .bc-service-proof strong { color: var(--bone); }
+#bcx .bc-service-proof a { color: var(--gold-soft); text-underline-offset: 3px; }
+#bcx #hr-options .bc-service-proof { margin-block: 16px 20px; }
 #bcx .bc-related-note { margin-top: 18px; }
 #bcx .bc-related-note a, #bcx .bc-contact-alternative a, #bcx .ct-side a {
   color: #f1d395;

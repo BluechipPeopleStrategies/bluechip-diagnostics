@@ -146,7 +146,7 @@ body{background:#081426!important}
         <a href="#path">Compare leadership options</a>
         <small>Send a note. We’ll reply within two business days.</small>
       </div>
-      <p class="leadership-proof rise d4">Thomas Slifka runs a cohort-based leadership program in Alberta municipalities that includes team building and accountability.</p>
+      <p class="leadership-proof rise d4"><a href="/about#founder">Thomas Slifka</a> runs a cohort-based leadership program in Alberta municipalities that includes team building and accountability. Participants left with a clearer understanding of their own leadership behaviours and how to apply leadership principles in their day-to-day work.</p>
     </div>
     <div class="lvis">
       <img class="bc-engagement-art" src="/marketing-assets/leadership-program-path.webp" alt="" width="1536" height="1024" fetchpriority="high" decoding="async">
@@ -193,7 +193,7 @@ body{background:#081426!important}
           <button type="button" class="pathb" id="p-culture" aria-pressed="false" aria-controls="detail"><span><span class="nm">We need to understand how our culture works</span><span class="wt">Culture assessment</span></span></button>
           <button type="button" class="pathb" id="p-pulse" aria-pressed="false" aria-controls="detail"><span><span class="nm">Our team feels stretched or disconnected</span><span class="wt">Team survey</span></span></button>
         </div>
-        <noscript><p><a href="/contact">Tell us what your leaders need</a> and we’ll help you choose a starting point.</p></noscript>
+        <noscript><p><a href="/contact?topic=leadership-development">Tell us what your leaders need</a> and we’ll help you choose a starting point.</p></noscript>
       </div>
       <section class="detail glass" id="detail" tabindex="-1" aria-label="Recommended leadership starting point"></section>
     </div>
@@ -240,7 +240,7 @@ function render(){
   b.append(sz); g.append(a,b); d.append(g);
   const w=el('div','who'); w.append(el('p',null,'BlueChip leads the work. Specialists join by topic, with your approval:'));
   const tg=el('div','tags'); p.topics.forEach(t=>tg.append(el('span','tag',t))); w.append(tg); d.append(w);
-  const next=el('a','btn','Talk to us about '+p.name.toLowerCase()); next.href='/contact'; next.style.justifySelf='start'; d.append(next);
+  const next=el('a','btn','Talk to us about '+p.name.toLowerCase()); next.href='/contact?topic=leadership-development'; next.style.justifySelf='start'; d.append(next);
   d.classList.remove('swap'); void d.offsetWidth; d.classList.add('swap');
 }
 PATHS.forEach(p => document.getElementById('p-'+p.id).addEventListener('click', () => {
