@@ -161,6 +161,66 @@ describe('Cloudflare marketing build', () => {
     }
   });
 
+  it('makes the partner offer reachable from About and the marketing footers', () => {
+    const href = '/partner-with-bluechip';
+    const partner = page('partner-with-bluechip');
+    expect(partner.querySelector('h1').textContent).toMatch(/subcontract/i);
+    expect(page('about').querySelector('section a[href="' + href + '"]')).toBeTruthy();
+    for (const slug of ['index', 'about', 'services', 'terms', 'partner-with-bluechip']) {
+      const links = page(slug).querySelectorAll('footer a[href="' + href + '"]');
+      expect(links, slug).toHaveLength(1);
+    }
+    const action = partner.querySelector('main a[href^="/contact"]');
+    expect(action.textContent.trim()).toBe('Discuss a bid or project');
+    expect(action.getAttribute('href')).toBe('/contact?topic=partnership');
+  });
+
+  it.each([
+    ['/contact?topic=partnership', 'Subcontracting partnership', false],
+    ['/contact', '', true],
+    ['/contact?topic=other', '', true],
+  ])('keeps the contact handoff specific to %s', (path, topic, hidden) => {
+    const doc = new JSDOM(read('contact.html'), {
+      runScripts: 'outside-only',
+      url: 'https://preview.example.test' + path,
+    });
+    try {
+      const { window } = doc;
+      const requests = [];
+      window.fetch = (_url, options) => {
+        requests.push(JSON.parse(options.body));
+        return new Promise(() => {});
+      };
+      for (const script of window.document.scripts) {
+        if (!script.src) window.eval(script.text);
+      }
+      const form = window.document.querySelector('.bc-contact-form');
+      expect(form.elements.topic.value).toBe(topic);
+      const hint = form.querySelector('#partnership-message-hint');
+      expect(hint.hidden).toBe(hidden);
+      const chip = form.querySelector('[data-v="Subcontracting partnership"]');
+      expect(chip.getAttribute('aria-checked')).toBe(String(!hidden));
+      if (!hidden) {
+        expect(chip.tabIndex).toBe(0);
+        chip.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'ArrowRight' }));
+        expect(form.elements.topic.value).toBe('Something else');
+        expect(hint.hidden).toBe(true);
+        chip.click();
+        expect(hint.hidden).toBe(false);
+      }
+      expect(form.elements.message.getAttribute('aria-describedby'))
+        .toBe(hidden ? null : hint.id);
+      form.elements.name.value = 'Test Partner';
+      form.elements.email.value = 'partner@example.invalid';
+      form.elements.message.value = 'Proposal and due date';
+      form.requestSubmit();
+      expect(requests).toHaveLength(1);
+      expect(requests[0].need).toBe(topic ? topic + ': Proposal and due date' : 'Proposal and due date');
+    } finally {
+      doc.window.close();
+    }
+  });
+
   it('links every published local page and asset and keeps lead intake on Vercel', () => {
     const paths = new Set(readdirSync(output));
     const assets = new Set(readdirSync(join(output, 'marketing-assets')));

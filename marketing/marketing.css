@@ -185,3 +185,91 @@ body { margin: 0; }
     transform: translateX(-50%);
   }
 }
+
+/* Subcontracting partner page. */
+#bcx a.bc-partner-about-link { color: #f1d395; text-decoration: underline; text-underline-offset: .2em; }
+.bc-partner {
+  display: grid;
+  gap: clamp(44px, 7vw, 92px);
+  padding-block: clamp(44px, 6.5vw, 88px) 64px;
+  line-height: 1.6;
+}
+.bc-partner-hero, .bc-partner-outro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+}
+.bc-partner h1, .bc-partner h2, .bc-partner h3 {
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  line-height: 1.13;
+  text-wrap: balance;
+}
+.bc-partner h1 {
+  font-size: clamp(36px, 5.25vw, 69px);
+  letter-spacing: -.028em;
+}
+.bc-partner h2 { font-size: clamp(26px, 3.3vw, 42px); }
+.bc-partner h3, .bc-partner-proof h2 { font-size: clamp(23px, 2.3vw, 29px); }
+.bc-partner p { color: #d7dce7; }
+.bc-partner .bc-partner-kicker {
+  margin: 0 0 12px;
+  color: #e8cc87;
+  font-size: .875rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.bc-partner .bc-partner-lead {
+  max-width: 52ch;
+  margin: 20px 0 24px;
+  font-size: clamp(18px, 1.65vw, 21px);
+}
+.bc-partner .bc-partner-note { margin: 10px 0 0; font-size: .875rem; }
+.bc-partner a { color: #f1d395; text-underline-offset: .2em; }
+.bc-partner a:focus-visible { outline: 2px solid #f1d395; outline-offset: 5px; }
+.bc-partner .bc-partner-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  box-sizing: border-box;
+  padding: 8px 19px;
+  border-radius: 999px;
+  background: #e8cc87;
+  color: #0b1a33;
+  font-weight: 700;
+  text-decoration: none;
+}
+.bc-partner .bc-partner-action:hover { background: #f1d395; }
+.bc-partner-panel {
+  padding: clamp(20px, 3.2vw, 34px);
+  border: 1px solid #a78341;
+  border-radius: 16px;
+  background: #12213b;
+}
+.bc-partner-proof { background: linear-gradient(140deg, #243b62, #142443); }
+.bc-partner-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 22px;
+}
+.bc-partner-grid article {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
+.bc-partner-grid a { margin-top: auto; }
+.bc-partner-outro p { margin-bottom: 0; }
+.bc-partner-outro a { justify-self: start; }
+#bcx .bc-contact-form #partnership-message-hint {
+  margin: 0;
+  color: #d7dce7;
+  font-size: .875rem;
+}
+@media (max-width: 720px) {
+  .bc-partner-hero, .bc-partner-grid, .bc-partner-outro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

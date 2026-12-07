@@ -256,7 +256,7 @@ body{background:#081426!important}
     </div>
 
     <div class="bc-form-row">
-      <label id="topic-l">What's this about?</label><div class="ct-chips" role="radiogroup" aria-label="What's this about? (optional)"><button type="button" class="ct-chip" role="radio" aria-checked="false" tabindex="-1" data-v="The AI Handoff Plan">The AI Handoff Plan</button><button type="button" class="ct-chip" role="radio" aria-checked="false" tabindex="-1" data-v="Practical AI and/or Embedded HR">Practical AI and/or Embedded HR</button><button type="button" class="ct-chip" role="radio" aria-checked="false" tabindex="-1" data-v="Leadership development">Leadership development</button><button type="button" class="ct-chip" role="radio" aria-checked="false" tabindex="-1" data-v="Assessment">Assessment</button><button type="button" class="ct-chip" role="radio" aria-checked="false" tabindex="-1" data-v="Governance evaluation">Governance evaluation</button><button type="button" class="ct-chip" role="radio" aria-checked="false" tabindex="-1" data-v="Workplace investigation">Workplace investigation</button><button type="button" class="ct-chip" role="radio" aria-checked="false" tabindex="-1" data-v="Org architecture">Org architecture</button><button type="button" class="ct-chip" role="radio" aria-checked="false" tabindex="-1" data-v="Something else">Something else</button></div>
+      <label id="topic-l">What's this about?</label><div class="ct-chips" role="radiogroup" aria-label="What's this about? (optional)"><button type="button" class="ct-chip" role="radio" aria-checked="false" tabindex="-1" data-v="The AI Handoff Plan">The AI Handoff Plan</button><button type="button" class="ct-chip" role="radio" aria-checked="false" tabindex="-1" data-v="Practical AI and/or Embedded HR">Practical AI and/or Embedded HR</button><button type="button" class="ct-chip" role="radio" aria-checked="false" tabindex="-1" data-v="Leadership development">Leadership development</button><button type="button" class="ct-chip" role="radio" aria-checked="false" tabindex="-1" data-v="Assessment">Assessment</button><button type="button" class="ct-chip" role="radio" aria-checked="false" tabindex="-1" data-v="Governance evaluation">Governance evaluation</button><button type="button" class="ct-chip" role="radio" aria-checked="false" tabindex="-1" data-v="Workplace investigation">Workplace investigation</button><button type="button" class="ct-chip" role="radio" aria-checked="false" tabindex="-1" data-v="Org architecture">Org architecture</button><button type="button" class="ct-chip" role="radio" aria-checked="false" tabindex="-1" data-v="Subcontracting partnership">Subcontracting partnership</button><button type="button" class="ct-chip" role="radio" aria-checked="false" tabindex="-1" data-v="Something else">Something else</button></div>
       <select id="topic" name="topic" class="ct-topic-select" tabindex="-1" aria-hidden="true">
         <option value="">Select one (optional)</option>
         <option value="The AI Handoff Plan">The AI Handoff Plan</option>
@@ -269,6 +269,7 @@ body{background:#081426!important}
         <option value="Org architecture">Org architecture</option>
         <option value="Assessment">Assessment</option>
         <option value="Speaking">Speaking</option>
+        <option value="Subcontracting partnership">Subcontracting partnership</option>
         <option value="General question">General question</option>
         <option value="Something else">Something else</option>
       </select>
@@ -293,6 +294,7 @@ body{background:#081426!important}
     </div>
     <div class="bc-form-row">
       <label for="message">Message <span class="bc-required">*</span></label>
+      <p id="partnership-message-hint" hidden>For a subcontracting inquiry, include the scope, the deadline and whether you’re preparing a bid or delivering a project.</p>
       <textarea id="message" name="message" rows="4" required="" placeholder="What would you like to talk about?"></textarea>
     </div>
 
@@ -371,15 +373,42 @@ body{background:#081426!important}
 <script>
 (function(){
   var form = document.querySelector('.bc-contact-form'); if (!form) return;
-  var sel = form.querySelector('#topic'), chips = [].slice.call(form.querySelectorAll('.ct-chip'));
-  chips.forEach(function(c){ c.addEventListener('click', function(){
-    var on = c.getAttribute('aria-checked') !== 'true';
-    chips.forEach(function(x){ x.setAttribute('aria-checked', 'false'); x.tabIndex = -1; });
-    c.setAttribute('aria-checked', String(on)); c.tabIndex = 0; sel.value = on ? c.getAttribute('data-v') : '';
-  }); });
-  if (chips.length) chips[0].tabIndex = 0;
-  /* message box grows with the text */
+  var sel = form.querySelector('#topic');
+  var chips = Array.from(form.querySelectorAll('.ct-chip'));
   var ta = form.querySelector('#message');
+  var hint = form.querySelector('#partnership-message-hint');
+  var partnerTopic = 'Subcontracting partnership';
+
+  function setTopic(chip, on) {
+    chips.forEach(function (choice) {
+      choice.setAttribute('aria-checked', String(on && choice === chip));
+      choice.tabIndex = choice === chip ? 0 : -1;
+    });
+    sel.value = on ? chip.dataset.v : '';
+    hint.hidden = sel.value !== partnerTopic;
+    if (hint.hidden) ta.removeAttribute('aria-describedby');
+    else ta.setAttribute('aria-describedby', hint.id);
+  }
+
+  chips.forEach(function (chip, index) {
+    chip.addEventListener('click', function () {
+      setTopic(chip, chip.getAttribute('aria-checked') !== 'true');
+    });
+    chip.addEventListener('keydown', function (event) {
+      var step = {ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1}[event.key];
+      if (!step) return;
+      event.preventDefault();
+      var next = chips[(index + step + chips.length) % chips.length];
+      setTopic(next, true);
+      next.focus();
+    });
+  });
+  if (chips.length) chips[0].tabIndex = 0;
+  if (new URLSearchParams(window.location.search).get('topic') === 'partnership') {
+    var partner = chips.find(function (chip) { return chip.dataset.v === partnerTopic; });
+    if (partner) setTopic(partner, true);
+  }
+  /* message box grows with the text */
   if (ta) { var grow = function(){ ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight + 2, 420) + 'px'; }; ta.addEventListener('input', grow); }
 })();
 </script>
