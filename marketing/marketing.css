@@ -316,7 +316,44 @@ body { margin: 0; }
 }
 #bcx .bc-service-proof strong { color: var(--bone); }
 #bcx .bc-service-proof a { color: var(--gold-soft); text-underline-offset: 3px; }
-#bcx #hr-options .bc-service-proof { margin-block: 16px 20px; }
+#bcx #hr-options .bc-choice {
+  border-color: rgb(226 194 122 / 24%);
+  background: linear-gradient(145deg, rgb(41 60 96 / 44%), rgb(16 30 51 / 35%));
+  grid-template-rows: auto 1fr auto;
+}
+#bcx .bc-hr-lead { margin: 10px 0 0; color: var(--muted); }
+#bcx .bc-hr-lead a { color: var(--gold-soft); text-decoration: underline; text-underline-offset: 3px; }
+#bcx #hr-options > .bc-hr-functions { margin-block: clamp(30px, 5vw, 56px) 0; }
+#bcx .bc-hr-functions > h3 { margin: 0; font-size: clamp(23px, 3vw, 32px); }
+#bcx .bc-hr-functions > p { margin: 8px 0 20px; color: var(--muted); }
+#bcx .bc-hr-functions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: clamp(12px, 2vw, 20px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#bcx .bc-hr-functions-grid li {
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, rgb(44 66 111 / 30%), rgb(21 34 52 / 9%));
+}
+#bcx .bc-hr-functions-grid h4 { margin: 0 0 5px; font: 600 16px/1.4 var(--body); color: var(--bone); }
+#bcx .bc-hr-functions-grid p { margin: 0; color: var(--muted); line-height: 1.5; }
+#bcx .bc-hr-functions-grid a { color: var(--gold-soft); text-decoration: underline; text-underline-offset: 3px; }
+#bcx .bc-hr-example {
+  padding-block-start: clamp(24px, 4vw, 44px);
+  border-top: 1px solid rgb(226 194 122 / 20%);
+}
+#bcx .bc-hr-example-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: clamp(18px, 3vw, 42px);
+  margin-top: 20px;
+}
+#bcx .bc-hr-example-grid h3 { margin: 0 0 6px; font: 600 16px/1.4 var(--body); color: var(--gold-soft); }
+#bcx .bc-hr-example-grid p { margin: 0; color: var(--muted); line-height: 1.55; }
 #bcx .bc-related-note { margin-top: 18px; }
 #bcx .bc-related-note a, #bcx .bc-contact-alternative a, #bcx .ct-side a {
   color: #f1d395;

@@ -47,7 +47,7 @@ describe('Cloudflare marketing build', () => {
     expect(services.querySelector('a[href="/leadership#path"]')).toBeTruthy();
     expect(services.querySelector('a[href="/embedded-hr-retainers#hr-options"]')).toBeTruthy();
     const hr = page('embedded-hr-retainers');
-    expect([...hr.querySelectorAll('#hr-options h3')].map(heading => heading.textContent)).toEqual([
+    expect([...hr.querySelectorAll('#hr-options > .bc-choice-grid h3')].map(heading => heading.textContent)).toEqual([
       'One-off HR support', 'Embedded HR',
     ]);
   });
@@ -230,8 +230,11 @@ describe('Cloudflare marketing build', () => {
     expect([...services.querySelectorAll('.bc-service-options h2')].map(heading => heading.textContent)).toEqual([
       'Leadership and team development', 'One-off and embedded HR', 'Governance evaluations', 'Practical AI',
     ]);
+    expect([...services.querySelectorAll('.bc-service-options article:first-child a')].map(link => link.getAttribute('href'))).toEqual([
+      '/leadership#path', '/leadership-cohort', '/assessments',
+    ]);
     expect([...services.querySelectorAll('.bc-specialist-list a')].map(link => link.getAttribute('href'))).toEqual([
-      '/leadership-cohort', '/assessments', '/workplace-investigations', '/org-architecture',
+      '/workplace-investigations', '/org-architecture',
     ]);
   });
 
@@ -249,7 +252,7 @@ describe('Cloudflare marketing build', () => {
 
   it('follows the two HR options with an ordered roadmap and keeps the contact path', () => {
     const hr = page('embedded-hr-retainers');
-    expect([...hr.querySelectorAll('#hr-options + #hr-roadmap ol > li h3')].map(heading => heading.textContent)).toEqual([
+    expect([...hr.querySelectorAll('#hr-options + #embedded-hr-example + #hr-roadmap ol > li h3')].map(heading => heading.textContent)).toEqual([
       'Tell us what you need', 'Agree on scope and fee', 'Work with your HR partner',
     ]);
     expect(hr.querySelector('section[aria-labelledby="ctah"] a').getAttribute('href')).toBe('/contact');
