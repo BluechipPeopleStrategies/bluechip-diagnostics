@@ -229,7 +229,7 @@ body { margin: 0; }
 #bcx .bc-contact-alternative { margin: 0 0 18px; }
 #bcx .bc-contact-form #safe-intake-note { margin: 0; color: #d7dce7; font-size: .875rem; }
 @media (max-width: 550px) {
-  #bcx .bc-founder { grid-template-columns: minmax(0, 1fr); }
+  #bcx .bc-founder.glass { grid-template-columns: minmax(0, 1fr); }
   #bcx .bc-founder img { width: 112px; }
 }
 
