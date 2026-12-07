@@ -1,7 +1,7 @@
 /* global process */
 import { sendOpenPhoneSms, sendLeadEmail } from './lead.js';
 
-// Daily lead-path check (Vercel cron, see vercel.json). Sends one test text to the lead
+// Daily lead-path check on the hosting platform schedule. Sends one test text to the lead
 // alert number and one email to the lead inbox. If the text fails, the email says so in
 // the subject line. If the email fails, a text alert goes out instead. Added 2026-09-24
 // after chat leads were silently dropped (honeypot autofill) and Quo ran out of credits.
@@ -24,7 +24,7 @@ export default async function handler(req, res) {
     html: `<div style="font-family:Arial,sans-serif;line-height:1.5"><p><strong>Daily lead check</strong>, ${when}</p><p>Text alerts: ${smsLine}<br>Email alerts: working (you're reading this)</p>${fix}<p style="color:#666;font-size:13px">Sent automatically every morning by bluechip-diagnostics (api/lead-selftest).</p></div>`,
   });
   if (!emailSent && sms.sent) {
-    await sendOpenPhoneSms({ to, content: 'ACTION NEEDED: BlueChip lead EMAILS are failing (daily check). Texts still work. Check the Resend settings on Vercel.' });
+    await sendOpenPhoneSms({ to, content: 'ACTION NEEDED: BlueChip lead EMAILS are failing (daily check). Texts still work. Check the Resend configuration for the diagnostics API.' });
   }
   if (!emailSent || !sms.sent) console.error('lead-selftest: failure', { smsSent: sms.sent, emailSent });
   return res.status(200).json({ ok: sms.sent && emailSent, smsSent: sms.sent, emailSent });
