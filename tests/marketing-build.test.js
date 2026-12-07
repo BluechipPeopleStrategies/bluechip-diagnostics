@@ -28,7 +28,7 @@ describe('Cloudflare marketing build', () => {
 
   it('keeps the homepage network without the unverified experience date', () => {
     expect(read('index.html')).not.toMatch(/\b1854\b|eraYear|Hundreds of years/);
-    expect(page('index').querySelector('.orbit[aria-label]').getAttribute('aria-label')).toContain('BlueChip network');
+    expect(page('index').querySelectorAll('#why .bc-collaboration-flow li')).toHaveLength(3);
   });
 
   it('provides the same main navigation and working inquiry links across marketing pages', () => {
@@ -323,30 +323,38 @@ describe('Cloudflare marketing build', () => {
     expect(leadership.querySelector('.ladder a[href="/assessments#assessment-scope"]')).toBeTruthy();
   });
 
-  it('follows the two HR options with an ordered roadmap and keeps the contact path', () => {
+  it('compares the outcomes of each HR option and explains written scoping before the inquiry', () => {
     const hr = page('embedded-hr-retainers');
-    expect([...hr.querySelectorAll('#hr-options + #embedded-hr-example + #hr-roadmap ol > li h3')].map(heading => heading.textContent)).toEqual([
-      'Tell us what you need', 'Agree on scope and fee', 'Work with your HR partner',
+    const options = [...hr.querySelectorAll('#hr-options .bc-hr-result')];
+    expect(options.map(option => option.textContent)).toEqual([
+      'You leave with A written handoff and next steps.',
+      'We agree on When to meet and review your priorities.',
     ]);
+    expect(hr.querySelector('section[aria-labelledby="ctah"] p').textContent).toMatch(/agree in writing on scope, fees and any access/);
     expect(hr.querySelector('section[aria-labelledby="ctah"] a').getAttribute('href')).toBe('/contact');
   });
 
-  it('presents each assessment scope with a shared report and debrief', () => {
-    const scope = page('assessments').querySelector('#assessment-scope');
-    expect(scope).toBeTruthy();
+  it('presents the three assessment scopes and describes the shared deliverable once', () => {
+    const assessments = page('assessments');
+    const scope = assessments.querySelector('#assessment-scope');
     expect([...scope.querySelectorAll('h3')].map(heading => heading.textContent)).toEqual([
       'Individual', 'Team', 'Organization',
     ]);
-    expect(scope.textContent).toMatch(/confidential report and a structured debrief/);
+    expect(assessments.querySelector('#bcx .wrap').textContent.match(/confidential report and a structured debrief/g)).toHaveLength(1);
   });
 
   it('makes the founder, safe contact path and FAQ findable across marketing entry points', () => {
     const about = page('about');
     expect(about.querySelector('#founder h2').textContent).toBe('Thomas Slifka');
     expect(about.querySelector('.lhero .ctas a').getAttribute('href')).toBe('/contact');
-    expect(about.querySelector('[aria-labelledby="doorsh"] .bc-choice-grid').querySelectorAll('article')).toHaveLength(4);
+    expect(about.querySelector('#why a[href="/services"]')).toBeTruthy();
+    expect(about.querySelector('.avis figure')).toBeNull();
+    expect(about.querySelector('#founder a[href="https://www.psychometrics.com/"]')).toBeTruthy();
+    const expectedLinks = ['/services', '/about', '/contact', '/partner-with-bluechip', '/free-diagnostics', '/faq', '/privacy', '/terms', '/refund-policy'];
     for (const slug of ['index', 'about', 'services', 'leadership', 'contact', 'terms', 'partner-with-bluechip']) {
-      expect(page(slug).querySelectorAll('footer a[href="/faq"]'), slug).toHaveLength(1);
+      const footer = page(slug).querySelector('footer.bc-footer');
+      expect(footer.querySelector('.tag'), slug).toBeNull();
+      expect([...footer.querySelectorAll('a')].map(link => link.getAttribute('href')), slug).toEqual(expectedLinks);
     }
     const contact = page('contact');
     expect(contact.querySelector('#safe-intake-note').textContent).toMatch(/Leave out names, case details and documents/);

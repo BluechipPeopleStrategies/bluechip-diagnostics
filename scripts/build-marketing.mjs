@@ -26,7 +26,7 @@ const navLinks = (slug) => navItems.map(([href, label]) => {
 const primaryNav = navLinks();
 const faqLink = '<a href="/faq">FAQ</a>';
 const partnerLink = '<a href="/partner-with-bluechip">Partner with BlueChip</a>';
-const footer = '<footer class="bc-shell bc-footer"><nav aria-label="Footer"><a href="/contact">Contact</a>' + partnerLink + faqLink + '<a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refund-policy">Refund policy</a></nav></footer>';
+const footer = '<footer class="bc-shell bc-footer"><span>BlueChip People Strategies</span><nav aria-label="Footer"><a href="/services">Services</a><a href="/about">About</a><a href="/contact">Contact</a>' + partnerLink + '<a href="/free-diagnostics">Free checks</a>' + faqLink + '<a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refund-policy">Refund policy</a></nav></footer>';
 
 function readJson(name) {
   return JSON.parse(readFileSync(join(source, name), 'utf8').replace(/^\uFEFF/, ''));
@@ -98,8 +98,7 @@ function authoredPage(slug, { title, description, shell, noIndex }) {
         nav.append(mobile);
       }
     }
-    doc.querySelector('footer nav[aria-label="Footer"] a[href="/contact"]')
-      ?.insertAdjacentHTML('afterend', partnerLink + faqLink);
+    doc.querySelector('#bcx footer')?.remove();
     // Keep inquiry links usable on the private preview and if the widget fails to load.
     for (const button of doc.querySelectorAll('button[data-bcw-open]')) {
       const fallback = doc.createElement('a');
@@ -115,7 +114,7 @@ function authoredPage(slug, { title, description, shell, noIndex }) {
         element.remove();
         return element.outerHTML;
       }).join('\n');
-    body = `<main id="main-content">${doc.body.innerHTML}</main>`;
+    body = `<main id="main-content">${doc.body.innerHTML}</main>${footer}`;
     window.close();
   } else {
     const className = shell === 'legal' ? 'bc-article' : 'bc-partner';

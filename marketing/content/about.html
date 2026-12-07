@@ -116,7 +116,7 @@ body{background:#081426!important}
 /* About v2 additions */#bcx .doors{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}#bcx .door{padding:24px;display:grid;gap:10px;align-content:start}#bcx .door img{width:100%;max-height:210px;object-fit:cover;border-radius:14px}#bcx .door .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#e2c27a}#bcx .door b{font-size:22px}#bcx .door p{margin:0}#bcx .door a{color:#e2c27a;font-weight:600;text-underline-offset:3px}#bcx .door .more{font-size:14px;color:rgba(255,255,255,.75)}#bcx .founder{max-width:760px;margin:22px auto 0}
 @media (max-width:900px){#bcx .doors{grid-template-columns:1fr}}
 
-/* About hero assessment illustration */
+/* Layered About hero artwork */
 #bcx .hero-text .who {
   border: 0;
   background: linear-gradient(90deg, rgba(165, 186, 222, .25), transparent 88%) top left / 100% 1px no-repeat;
@@ -129,74 +129,23 @@ body{background:#081426!important}
   max-width: 460px;
   aspect-ratio: 1.14;
 }
+#bcx .avis::before {
+  content: "";
+  position: absolute;
+  inset: 9% 2% 1%;
+  background: radial-gradient(ellipse at 64% 56%, rgba(92, 130, 200, .24), transparent 65%),
+    radial-gradient(ellipse at 58% 72%, rgba(226, 194, 122, .10), transparent 55%);
+}
 #bcx .avis img {
   position: absolute;
-  inset: auto 11% -1% -6%;
-  width: 95%;
+  inset: auto 0 0 0;
+  width: 100%;
   max-width: none;
   display: block;
   filter: saturate(.8);
   mask-image: radial-gradient(ellipse 54% 51% at 59% 49%, #000 47%, transparent 100%),
     linear-gradient(90deg, transparent, #000 13%, #000 76%, transparent);
   mask-composite: intersect;
-}
-#bcx .avis-profile {
-  position: absolute;
-  inset: 0 0 auto auto;
-  z-index: 1;
-  width: min(68%, 290px);
-  margin: 0;
-  padding: 4% 3.5% 6% 6%;
-}
-#bcx .avis-profile figcaption {
-  margin-bottom: 10px;
-  color: #e2c27a;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-}
-#bcx .avis-profile dl {
-  display: grid;
-  gap: 8px;
-  margin: 0;
-}
-#bcx .avis-profile dl > div {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 3px 10px;
-  align-items: baseline;
-  color: #bac9dc;
-  font-size: 12px;
-  line-height: 1.35;
-}
-#bcx .avis-profile dd {
-  margin: 0;
-  font-variant-numeric: tabular-nums;
-}
-#bcx .avis-profile .avis-track {
-  grid-column: 1 / -1;
-  min-height: 2px;
-  background: linear-gradient(90deg, rgba(159, 183, 221, .26), rgba(159, 183, 221, .07));
-}
-#bcx .avis-track span {
-  display: block;
-  width: var(--score);
-  height: 2px;
-  background: linear-gradient(90deg, rgba(159, 183, 221, .35), #a6b9d6);
-}
-#bcx .avis-track .avis-focus {
-  background: linear-gradient(90deg, rgba(226, 194, 122, .3), #e2c27a);
-}
-#bcx .avis-profile p {
-  margin: 10px 0 0;
-  color: #bac9dc;
-  font-size: 11px;
-  line-height: 1.35;
-}
-#bcx .avis-profile strong {
-  color: #e2c27a;
-  font-weight: 600;
 }
 #bcx .bc-work-examples {
   display: grid;
@@ -231,8 +180,7 @@ body{background:#081426!important}
 @media (max-width: 560px) {
   #bcx .lhero { gap: 14px; }
   #bcx .avis { aspect-ratio: 1.1; }
-  #bcx .avis img { inset: auto 11% -1% 1%; width: 88%; }
-  #bcx .avis-profile { width: 68%; }
+  #bcx .avis img { inset: auto 0 0; width: 100%; }
   #bcx .bc-work-examples { grid-template-columns: 1fr; gap: 24px; }
 }
 </style>
@@ -257,25 +205,6 @@ body{background:#081426!important}
     </div>
     <div class="avis">
       <img src="/marketing-assets/33e5d657ef21164d38a6.webp" alt="" decoding="async">
-      <figure class="avis-profile">
-        <figcaption>Illustrative scores out of 100</figcaption>
-        <dl>
-          <div>
-            <dt>Decision-making</dt><dd>78</dd>
-            <dd class="avis-track" aria-hidden="true"><span style="--score: 78%"></span></dd>
-          </div>
-          <div>
-            <dt>Team communication</dt><dd>84</dd>
-            <dd class="avis-track" aria-hidden="true"><span style="--score: 84%"></span></dd>
-          </div>
-          <div>
-            <dt>Follow-through</dt><dd>62</dd>
-            <dd class="avis-track" aria-hidden="true"><span class="avis-focus" style="--score: 62%"></span></dd>
-          </div>
-        </dl>
-        <p>Sample team assessment. These example scores help a team choose where to focus first.</p>
-        <p><strong>Focus next</strong> · Follow-through</p>
-      </figure>
     </div>
   </section>
 
@@ -285,73 +214,47 @@ body{background:#081426!important}
       <h2 id="founder-heading">Thomas Slifka</h2>
       <p class="bc-founder-role">Founder and principal consultant</p>
       <p>Thomas’s background includes municipal HR in Alberta, work with nonprofit boards, and senior roles in provincial sport and post-secondary education.</p>
-      <p>Over the past five years, Thomas has focused on leadership and team development. BlueChip runs a variety of tailored leadership programs for all types of organizations across Alberta. One example is its cohort for Alberta municipal leaders. His HR and leadership work includes critical conversations, team values, succession planning and organizational design that clarifies who makes decisions and who’s accountable.</p>
+      <p>Over the past five years, Thomas has focused exclusively on <a href="/embedded-hr-retainers#hr-options">senior HR consulting</a>, leadership development and team development. BlueChip runs a variety of <a href="/leadership">tailored leadership programs</a> for all types of organizations across Alberta, including a <a href="/leadership-cohort">cohort for Alberta municipal leaders</a>. The work includes <a href="/leadership#path">critical conversations, team values and succession planning</a>, and <a href="/org-architecture">organizational design</a> that clarifies who makes decisions and who’s accountable.</p>
       <p>When an engagement calls for expertise beyond his own, Thomas brings in trusted specialists from his network to help clients achieve the outcomes they set together.</p>
       <p>He served as the Alberta Basketball Association’s first commissioner and was named the Alberta Colleges Athletic Conference North Division Men’s Basketball Coach of the Year for 2015–16. He received the <a href="https://www.acacarchives.ca/documents/64D01C79D2DC8247767D7099D199F14FBA13C2F6.html">Al Bohonus Recognition Award</a> in 2021–22.</p>
-      <p>He holds a master’s degree in coaching from the University of Alberta, where he focused on using data to make better coaching decisions. He uses Psychometrics Canada’s professional assessment suite and BlueChip’s proprietary assessment tools to evaluate work style, development needs and readiness for management and leadership roles.</p>
-      <p>He completed workplace investigation training through the University of New Brunswick. He also trained in the Incident Command System (ICS) at levels 100, 200 and 300.</p>
+      <p>He holds a master’s degree in coaching from the University of Alberta, where he focused on using data to make better coaching decisions. He uses <a href="https://www.psychometrics.com/">Psychometrics Canada</a>’s professional assessment suite and <a href="/assessments">BlueChip’s proprietary assessment tools</a> to evaluate work style, development needs and readiness for management and leadership roles.</p>
+      <p>He completed <a href="/workplace-investigations">workplace investigation</a> training through the University of New Brunswick. He also trained in the Incident Command System (ICS) at levels 100, 200 and 300.</p>
       <p>He also ranked as high as 52nd in the world in online tournament poker. He’s made peace with missing the top 50. Mostly.</p>
     </div>
   </section>
 
   <section aria-labelledby="work-examples">
-    <div class="sec-head"><h2 id="work-examples">Q4 2026 engagements</h2><p class="lead">Recent examples of Thomas Slifka’s work with organizations.</p></div>
+    <div class="sec-head"><h2 id="work-examples">Q4 2026 engagements</h2><p class="lead">Recent examples of BlueChip’s work with organizations.</p></div>
     <ul class="bc-work-examples" role="list">
       <li>
         <img class="bc-engagement-art" src="/marketing-assets/team-change-bridge.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
         <h3>Team development during organizational change</h3>
-        <p>During significant organizational change, Thomas helped individuals and teams examine their own work styles, how they worked together and how their teams fit into the wider organization.</p>
+        <p>During a period of significant organizational change, BlueChip’s founder and principal consultant worked with the organization over several days. He helped people examine their own work styles, how those styles shaped teamwork and how teams worked across the organization.</p>
       </li>
       <li>
         <img class="bc-engagement-art" src="/marketing-assets/executive-succession-paths.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
         <h3>Executive advice on change management</h3>
-        <p>Thomas advised an executive on succession planning and employee relations during organizational change. One deliverable from the change-management work was a shared agreement within departments.</p>
+        <p>BlueChip advised an executive on succession planning and employee relations during organizational change. One deliverable from the change-management work was a shared agreement within departments.</p>
       </li>
       <li>
         <img class="bc-engagement-art" src="/marketing-assets/leadership-program-path.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
         <h3>Leadership program development</h3>
-        <p>Thomas presented on designing leadership programs and the value they can provide to organizations.</p>
+        <p>BlueChip’s founder presented on designing leadership programs and the value they can provide to organizations.</p>
       </li>
       <li>
         <img class="bc-engagement-art" src="/marketing-assets/learning-content-modules.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
         <h3>E-learning content development</h3>
-        <p>As a subcontracted subject-matter expert for an e-learning platform, Thomas designed scenarios, reviewed learning modules and developed course content.</p>
+        <p>BlueChip provided subject-matter expertise as a subcontractor for an e-learning platform, designing scenarios, reviewing learning modules and developing course content.</p>
       </li>
     </ul>
-  </section>
-
-  <section aria-labelledby="doorsh">
-    <div class="sec-head"><h2 id="doorsh">How we help</h2></div>
-    <div class="bc-choice-grid">
-      <article class="bc-choice"><h3>Leadership and team development</h3><p>Help leaders handle critical conversations, strengthen their teams and prepare successors.</p><a href="/leadership">Explore leadership development</a></article>
-      <article class="bc-choice"><h3>One-off and embedded HR</h3><p>Get help with a specific people decision or bring in a regular HR partner.</p><a href="/embedded-hr-retainers#hr-options">Compare HR options</a></article>
-      <article class="bc-choice"><h3>Governance evaluations</h3><p>Give your council or board a structured way to evaluate a chief administrative officer or executive director.</p><a href="/governance-evaluations">Explore governance evaluations</a></article>
-      <article class="bc-choice"><h3>Practical AI</h3><p>Find routine work AI could help with and decide what to try first.</p><a href="/#practical-ai">Explore practical AI</a></article>
-    </div>
   </section>
 
   <section id="why" aria-labelledby="whyh">
     <div class="sec-head">
       <h2 id="whyh">Who joins your project</h2>
       <p class="lead">Depending on the project, we may bring in a municipal executive, a post-secondary educator, or a specialist in psychology or trauma-informed practice. We explain what they’d contribute, and you approve who joins.</p>
+      <p><a href="/services">Explore our services</a></p>
     </div>
-  </section>
-
-  <section aria-labelledby="howh">
-    <div class="sec-head"><div class="eyebrow">How we work</div><h2 id="howh">From first conversation to putting it into practice</h2></div>
-    <ol class="bc-process">
-      <li><h3>Understand the issue</h3><p>We find out what is happening and tell you what we see.</p></li>
-      <li><h3>Agree on what fits</h3><p>We design for your team and bring in the expertise the work calls for.</p></li>
-      <li><h3>Put it into practice</h3><p>We check how it works in practice and can stay involved if you need us.</p></li>
-    </ol>
-  </section>
-
-  <section aria-labelledby="alsoh">
-    <div class="sec-head"><h2 id="alsoh">Specialist services</h2></div>
-    <ul class="bc-choice-grid bc-specialist-list" role="list">
-      <li class="bc-stat"><h3><a href="/workplace-investigations">Workplace investigations</a></h3><p>Review how we check independence, gather evidence and document findings.</p></li>
-      <li class="bc-stat"><h3><a href="/org-architecture">Organizational design</a></h3><p>Clarify roles, decision-making and accountability.</p></li>
-    </ul>
   </section>
 
   <section class="cta-band glass" aria-labelledby="ctah">
