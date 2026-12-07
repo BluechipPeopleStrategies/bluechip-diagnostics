@@ -221,6 +221,40 @@ describe('Cloudflare marketing build', () => {
     }
   });
 
+  it('names the four main service offers and preserves specialist destinations', () => {
+    const services = page('services');
+    expect([...services.querySelectorAll('.bc-service-options h2')].map(heading => heading.textContent)).toEqual([
+      'Leadership and team development', 'One-off and embedded HR', 'Governance evaluations', 'Practical AI',
+    ]);
+    expect([...services.querySelectorAll('.bc-specialist-list a')].map(link => link.getAttribute('href'))).toEqual([
+      '/leadership-cohort', '/assessments', '/workplace-investigations', '/org-architecture',
+    ]);
+  });
+
+  it('places team development in the Leadership introduction', () => {
+    const introduction = page('leadership').querySelector('section[aria-labelledby="h1"]');
+    expect(introduction.querySelector('.eyebrow').textContent).toBe('Leadership and team development');
+    expect(introduction.querySelector('.lead').textContent).toMatch(/critical conversations.*team values.*succession/);
+    expect(introduction.querySelector('a[href="#path"]')).toBeTruthy();
+  });
+
+  it('follows the two HR options with an ordered roadmap and keeps the contact path', () => {
+    const hr = page('embedded-hr-retainers');
+    expect([...hr.querySelectorAll('#hr-options + #hr-roadmap ol > li h3')].map(heading => heading.textContent)).toEqual([
+      'Tell us what you need', 'Agree on scope and fee', 'Work with your HR partner',
+    ]);
+    expect(hr.querySelector('section[aria-labelledby="ctah"] a').getAttribute('href')).toBe('/contact');
+  });
+
+  it('presents each assessment scope with a shared report and debrief', () => {
+    const scope = page('assessments').querySelector('#assessment-scope');
+    expect(scope).toBeTruthy();
+    expect([...scope.querySelectorAll('h3')].map(heading => heading.textContent)).toEqual([
+      'Individual', 'Team', 'Organization',
+    ]);
+    expect(scope.textContent).toMatch(/confidential report and a structured debrief/);
+  });
+
   it('links every published local page and asset and keeps lead intake on Vercel', () => {
     const paths = new Set(readdirSync(output));
     const assets = new Set(readdirSync(join(output, 'marketing-assets')));

@@ -67,10 +67,10 @@ body { margin: 0; }
   font-weight: 700;
 }
 .bc-mobile-nav { display: none; }
-#bcx #practical-ai { display: block; }
-#bcx #practical-ai h2 { margin-bottom: 10px; }
-#bcx #practical-ai p { max-width: 65ch; }
-#bcx #practical-ai .ctas { margin-top: 18px; }
+#bcx section#practical-ai { display: block; }
+#bcx section#practical-ai h2 { margin-bottom: 10px; }
+#bcx section#practical-ai p { max-width: 65ch; }
+#bcx section#practical-ai .ctas { margin-top: 18px; }
 #bcx .jbody p { margin: 8px 0 0; }
 #bcx .doors .door { min-width: 0; }
 #bcx .doors .door a { overflow-wrap: anywhere; }
@@ -185,6 +185,26 @@ body { margin: 0; }
     transform: translateX(-50%);
   }
 }
+
+#bcx .bc-service-options .bc-choice {
+  align-content: stretch;
+  grid-template-rows: auto 1fr auto;
+}
+#bcx .bc-specialist-list { padding: 0; list-style: none; }
+#bcx .bc-specialist-list .bc-stat { gap: 2px; border-color: #475974; }
+#bcx .bc-specialist-list h3 a { font-size: inherit; }
+#bcx .bc-step-number {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background: #f1d395;
+  color: #12213b;
+  font-weight: 700;
+}
+#bcx .bc-assessment-deliverable { margin-top: 18px; }
 
 /* Subcontracting partner page. */
 #bcx a.bc-partner-about-link { color: #f1d395; text-decoration: underline; text-underline-offset: .2em; }
