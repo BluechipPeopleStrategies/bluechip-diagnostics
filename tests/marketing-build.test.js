@@ -243,7 +243,7 @@ describe('Cloudflare marketing build', () => {
     const introduction = leadership.querySelector('section[aria-labelledby="h1"]');
     expect(introduction.querySelector('h1').textContent).toBe('Leadership and team development');
     expect(introduction.querySelector('.lead').textContent).toMatch(/workshops and cohort programs.*critical conversations.*prepare successors/);
-    expect(introduction.querySelector('.leadership-structure').textContent).toBe('Our organization design work clarifies who makes decisions and who’s accountable.');
+    expect(introduction.querySelector('.leadership-structure').textContent).toBe('Our organizational design work clarifies who makes decisions and who’s accountable.');
     expect(introduction.querySelector('a.btn').getAttribute('href')).toBe('/contact?topic=leadership-development');
     expect(introduction.querySelector('.ctas small').textContent).toMatch(/reply within two business days/);
     expect(introduction.querySelector('a[href="#path"]')).toBeTruthy();
