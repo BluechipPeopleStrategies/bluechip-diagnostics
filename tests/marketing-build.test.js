@@ -27,8 +27,29 @@ describe('Cloudflare marketing build', () => {
   });
 
   it('keeps the homepage network without the unverified experience date', () => {
-    expect(read('index.html')).not.toMatch(/\b1854\b|eraYear/);
+    expect(read('index.html')).not.toMatch(/\b1854\b|eraYear|Hundreds of years/);
     expect(page('index').querySelector('.orbit[aria-label]').getAttribute('aria-label')).toContain('BlueChip network');
+  });
+
+  it('provides the same main navigation and working inquiry links across marketing pages', () => {
+    const expected = ['/services', '/leadership', '/embedded-hr-retainers', '/#practical-ai', '/about', '/contact'];
+    for (const name of ['index', 'services', 'leadership', 'embedded-hr-retainers', 'about', 'workplace-investigations', 'faq']) {
+      const doc = page(name);
+      for (const selector of ['#bcx > .wrap > nav .links > a', '.bc-mobile-nav li a']) {
+        const links = [...doc.querySelectorAll(selector)].map(link => link.getAttribute('href'));
+        expect(links, name + ' ' + selector).toEqual(expected);
+      }
+      for (const inquiry of doc.querySelectorAll('a[data-bcw-open]')) {
+        expect(inquiry.getAttribute('href')).toBe('/contact');
+      }
+    }
+    const services = page('services');
+    expect(services.querySelector('a[href="/leadership#path"]')).toBeTruthy();
+    expect(services.querySelector('a[href="/embedded-hr-retainers#hr-options"]')).toBeTruthy();
+    const hr = page('embedded-hr-retainers');
+    expect([...hr.querySelectorAll('#hr-options h3')].map(heading => heading.textContent)).toEqual([
+      'One-off HR support', 'Embedded HR',
+    ]);
   });
 
   it('serves marketing pages without analytics and keeps the chat widget on public hosts', () => {

@@ -120,3 +120,68 @@ body { margin: 0; }
   }
   .bc-mobile-nav li a { display: inline-block; padding: 10px 0; }
 }
+
+/* Marketing service choices, research and process diagrams. */
+#bcx .bc-service-hero { grid-template-columns: 1fr; min-height: 0; padding-bottom: 0; }
+#bcx .bc-choice-grid, #bcx .bc-evidence, #bcx .bc-process {
+  display: grid;
+  gap: 14px;
+  margin-top: 24px;
+}
+#bcx .bc-choice-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#bcx .bc-evidence, #bcx .bc-process { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#bcx .bc-process { list-style: none; padding: 0; gap: 28px; }
+#bcx .bc-choice, #bcx .bc-stat, #bcx .bc-process li {
+  min-width: 0;
+  padding: clamp(18px, 3vw, 30px);
+  border: 1px solid #a78341;
+  border-radius: 16px;
+  background: #12213b;
+  color: #fff;
+}
+#bcx .bc-choice { display: grid; gap: 10px; align-content: start; }
+#bcx .bc-choice h2, #bcx .bc-choice h3, #bcx .bc-stat h3, #bcx .bc-process h3 {
+  margin: 0;
+  font-size: clamp(20px, 2.3vw, 30px);
+  line-height: 1.18;
+}
+#bcx .bc-choice p, #bcx .bc-stat p, #bcx .bc-process p { margin: 8px 0; color: #d7dce7; }
+#bcx .bc-choice a, #bcx .bc-stat a {
+  color: #f1d395;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+#bcx .bc-choice a { justify-self: start; font-weight: 600; }
+#bcx .bc-choice-links { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+#bcx .bc-stat { display: grid; align-content: start; gap: 10px; }
+#bcx .bc-stat strong {
+  color: #f1d395;
+  font-family: var(--display, Georgia, serif);
+  font-size: clamp(36px, 4.1vw, 60px);
+  line-height: 1.04;
+}
+#bcx .bc-stat h3 { font-size: clamp(18px, 1.8vw, 24px); }
+#bcx .bc-stat a { font-size: 14px; }
+#bcx .bc-stat-feature { background: linear-gradient(140deg, #243b62, #142443); }
+#bcx .bc-process li { position: relative; }
+#bcx .bc-process li:not(:last-child)::after {
+  content: '→';
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 5px);
+  transform: translateY(-50%);
+  color: #f1d395;
+}
+#bcx .paths .pathb { grid-template-columns: minmax(0, 1fr); padding: 14px 16px; }
+#bcx .paths .pathb[aria-pressed="true"] { border-color: #e2c27a; background: #233754; }
+#bcx #detail:focus-visible { outline: 2px solid #f1d395; outline-offset: 4px; }
+#bcx #path, #bcx #hr-options, #bcx #detail { scroll-margin-top: 24px; }
+@media (max-width: 720px) {
+  #bcx .bc-choice-grid, #bcx .bc-evidence, #bcx .bc-process { grid-template-columns: minmax(0, 1fr); }
+  #bcx .bc-process li:not(:last-child)::after {
+    content: '↓';
+    top: calc(100% + 2px);
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}

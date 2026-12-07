@@ -11,7 +11,19 @@ const check = 'https://check.bluechip-people-strategies.com';
 const pages = readJson('pages.json');
 const bridges = readJson('bridges.json');
 const fontLink = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap">';
-const primaryNav = '<a href="/leadership">Leadership</a><a href="/services">Services</a><a href="/#practical-ai">Practical AI</a><a href="/about">About</a>';
+const navItems = [
+  ['/services', 'Services'],
+  ['/leadership', 'Leadership'],
+  ['/embedded-hr-retainers', 'HR support'],
+  ['/#practical-ai', 'Practical AI'],
+  ['/about', 'About'],
+  ['/contact', 'Contact'],
+];
+const navLinks = (slug) => navItems.map(([href, label]) => {
+  const current = href === '/' + slug ? ' aria-current="page"' : '';
+  return '<a href="' + href + '"' + current + '>' + label + '</a>';
+}).join('');
+const primaryNav = navLinks();
 const footer = '<footer class="bc-shell bc-footer"><nav aria-label="Footer"><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refund-policy">Refund policy</a></nav></footer>';
 
 function readJson(name) {
@@ -69,7 +81,9 @@ function authoredPage(slug, { title, description, shell, noIndex }) {
     const doc = window.document;
     const nav = doc.querySelector('#bcx nav[aria-label="Main"], #bcx > .wrap > nav');
     if (nav) {
-      const links = [...nav.querySelectorAll('.links > a:not(.btn)')];
+      const desktop = nav.querySelector('.links');
+      if (desktop) desktop.innerHTML = navLinks(slug);
+      const links = [...nav.querySelectorAll('.links > a')];
       if (links.length) {
         const mobile = doc.createElement('details');
         mobile.className = 'bc-mobile-nav';
@@ -81,6 +95,16 @@ function authoredPage(slug, { title, description, shell, noIndex }) {
         }
         nav.append(mobile);
       }
+    }
+    // Keep inquiry links usable on the private preview and if the widget fails to load.
+    for (const button of doc.querySelectorAll('button[data-bcw-open]')) {
+      const fallback = doc.createElement('a');
+      for (const attribute of button.attributes) {
+        if (attribute.name !== 'type') fallback.setAttribute(attribute.name, attribute.value);
+      }
+      fallback.href = '/contact';
+      fallback.append(...button.childNodes);
+      button.replaceWith(fallback);
     }
     extraHead = Array.from(doc.querySelectorAll('link[rel=stylesheet], style'))
       .map((element) => {

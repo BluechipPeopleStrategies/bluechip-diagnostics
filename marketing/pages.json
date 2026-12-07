@@ -1,6 +1,6 @@
 {
   "index": {
-    "title": "Leadership and People Strategy | BlueChip People Strategies",
+    "title": "Leadership, HR and Governance | BlueChip People Strategies",
     "description": "Leadership development, senior HR support and governance evaluations for municipalities, nonprofits and businesses.",
     "shell": "authored"
   },
@@ -11,7 +11,7 @@
   },
   "services": {
     "title": "Leadership, HR and Governance Services | BlueChip People Strategies",
-    "description": "Explore leadership development, embedded HR, investigations, governance evaluations and practical AI from BlueChip People Strategies.",
+    "description": "Explore leadership development, one-off and embedded HR, investigations, governance evaluations and practical AI from BlueChip People Strategies.",
     "shell": "authored"
   },
   "leadership": {
@@ -65,7 +65,7 @@
     "shell": "authored"
   },
   "embedded-hr-retainers": {
-    "title": "Practical AI and/or Embedded HR | BlueChip People Strategies",
+    "title": "One-off and Embedded HR Support | BlueChip People Strategies",
     "description": "Senior HR judgment beside your leadership team, with practical AI built in. Scoped to what you need. Start with the free AI Pulse or the AI Handoff Plan.",
     "shell": "authored"
   },
