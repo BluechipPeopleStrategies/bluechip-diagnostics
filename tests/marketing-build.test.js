@@ -236,11 +236,15 @@ describe('Cloudflare marketing build', () => {
   });
 
   it('places team development in the Leadership introduction', () => {
-    const introduction = page('leadership').querySelector('section[aria-labelledby="h1"]');
-    expect(introduction.querySelector('.eyebrow').textContent).toBe('Leadership and team development');
-    expect(introduction.querySelector('.lead').textContent).toMatch(/critical conversations.*team values.*succession/);
-    expect(introduction.querySelector(".lead span + span").textContent).toBe("Our organization design work clarifies who makes decisions and who’s accountable.");
+    const leadership = page('leadership');
+    const introduction = leadership.querySelector('section[aria-labelledby="h1"]');
+    expect(introduction.querySelector('h1').textContent).toBe('Leadership and team development');
+    expect(introduction.querySelector('.lead').textContent).toMatch(/workshops and cohort programs.*critical conversations.*prepare successors/);
+    expect(introduction.querySelector('.leadership-structure').textContent).toBe('Our organization design work clarifies who makes decisions and who’s accountable.');
+    expect(introduction.querySelector('a.btn').getAttribute('href')).toBe('/contact?topic=leadership-development');
+    expect(introduction.querySelector('.ctas small').textContent).toMatch(/reply within two business days/);
     expect(introduction.querySelector('a[href="#path"]')).toBeTruthy();
+    expect(leadership.querySelector('.ladder a[href="/assessments#assessment-scope"]')).toBeTruthy();
   });
 
   it('follows the two HR options with an ordered roadmap and keeps the contact path', () => {

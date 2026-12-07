@@ -200,15 +200,16 @@ body{background:#081426!important}
 }
 #bcx .bc-work-examples {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px 44px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
   list-style: none;
   margin: 18px 0 0;
   padding: 0;
 }
-#bcx .bc-work-examples li {
-  padding-top: 13px;
-  background: linear-gradient(90deg, rgba(165, 186, 222, .23), transparent 82%) top left / 100% 1px no-repeat;
+#bcx .bc-work-examples .bc-engagement-art {
+  width: 100%;
+  max-width: 410px;
+  margin: 0 auto 7px;
 }
 #bcx .bc-work-examples h3 {
   margin: 0;
@@ -224,12 +225,15 @@ body{background:#081426!important}
   background: radial-gradient(ellipse at 16% 52%, rgba(201, 162, 75, .10), transparent 72%),
     radial-gradient(ellipse at 84% 60%, rgba(52, 88, 160, .22), transparent 76%);
 }
+@media (max-width: 900px) {
+  #bcx .bc-work-examples { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 560px) {
   #bcx .lhero { gap: 14px; }
   #bcx .avis { aspect-ratio: 1.1; }
   #bcx .avis img { inset: auto 11% -1% 1%; width: 88%; }
   #bcx .avis-profile { width: 68%; }
-  #bcx .bc-work-examples { grid-template-columns: 1fr; gap: 17px; }
+  #bcx .bc-work-examples { grid-template-columns: 1fr; gap: 24px; }
 }
 </style>
 <div id="bcx">
@@ -242,10 +246,13 @@ body{background:#081426!important}
     <div class="links"><a href="/leadership">Leadership</a><a href="/services">Services</a><a href="/#practical-ai">Practical AI</a><a href="/about" aria-current="page">About</a><a class="btn" href="https://check.bluechip-people-strategies.com/ai-opportunity-check">Start the free AI Pulse</a></div>
   </nav>
 
-  <section class="lhero" aria-labelledby="h1">
+  <section class="lhero bc-data-hero" aria-labelledby="h1">
+    <div class="bc-data-backdrop" aria-hidden="true">
+      <span class="bc-data-path"></span><span class="bc-data-path"></span><span class="bc-data-path"></span>
+    </div>
     <div class="hero-text">
       <h1 id="h1" class="rise d1">About BlueChip People Strategies</h1>
-      <p class="who rise d2">BlueChip is a leadership and people strategy firm based in Edmonton. We help municipalities, nonprofits and businesses develop leaders, handle HR decisions and evaluate senior leaders. We also help teams find practical uses for AI.</p>
+      <p class="who rise d2">BlueChip is a leadership and people strategy firm based in Alberta. We help municipalities, nonprofits and businesses develop leaders, handle HR decisions and evaluate senior leaders. We also help teams find practical uses for AI.</p>
       <div class="ctas rise d3"><a class="btn" href="/contact">Let’s chat</a></div>
     </div>
     <div class="avis">
@@ -275,23 +282,39 @@ body{background:#081426!important}
     <img src="/marketing-assets/thomas-slifka-headshot.jpg" alt="" width="200" height="200" loading="lazy" decoding="async">
     <div>
       <h2 id="founder-heading">Thomas Slifka</h2>
-      <p class="bc-founder-role">Founder and senior HR consultant</p>
+      <p class="bc-founder-role">Founder and principal consultant</p>
       <p>Thomas has held senior roles in provincial sport organizations and post-secondary institutions, as well as senior HR roles in Alberta municipalities.</p>
       <p>He runs a cohort-based leadership program inside Alberta municipalities. His HR and leadership work includes critical conversations, team values, succession planning and organization design that clarifies who makes decisions and who’s accountable.</p>
       <p>When an engagement calls for expertise beyond his own, Thomas brings in trusted specialists from his network to help clients achieve the outcomes they set together.</p>
-      <p>He served as the Alberta Basketball Association’s first commissioner and was named the Alberta Colleges Athletic Conference North Division Men’s Basketball Coach of the Year for 2015–16.</p>
-      <p>He holds a master’s degree in coaching from the University of Alberta, where he focused on using data to make better coaching decisions. He is a certified practitioner in Psychometrics Canada’s professional assessment suite.</p>
+      <p>He served as the Alberta Basketball Association’s first commissioner and was named the Alberta Colleges Athletic Conference North Division Men’s Basketball Coach of the Year for 2015–16. He received the <a href="https://www.acacarchives.ca/documents/64D01C79D2DC8247767D7099D199F14FBA13C2F6.html">Al Bohonus Recognition Award</a> in 2021–22.</p>
+      <p>He holds a master’s degree in coaching from the University of Alberta, where he focused on using data to make better coaching decisions. He uses Psychometrics Canada’s professional assessment suite and BlueChip’s proprietary assessment tools to evaluate work style, development needs and readiness for management and leadership roles.</p>
       <p>He also ranked as high as 52nd in the world in online tournament poker. He’s made peace with missing the top 50. Mostly.</p>
     </div>
   </section>
 
   <section aria-labelledby="work-examples">
-    <div class="sec-head"><h2 id="work-examples">Q4 2026 engagements</h2></div>
+    <div class="sec-head"><h2 id="work-examples">Q4 2026 engagements</h2><p class="lead">Examples from Thomas Slifka’s work.</p></div>
     <ul class="bc-work-examples" role="list">
-      <li><h3>Team development during organizational change</h3><p>Supported an organization through significant change by helping people understand how they work as individuals, how they work together and how their teams fit into the wider organization.</p></li>
-      <li><h3>Executive advice on change management</h3><p>Advised an executive on succession planning and employee relations during organizational change.</p></li>
-      <li><h3>Leadership program development</h3><p>Presented on how to develop leadership programs and what those programs can deliver for an organization.</p></li>
-      <li><h3>E-learning content development</h3><p>Designed scenarios, reviewed learning modules and developed content as a subject-matter expert for an e-learning platform.</p></li>
+      <li>
+        <img class="bc-engagement-art" src="/marketing-assets/team-change-bridge.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+        <h3>Team development during organizational change</h3>
+        <p>Supported an organization through significant change by helping people understand how they work as individuals, how they work together and how their teams fit into the wider organization.</p>
+      </li>
+      <li>
+        <img class="bc-engagement-art" src="/marketing-assets/executive-succession-paths.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+        <h3>Executive advice on change management</h3>
+        <p>Advised an executive on succession planning and employee relations during organizational change.</p>
+      </li>
+      <li>
+        <img class="bc-engagement-art" src="/marketing-assets/leadership-program-path.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+        <h3>Leadership program development</h3>
+        <p>Presented on how to develop leadership programs and what those programs can deliver for an organization.</p>
+      </li>
+      <li>
+        <img class="bc-engagement-art" src="/marketing-assets/learning-content-modules.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+        <h3>E-learning content development</h3>
+        <p>Designed scenarios, reviewed learning modules and developed content as a subject-matter expert for an e-learning platform.</p>
+      </li>
     </ul>
   </section>
 
