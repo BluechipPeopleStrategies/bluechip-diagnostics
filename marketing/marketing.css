@@ -316,6 +316,12 @@ body { margin: 0; }
 }
 #bcx .bc-service-proof strong { color: var(--bone); }
 #bcx .bc-service-proof a { color: var(--gold-soft); text-underline-offset: 3px; }
+#bcx .bc-deliverable-sample { font-size: 15px; line-height: 1.5; color: var(--muted); }
+#bcx .bc-deliverable-sample summary { cursor: pointer; color: var(--gold-soft); text-decoration: underline; text-underline-offset: 3px; }
+#bcx .bc-deliverable-sample[open] summary { margin-bottom: 8px; }
+#bcx .bc-deliverable-sample dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; margin: 8px 0 0; }
+#bcx .bc-deliverable-sample dt { color: var(--bone); font-weight: 600; }
+#bcx .bc-deliverable-sample dd { margin: 0; }
 #bcx #hr-options .bc-choice {
   border-color: rgb(226 194 122 / 24%);
   background: linear-gradient(145deg, rgb(41 60 96 / 44%), rgb(16 30 51 / 35%));

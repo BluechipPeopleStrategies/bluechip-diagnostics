@@ -29,7 +29,7 @@
   },
   "ai-check": {
     "title": "Free AI Pulse",
-    "description": "See where practical AI could give your team time back.",
+    "description": "Choose the work your team does to see where AI might help. The free AI Pulse takes about 3–4 minutes and needs no email address.",
     "destination": "https://check.bluechip-people-strategies.com/ai-opportunity-check",
     "defaultTags": "utm_source=social&utm_medium=bio",
     "forwardCampaign": true,
@@ -37,7 +37,7 @@
   },
   "ai-handoff-plan": {
     "title": "AI Handoff Plan",
-    "description": "Plan the work your team could hand off to AI.",
+    "description": "See the C$795 AI Handoff Plan on BlueChip’s diagnostics site. To discuss scope and next steps, choose Start the conversation to open chat. Public bodies can ask to pay by purchase order and invoice.",
     "destination": "https://check.bluechip-people-strategies.com/ai-handoff-plan",
     "forwardCampaign": true,
     "label": "Continue to the AI Handoff Plan"
