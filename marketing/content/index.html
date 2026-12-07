@@ -83,6 +83,26 @@ body{background:#081426!important}
 @media (max-width:900px){#bcx .wrap{gap:72px}#bcx .hero,#bcx .capacity,#bcx .roles-grid{grid-template-columns:1fr}#bcx .hero{margin-top:-40px}#bcx .proof{grid-template-columns:1fr}#bcx .tiles{grid-template-columns:1fr}#bcx .journey{grid-template-columns:1fr}#bcx .jlink{width:2px;height:36px;margin:0 auto;background:linear-gradient(180deg,rgba(201,162,75,.25),var(--gold))}#bcx .jlink::after{right:auto;top:auto;left:-4px;bottom:0;transform:rotate(135deg)}#bcx .jlink::before{left:-2px;top:0}#bcx .journey.lit .jlink::before{animation-name:hopy}#bcx .calc{grid-template-columns:1fr}#bcx .calc-photo{min-height:200px}#bcx .keys.seats,#bcx .keys.tasks{grid-template-columns:repeat(2,1fr)}#bcx .calc-body{padding:26px}#bcx .tiles{grid-template-columns:1fr}#bcx .ticker{margin-top:-40px;flex-direction:column;align-items:flex-start;gap:10px}#bcx .tk-label{border-right:0;padding-right:0}#bcx .tk-window{width:100%}#bcx .leader{grid-template-columns:1fr;text-align:left}#bcx .roles-photo{min-height:220px}
 }#bcx .lockup{display:flex;align-items:center;gap:12px;text-decoration:none}#bcx .lockup .ps{font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-soft);font-weight:600;line-height:1.2;border-left:1px solid rgba(201,162,75,.45);padding-left:12px;max-width:9.5em}
 @media (max-width:560px){#bcx .lockup .ps{display:none}}
+#bcx .bc-ai-secondary a{display:inline-flex;align-items:center;min-height:44px;white-space:normal;text-decoration:underline;text-underline-offset:4px}
+#bcx .bc-home-base{margin:0;color:var(--gold-soft);font-size:14px;font-weight:600}
+#bcx .bc-home-specialists{display:flex;flex-wrap:wrap;column-gap:18px;align-items:center}
+#bcx .bc-home-specialists a{display:inline-flex;align-items:center;min-height:44px;color:var(--gold-soft);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+@media (max-width:560px){
+  #bcx .hero{gap:14px;margin-top:-54px}
+  #bcx .hero-text{gap:12px}
+  #bcx .hero-text .lead{font-size:17px;line-height:1.48}
+  #bcx .hero-text .ctas{gap:8px 12px}
+  #bcx .hero-text .ctas a{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+  #bcx .hero-text .ctas a.btn{padding:11px 15px}
+  #bcx .hero>.start{padding:16px;gap:10px}
+  #bcx .srows{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  #bcx .srow{grid-template-columns:minmax(0,1fr) 22px;min-height:52px;column-gap:4px;padding:8px;border-radius:12px}
+  #bcx .srow .ticon{grid-column:2;grid-row:1;width:22px;height:24px;border:0;background:none;box-shadow:none}
+  #bcx .srow .ticon svg{width:18px;height:18px}
+  #bcx .srow .st{grid-column:1;grid-row:1}
+  #bcx .srow .st b{font-size:13.5px}
+  #bcx .srow .st span,#bcx .srow em{display:none}
+}
 @media (max-width:440px){#bcx .equals{font-size:15px;padding:14px 8px;white-space:nowrap}}
 </style>
 <div id="bcx">
@@ -97,9 +117,14 @@ body{background:#081426!important}
 
   <section class="hero" aria-labelledby="h1">
     <div class="hero-text">
+      <p class="bc-home-base">Alberta-based consulting</p>
       <h1 id="h1"><span class="l1 rise d2" id="h1a">Stronger leaders.</span><span class="l2" id="h1b">Clearer people decisions.</span></h1>
       <p class="lead rise d3" id="sub">Leadership development, HR support, governance evaluations and practical AI for municipalities, nonprofits and businesses.</p>
-      <div class="ctas rise d4"><a class="btn" href="/services">Find the right service</a><a href="/contact">Let’s chat</a></div>
+      <div class="ctas rise d4"><a class="btn" href="/services">Find the right service</a><a href="/contact">Send us a message</a></div>
+      <div class="bc-home-specialists" id="also" role="group" aria-label="Specialist services">
+        <a href="/workplace-investigations">Workplace investigations</a>
+        <a href="/org-architecture">Organizational design</a>
+      </div>
     </div>
     <aside class="start glass" aria-labelledby="starth">
       <div class="eyebrow" id="starth">Where to start</div>
@@ -149,70 +174,12 @@ body{background:#081426!important}
 
 
 
-  <section class="offers" id="also" aria-labelledby="offh">
-    <div class="sec-head"><div class="eyebrow">People strategy</div><h2 id="offh" style="font-size:clamp(24px,2.6vw,32px)">Workplace investigations and organizational design</h2></div>
-    <div class="tiles">
-      <button type="button" class="tile glass" data-offer="inv" aria-haspopup="dialog"><span class="ticon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6"></circle><path d="M15 15l5.5 5.5"></path></svg></span><span class="tt">Workplace investigations</span><span class="tm"><span class="tmx">Learn more</span></span><span class="tl">Independent, fair and documented</span></button>
-      <button type="button" class="tile glass" data-offer="org" aria-haspopup="dialog"><span class="ticon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="5" rx="1"></rect><rect x="3" y="16" width="6" height="5" rx="1"></rect><rect x="15" y="16" width="6" height="5" rx="1"></rect><path d="M12 8v4M6 16v-4h12v4"></path></svg></span><span class="tt">Organizational design</span><span class="tm"><span class="tmx">Learn more</span></span><span class="tl">Structure and roles that fit the work</span></button>
-    </div>
-    <p class="fine">Choose a service to see what it includes.</p>
-  </section>
-
-  <section id="practical-ai" aria-labelledby="practical-ai-heading" class="leader glass"><div><div class="eyebrow">Practical AI</div><h2 id="practical-ai-heading">Give your team time back</h2><p>Free AI Pulse takes about 3–4 minutes. Choose the work your team does to see where AI might help and get one suggested first step. No email required.</p><p>The AI Handoff Plan costs <strong>C$795 once</strong>. Allow about two hours each for one or two team members. You get a written plan for what to hand off, what stays with people and what to try first. If we find fewer than three net team hours per week to reclaim, the refund is automatic.</p><p>AI Pulse and the plan details open on BlueChip’s diagnostics site. On the plan page, choose <strong>Start the conversation</strong> to open chat. We agree on scope before payment.</p><p><strong>Public bodies:</strong> Use a purchase order and pay by invoice on your normal terms.</p><p><strong>Retainer credit:</strong> If you sign a Practical AI or Embedded HR retainer within 60 days of the findings call, the eligible plan fee you paid is credited against the first invoice.</p><div class="ctas"><a class="btn" href="https://check.bluechip-people-strategies.com/ai-opportunity-check">Take the free AI Pulse</a><a href="https://check.bluechip-people-strategies.com/ai-handoff-plan">See the AI Handoff Plan</a><a href="https://check.bluechip-people-strategies.com/ai-handoff-plan/public-sector">See the plan for public bodies</a><a href="/contact?topic=ai-handoff-plan">Ask us about the AI Handoff Plan</a></div></div></section><footer><span class="tag">Data-informed, people-decided.</span><nav class="flinks" aria-label="Footer"><a href="/free-diagnostics">Free checks</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refund-policy">Refund policy</a></nav><span>BlueChip People Strategies · North America</span></footer>
+  <section id="practical-ai" aria-labelledby="practical-ai-heading" class="leader glass"><div><div class="eyebrow">Practical AI</div><h2 id="practical-ai-heading">Give your team time back</h2><p>Free AI Pulse takes about 3–4 minutes. Choose the work your team does to see where AI might help and get one suggested first step. No email required.</p><p>The AI Handoff Plan costs <strong>C$795 once</strong>. Allow about two hours each for one or two team members. You get a written plan for what to hand off, what stays with people and what to try first. If we find fewer than three net team hours per week to reclaim, the refund is automatic.</p><p>The free check and paid plan open on BlueChip’s diagnostics site. Use chat on the plan page to agree on scope before payment.</p><p><strong>Public bodies:</strong> Use a purchase order and pay by invoice on your normal terms.</p><p><strong>Retainer credit:</strong> If you sign a Practical AI or Embedded HR retainer within 60 days of the findings call, the eligible plan fee you paid is credited against the first invoice.</p><div class="ctas"><a class="btn" href="https://check.bluechip-people-strategies.com/ai-opportunity-check">Take the free AI Pulse</a><a href="https://check.bluechip-people-strategies.com/ai-handoff-plan">See the C$795 AI Handoff Plan</a></div><p class="bc-ai-secondary"><a href="https://check.bluechip-people-strategies.com/ai-handoff-plan/public-sector">Purchase orders for public bodies</a> · <a href="/contact?topic=ai-handoff-plan">Ask us about the AI Handoff Plan</a></p></div></section><footer><span class="tag">Data-informed, people-decided.</span><nav class="flinks" aria-label="Footer"><a href="/free-diagnostics">Free checks</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refund-policy">Refund policy</a></nav><span>BlueChip People Strategies · North America</span></footer>
 </div>
-
-<dialog class="dlg" id="offerDlg" aria-labelledby="dlgT">
-  <div class="dlg-in">
-    <button type="button" class="dlg-x" id="dlgX" aria-label="Close">×</button>
-    <div class="eyebrow">What the service includes</div>
-    <h3 id="dlgT"></h3>
-    <p class="dlg-lead" id="dlgLead"></p>
-    <ul class="checks" id="dlgList"></ul>
-    <div class="dlg-cta"><a class="btn-ghost" id="dlgContact" href="/contact">Ask us about this</a><a id="dlgMore" href="/" style="color:var(--gold-soft);font-weight:600">See how it works</a><small>Available on request. We'll point you to the right fit.</small></div>
-  </div>
-</dialog>
 
 <script>
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const OFFERS = {
-  "inv": {
-    "t": "Workplace investigations",
-    "lead": "Independent, fair and documented.",
-    "items": [
-      "For organizations we don't already advise, an impartial, arm's-length investigator from outside your reporting lines",
-      "Interviews with the people involved and a careful review of the evidence",
-      "A written finding of fact your organization can act on. Decisions about discipline stay with you",
-      "If we're your HR partner, we handle lower-risk investigations ourselves. Higher-risk ones, including any complaint about a senior leader, go to an independent investigator we'll refer you to"
-    ],
-    "path": "/workplace-investigations",
-    "topic": "workplace-investigation"
-  },
-  "org": {
-    "t": "Organizational design",
-    "lead": "Structure and roles that fit the work.",
-    "items": [
-      "A clear read on whether and where structure, layers, decision rights and handoffs slow the work",
-      "Role and decision-rights design built around the work your organization does",
-      "Job descriptions and job evaluation, so roles and pay hold together",
-      "Scoped to what you need, from a short read to a full redesign. Decisions about people and positions stay with you"
-    ],
-    "path": "/org-architecture",
-    "topic": "organization-design"
-  }
-};
-const dlg=document.getElementById('offerDlg');
-document.querySelectorAll('.tile[data-offer]').forEach(t=>t.addEventListener('click',()=>{
-  const o=OFFERS[t.dataset.offer];
-  document.getElementById('dlgT').textContent=o.t;
-  document.getElementById('dlgLead').textContent=o.lead;
-  const ul=document.getElementById('dlgList'); ul.replaceChildren(...o.items.map(x=>{const li=document.createElement('li'); li.textContent=x; return li;}));
-  document.getElementById('dlgMore').href=o.path;
-  document.getElementById('dlgContact').href='/contact?topic='+o.topic;
-  dlg.showModal();
-}));
-document.getElementById('dlgX').addEventListener('click',()=>dlg.close());
-dlg.addEventListener('click',e=>{ if(e.target===dlg) dlg.close(); });
 const pause = document.getElementById('pause');
 pause.addEventListener('click', () => {
   const paused = document.body.classList.toggle('paused');

@@ -21,7 +21,11 @@ describe('Cloudflare marketing build', () => {
     const start = [...home.querySelectorAll('.srow')].map((row) => row.getAttribute('href'));
     expect(home.querySelector('h1').textContent).toMatch(/Stronger leaders\.\s*Clearer people decisions\./);
     expect(start).toEqual(['/leadership', '/embedded-hr-retainers', '/governance-evaluations', '#practical-ai']);
-    for (const id of ['how', 'also', 'practical-ai', 'offerDlg']) expect(home.getElementById(id)).toBeTruthy();
+    for (const id of ['how', 'also', 'practical-ai']) expect(home.getElementById(id)).toBeTruthy();
+    expect([...home.querySelectorAll('.hero #also a')].map(a => a.getAttribute('href'))).toEqual([
+      '/workplace-investigations', '/org-architecture',
+    ]);
+    expect(home.getElementById('offerDlg')).toBeNull();
     expect(home.querySelector('#practical-ai a').href).toBe(checkSite + '/ai-opportunity-check');
     expect(home.querySelector('.bc-mobile-nav summary').textContent).toBe('Menu');
   });
@@ -331,7 +335,7 @@ describe('Cloudflare marketing build', () => {
       'We agree on When to meet and review your priorities.',
     ]);
     expect(hr.querySelector('section[aria-labelledby="ctah"] p').textContent).toMatch(/agree in writing on scope, fees and any access/);
-    expect(hr.querySelector('section[aria-labelledby="ctah"] a').getAttribute('href')).toBe('/contact');
+    expect(hr.querySelector('section[aria-labelledby="ctah"] a').getAttribute('href')).toBe('/contact?topic=one-off-hr');
   });
 
   it('presents the three assessment scopes and describes the shared deliverable once', () => {

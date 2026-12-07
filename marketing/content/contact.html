@@ -239,6 +239,9 @@ body{background:#081426!important}
 #bcx .topic-details summary{box-sizing:border-box;min-height:44px;padding:11px 0;color:var(--gold-soft);cursor:pointer;font-size:14px;font-weight:600}
 #bcx .topic-count{margin-inline-start:8px;color:var(--muted);font-size:13px;font-weight:400}
 #bcx .topic-count:empty{display:none}
+#bcx .bc-contact-context{margin:0;padding:0 0 0 12px;border-inline-start:2px solid var(--gold);color:var(--bone);font-size:15px;line-height:1.5}
+#bcx .bc-contact-context strong{color:var(--gold-soft)}
+#bcx .bc-contact-context small{color:var(--muted)}
 @media (hover:hover){#bcx .topic-choice:hover{border-color:var(--gold-soft)}}
 </style>
 <div id="bcx">
@@ -253,7 +256,8 @@ body{background:#081426!important}
   <section class="ct-hero" aria-labelledby="h1">
     <div class="hero-text">
       <h1 id="h1" class="rise d2">What’s going on?</h1>
-      <p class="who rise d3">A question, a project or just a hunch. We reply within two business days.</p>
+      <p class="who rise d3">Send a message and we’ll reply within two business days.</p>
+      <p class="bc-contact-context" id="contact-context" hidden><strong>Your selected topics</strong><br><span></span><br><small>You can change these in the form.</small></p>
     </div>
     <form method="POST" class="bc-contact-form ct-form glass" aria-label="Send us a message">
     <p class="bc-contact-alternative">You can also <a href="mailto:thomas@bluechip-people-strategies.com">email Thomas at BlueChip</a>.</p>
@@ -340,6 +344,10 @@ body{background:#081426!important}
           <label class="topic-choice">
             <input type="checkbox" name="topic" data-topic="critical-conversations" value="Critical conversations">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5h14v10H9l-4 3v-3H3zm8 13h5l4 3V9"/></svg><span>Critical conversations</span>
+          </label>
+          <label class="topic-choice">
+            <input type="checkbox" name="topic" data-topic="leadership-behaviours" value="Leadership behaviours">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 13l4 4L20 5M4 5h7M4 21h16"/></svg><span>Leadership behaviours</span>
           </label>
           <label class="topic-choice">
             <input type="checkbox" name="topic" data-topic="team-cohesion" value="Team cohesion">
@@ -476,6 +484,7 @@ body{background:#081426!important}
   var details = picker.querySelector('.topic-details');
   var count = details.querySelector('.topic-count');
   var status = picker.querySelector('.topic-status');
+  var context = document.getElementById('contact-context');
   var maxTopics = Number(picker.dataset.maxTopics);
   var prefilled = 0;
   var requested = new URLSearchParams(window.location.search).getAll('topic');
@@ -492,6 +501,11 @@ body{background:#081426!important}
       (limitReached ? '. Clear one to choose another.' : '');
     var selected = details.querySelectorAll('input:checked').length;
     count.textContent = selected ? selected + ' selected' : '';
+    if (prefilled) {
+      var values = Array.from(picker.querySelectorAll('input:checked'), function (choice) { return choice.value; });
+      context.querySelector('span').textContent = values.join(', ');
+      context.hidden = !values.length;
+    }
     hint.hidden = !partnership.checked;
     message.setAttribute('aria-describedby', hint.hidden ? 'safe-intake-note' : 'safe-intake-note ' + hint.id);
   }
