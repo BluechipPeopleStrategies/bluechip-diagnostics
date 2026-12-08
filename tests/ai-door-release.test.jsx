@@ -52,12 +52,10 @@ describe('plan page: order, both editions', () => {
     expect(document.title).not.toMatch(/Practical AI Audit/);
   });
 
-  it('shows the price once in its booking section and never the old prices', () => {
+  it('shows the booking step without advertising a fee', () => {
     const { container } = renderEdition('/ai-handoff-plan');
     expect(screen.getByRole('heading', { name: 'What your AI Handoff Plan includes' })).toBeInTheDocument();
-    expect(container.textContent).not.toMatch(/C\$(595|999)/);
-    // The scenario is fee-independent; the current fee appears in its own box.
-    expect((container.textContent.match(/C\$795/g) || []).length).toBe(1);
+    expect(container.textContent).not.toMatch(/C\$(595|795|999)\b/);
   });
 });
 
@@ -114,17 +112,17 @@ describe('plan page: lead, example, box and safety net text', () => {
     expect(box.textContent).not.toMatch(/guarantee|full fee/i);
   });
 
-  it.each([['/ai-handoff-plan','ai-handoff-plan'],['/ai-handoff-plan/public-sector','public-sector']])('groups investment, value, safety and timing without monthly scarcity on %s',(path,topic)=>{
+  it.each([['/ai-handoff-plan','ai-handoff-plan'],['/ai-handoff-plan/public-sector','public-sector']])('groups scope, refund terms and timing without monthly scarcity on %s',(path,topic)=>{
     const {container}=renderEdition(path);
-    const offer=screen.getByRole('heading',{name:'Your investment. Your safety net.'}).closest('section');
+    const offer=screen.getByRole('heading',{name:'Scope and next steps'}).closest('section');
     expect(offer.querySelector('.plan-safety')).not.toBeNull();
-    expect(offer.textContent).toContain('One-time investment');
-    expect(offer.textContent).toContain('C$795');
+    expect(offer.textContent).toContain('Before you book');
+    expect(offer.textContent).not.toContain('C$795');
     expect(offer.textContent).toContain('C$5,760');
     expect(offer.textContent).toContain('if achieved');
     expect(offer.textContent).toContain('not a business average or cash savings');
-    expect(offer.textContent).toContain("We'll agree the people and work to look at together before you pay");
-    expect(offer.querySelector('.plan-booking-grid > div:first-child .plan-scope-agreement')).not.toBeNull();
+    expect(offer.textContent).toContain('We’ll confirm who should take part, what we’ll cover and the fee before you decide');
+    expect(offer.querySelector('.plan-booking-grid > div:first-child .plan-booking-note')).not.toBeNull();
     expect(within(offer).getByRole('link',{name:'Ask us about timing →'})).toHaveAttribute('href',`#chat?topic=${topic}`);
     expect(container.textContent).not.toContain('Monthly capacity');
     expect(container.textContent).not.toContain('12 AI Handoff');
@@ -137,7 +135,7 @@ describe('plan page: lead, example, box and safety net text', () => {
     const { container } = renderEdition('/ai-handoff-plan');
     const safety = container.querySelector('.plan-safety');
     expect(safety.closest('details')).toBeNull();
-    expect(safety.textContent).toContain("We'll show you where to get at least 3 hours a week back across your team, or refund your plan fee.");
+    expect(safety.textContent).toContain("If the review doesn’t find evidence that the changes could save your team at least three hours a week, we refund your plan fee.");
     expect(safety.textContent).toContain('accounts for the time spent checking the work and keeping it running');
     const promise = screen.getByText('How does the three-hour promise work?').closest('details');
     expect(promise.textContent).toContain('people and work we review together');
@@ -180,7 +178,7 @@ describe('plan page: two editions and the switch', () => {
     expect(container.querySelector('.glass-lede').textContent).toMatch(/free up staff time for council priorities/);
     screen.getAllByRole('link', { name: 'Start the conversation' }).forEach(a => expect(a).toHaveAttribute('href', '#chat?topic=public-sector'));
     expect(document.title).toMatch(/municipalities and public bodies/);
-    expect(document.querySelector('meta[name="description"]').getAttribute('content')).toMatch(/Current fee C\$795, confirmed before booking/);
+    expect(document.querySelector('meta[name="description"]').getAttribute('content')).toMatch(/confirm the scope and fee before booking/);
   });
 
   it('the general edition reviews the team work without a single-task cap', () => {
@@ -428,9 +426,9 @@ describe('chat widget answers (AI door release)', () => {
       .forEach(re => expect(script).not.toMatch(re));
   });
 
-  it('cost: C$795, no tax added, and asking books nothing', () => {
+  it('agrees the fee before booking and takes no payment in chat', () => {
     const a = ask('The AI Handoff Plan', 'What does the AI Handoff Plan cost?');
-    expect(a).toBe("See the AI Handoff Plan page for current pricing. Pricing for future bookings may change at BlueChip's sole discretion; your fee is confirmed before booking. Asking here doesn't book anything or take payment.");
+    expect(a).toBe("We’ll confirm the scope and fee before you book. Asking here doesn't book anything or take payment.");
   });
 
   it('included: the short list, in box order', () => {
@@ -478,8 +476,8 @@ describe('chat widget answers (AI door release)', () => {
     flush();
     const cost = [...document.querySelectorAll('.bcw-msg-bot')].pop().textContent;
     expect(cost).toMatch(/purchase order is issued/);
-    expect(cost).toMatch(/current pricing/);
-    expect(cost).toMatch(/fee is confirmed before booking/);
+    expect(cost).not.toMatch(/current pricing|C\$795/);
+    expect(cost).toMatch(/confirm the scope and fee before you book/);
   });
 
   it('the public sector topic opens from #chat?topic=public-sector and is recorded as its own lead topic', () => {

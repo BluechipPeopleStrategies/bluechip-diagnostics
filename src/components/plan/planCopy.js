@@ -3,7 +3,6 @@
 // ai-handoff-plan-795-infy-review-workflow-scope.md and ai-handoff-plan-795-offer.md ("What you
 // get for C$795" box). Naming rule: "the AI Handoff Plan" at first mention, "your AI plan" after,
 // never a bare "the plan". No em dashes in any string.
-import { PLAN_FEE, dollars } from '../../lib/planPricing.js';
 import { ILLUSTRATION_WEEKS, ILLUSTRATION_WEEK_HOURS } from '../../lib/aiOpportunity';
 
 export const PUBLIC_SECTOR_PATH = '/ai-handoff-plan/public-sector';
@@ -13,12 +12,12 @@ export const REFUND_URL = 'https://www.bluechip-people-strategies.com/refund';
 // Experiment B changes only the hero message; the offer and FAQ stay identical.
 export const OUTCOME_MESSAGE = {
   general: {
-    headline: 'Give your team time back from repeat work.',
-    lead: "We show where AI can take work off your team's plate, with a practical plan and a clear first step. You don't need to choose the tools or figure it out on your own.",
+    headline: 'Find where AI could help with everyday work.',
+    lead: "We’ll look at everyday tasks with your team and recommend where AI could help, what needs staff review and what to try first.",
   },
   'public-sector': {
-    headline: 'Free up staff time for council priorities.',
-    lead: "We show where AI can help with repeat work, with a practical plan and a clear first step. You don't need to choose the tools or figure it out on your own.",
+    headline: 'Find where AI could help your staff.',
+    lead: "We’ll look at routine work with your staff and suggest a first step that fits your tools and approval process.",
   },
 };
 
@@ -28,22 +27,22 @@ export const EDITIONS = {
     chatTopic: 'ai-handoff-plan',
     switchLabel: 'Business or nonprofit',
     headline: "Not sure where AI fits in your team's work?",
-    lead: "You don't need to know the tools or arrive with a plan. We look at the work with you, show where AI can save time, and give you a practical first step.",
+    lead: "You don't need to know the tools or arrive with a plan. We look at how your team works and suggest where AI could help, where staff review matters and what to try first.",
     guardrail: "AI doesn't replace your people's judgment on people decisions. Your AI plan looks for time your organization can redirect, not people to cut.",
     opener: "A clear plan for where AI can help your team, which tools to use, and what to try first.",
     title: 'The AI Handoff Plan | BlueChip',
-    description: `Not sure where to start with AI? Get a practical AI Handoff Plan for your team's work. Current fee ${dollars(PLAN_FEE)}, confirmed before booking. We'll show you where to get at least 3 hours a week back across your team, or refund your plan fee.`,
+    description: `Not sure where to start with AI? Get a practical AI Handoff Plan for your team's work. See what’s included and how to get started. We’ll confirm the scope and fee before booking.`,
   },
   'public-sector': {
     path: PUBLIC_SECTOR_PATH,
     chatTopic: 'public-sector',
     switchLabel: 'Municipality or public body',
     headline: 'Not sure where AI fits in your municipality?',
-    lead: "You don't need to know the tools or arrive with a plan. We help you find practical ways to free up staff time for council priorities, with a clear first step your team can take.",
+    lead: "You don't need to know the tools or arrive with a plan. We help you see where AI could free up staff time for council priorities and suggest a first step that fits how your municipality works.",
     guardrail: "AI doesn't replace CAO judgment, council governance, or your privacy and records requirements. Your AI plan looks for time that can go back to council priorities, not positions to cut, and what you do with any time it frees up stays your decision.",
     opener: "A clear plan for where AI can help your team, which tools to use, and what to try first.",
     title: 'The AI Handoff Plan for municipalities and public bodies | BlueChip',
-    description: `A practical AI Handoff Plan for municipalities and public bodies. Current fee ${dollars(PLAN_FEE)}, confirmed before booking. We'll show you where to get at least 3 hours a week back across your team, or refund your plan fee.`,
+    description: `A practical AI Handoff Plan for municipalities and public bodies. See what’s included and how to get started. We’ll confirm the scope and fee before booking.`,
   },
 };
 
@@ -78,7 +77,7 @@ export const PLAN_EXTRA_COSTS = [
 ];
 
 // "Your safety net" (Infy batch 3, item 1c). Body-text size, never behind a link or accordion.
-export const SAFETY_NET = "We'll show you where to get at least 3 hours a week back across your team, or refund your plan fee.";
+export const SAFETY_NET = "If the review doesn’t find evidence that the changes could save your team at least three hours a week, we refund your plan fee.";
 export const SAFETY_NET_DEFINITIONS = "Your AI plan identifies the opportunities and accounts for the time spent checking the work and keeping it running.";
 
 export const CTA_LEAD = "Tell us what you'd like to improve. No booking or payment required to ask.";

@@ -2,7 +2,6 @@ import { useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import SiteHeader from './SiteHeader';
 import PulseScale from './PulseScale.jsx';
-import { PLAN_FEE, dollars, FUTURE_PRICE_NOTICE } from '../lib/planPricing.js';
 import GlassStage from './glass/GlassStage';
 import GlassPanel from './glass/GlassPanel';
 import {
@@ -25,10 +24,7 @@ import './AiFunnel.css';
 import './AiHandoffGlass.css';
 import './plan/plan.css';
 
-// Page order (Thomas, 2026-10-08): the capacity-first lead, the example, the "What you get for
-// C$795" box, the guarantee as "Your safety net", then "Start the conversation". The rest of the
-// page (how it works, what is inside, questions) follows. Two editions share this component:
-// general at /ai-handoff-plan, public sector at /ai-handoff-plan/public-sector.
+// Shared by the general and public-sector editions of the AI Handoff Plan.
 
 // Written-plan kit, followed by the four delivery steps shared by both editions.
 const PLAN_KIT = [
@@ -153,13 +149,13 @@ export default function AiHandoffPlanPage({ edition = 'general' }) {
       <PlanInside />
 
       <GlassPanel as="section" className="glass-panel plan-booking-facts" aria-labelledby="plan-booking-title" plasma={{ radius: 20, opacity: 0.6 }}>
-        <h2 id="plan-booking-title">Your investment. Your safety net.</h2>
+        <h2 id="plan-booking-title">Scope and next steps</h2>
         <div className="plan-booking-grid">
-          <div><p className="plan-booking-label">One-time investment</p><p className="plan-booking-amount">{dollars(PLAN_FEE)}</p><p className="plan-booking-note">{FUTURE_PRICE_NOTICE}</p><p className="plan-scope-agreement">We'll agree the people and work to look at together before you pay{edition === 'public-sector' ? ' or confirm a purchase order' : ''}. Discovery helps us choose the best place to start.</p></div>
+          <div><p className="plan-booking-label">Before you book</p><p className="plan-booking-note">Tell us which work you’d like to look at. We’ll confirm who should take part, what we’ll cover and the fee before you decide whether to go ahead.</p>{edition === 'public-sector' && <p className="plan-booking-note">Your organization can use a purchase order and pay by invoice.</p>}</div>
           <div className="plan-minimum-value"><p className="plan-booking-label">What 3 net team hours could mean</p><p className="plan-booking-amount">C$5,760<span> / year</span></p><p className="plan-booking-note">3 hours/week × 48 working weeks × C$40/hour, if achieved.</p><p className="plan-booking-note">Illustrative staff-time value, not a business average or cash savings.</p></div>
         </div>
         <section className="plan-safety" aria-labelledby="plan-safety-title">
-        <p className="plan-safety-body"><strong id="plan-safety-title">Your safety net:</strong> {SAFETY_NET}</p>
+        <p className="plan-safety-body"><strong id="plan-safety-title">Refund guarantee.</strong> {SAFETY_NET}</p>
         <p className="plan-safety-defs"><em>{SAFETY_NET_DEFINITIONS}</em></p>
         <p className="plan-safety-refund"><a href={REFUND_URL}>Refund Policy</a></p>
         <p className="ai-cta-row"><PlanButton className="plan-btn--safety" href={`#chat?topic=${copy.chatTopic}`}>Start the conversation</PlanButton></p>
@@ -180,7 +176,7 @@ export default function AiHandoffPlanPage({ edition = 'general' }) {
         <details><summary>What will we have when we're done?</summary><p>A written AI Handoff Plan that explains where AI can help, which tools fit your work, and what your team should try first. You'll also have setup steps, prompts, templates and a review checklist, with a one-page summary you can share with the people making the decision.</p></details>
         <details><summary>Why wouldn't we just ask an AI tool what to do?</summary><p>You can, and it may give you useful ideas. We work through how your team actually does the work, including the handoffs, information, costs and human checks. Your AI plan turns that into a recommendation your team can act on, with a first step to try together.</p></details>
         <details><summary>What if we're already using AI?</summary><p>We start with what you already do and the tools you have. Your AI plan can help you improve an existing use, connect steps that still take manual work, or decide which opportunity to tackle next.</p></details>
-        <details><summary>How does the three-hour promise work?</summary><p>We'll show you where to get at least 3 hours a week back across the people and work we review together. We account for the time needed to check AI's work and keep it running. If your AI plan doesn't identify that opportunity, we automatically refund your full fee within 10 business days of your findings call.</p><p>Your AI plan shows where the time can come from and how to put the changes into practice. You choose which changes to make, and the time you get back depends on putting them to work.</p><p><a href={REFUND_URL}>Read the refund details</a>.</p></details>
+        <details><summary>How does the three-hour promise work?</summary><p>Your AI plan looks for evidence that changes could save at least three hours a week across the people and work we review together. We account for the time needed to check AI's work and keep it running. If your AI plan doesn't identify that opportunity, we automatically refund your full fee within 10 business days of your findings call.</p><p>Your AI plan shows where the time can come from and how to put the changes into practice. You choose which changes to make, and the time you get back depends on putting them to work.</p><p><a href={REFUND_URL}>Read the refund details</a>.</p></details>
         <details><summary>Is that three hours for every person?</summary><p>The promise is at least 3 hours a week in total across the people and work we review together. The opportunity may sit with one person or be shared across your team, and your AI plan shows how it adds up.</p></details>
         <details><summary>How much time will our team need?</summary><p>About 2 hours each for 1 or 2 people who do the work: a 60-minute discovery session, a 45-minute findings call and a 15-minute check-in. You join the findings call, and if you're one of those participants, it's already included in your 2 hours.</p></details>
         <details><summary>Do you help us take the first step?</summary><p>Yes. We use your 45-minute findings call to walk through your AI plan and help you try a first step in a tool your organization allows. If IT needs to act first, we can prepare the request. Further setup or a wider rollout can be scoped separately if you'd like our help.</p></details>

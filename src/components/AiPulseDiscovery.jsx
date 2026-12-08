@@ -5,12 +5,11 @@ import PulseNewsletterInvite from './PulseNewsletterInvite.jsx';
 import PulseWorkAreas from './PulseWorkAreas.jsx';
 import PulseIdeaCards from './PulseIdeaCards.jsx';
 import { pulseAnswerChoices } from '../data/pulseAnswerCopy.js';
-import { dollars, FUTURE_PRICE_NOTICE, PLAN_TIME_VALUE_EXAMPLE } from '../lib/planPricing.js';
 import { usePageMeta } from '../lib/seo.js';
 import { getAttribution } from '../lib/attribution.js';
 import { trackEvent } from '../lib/checkAnalytics.js';
 import { loadChatWidget } from '../lib/chatWidget.js';
-import { FAMILIES, PULSE_VERSION, SHARING_NOTICE, PLAN_FEE, SAFETY_NET, freshPulse, loadPulse, savePulse, pulseQuestions, pulseSnapshot } from '../lib/pulseDiscovery.js';
+import { FAMILIES, PULSE_VERSION, SHARING_NOTICE, SAFETY_NET, freshPulse, loadPulse, savePulse, pulseQuestions, pulseSnapshot } from '../lib/pulseDiscovery.js';
 import './AiPulseDiscovery.css';
 
 const PLAN = '/ai-handoff-plan';
@@ -82,7 +81,7 @@ export default function AiPulseDiscovery() {
       <PulseWorkAreas selected={state.families} onToggle={toggle} />
       <div className="pulse-choice-footer"><p role="status">{state.families.length} work {state.families.length===1?'area':'areas'} selected.</p><div className="pulse-actions"><button className="pulse-button" disabled={!state.families.length} onClick={()=>go('questions',{questionIndex:0})}>Show me what could help →</button><button className="pulse-text" onClick={()=>go('questions',{families:['knowledge','priorities','industry'],questionIndex:0})}>Not sure where to start? Show me some possibilities</button></div></div>
       <p className="pulse-plan-bridge">Want to go further? <a href={PLAN}>AI Handoff Plan discovery</a> explores these areas and other opportunities across the work we agree to review.</p>
-      {state.families.length > 0 && <aside className="pulse-price-disclosure" aria-label="Optional plan pricing"><p>Your AI Pulse and results are free. If you want a tailored AI Handoff Plan, the current one-time fee is <strong>{dollars(PLAN_FEE)}</strong>.</p></aside>}
+      {state.families.length > 0 && <aside className="pulse-price-disclosure" aria-label="Optional AI Handoff Plan"><p>Your AI Pulse and results are free. The AI Handoff Plan is a separate service with its fee confirmed before booking.</p></aside>}
     </>}
     {state.screen === 'questions' && question && <><p className="pulse-eyebrow">{state.questionIndex+1} of {questions.length}</p><h1 ref={heading} tabIndex={-1}>{question.prompt}</h1><p>Choose the closest fit. There is no right answer, and you do not need to use AI for this to work well.</p><p className="pulse-question-context">Think about: {FAMILIES.find(f=>f.id===question.family)?.cue.toLowerCase()}.</p>{choices(question)}<Insight item={question} state={state} setHelp={setHelp} /><div className="pulse-actions"><button className="pulse-button secondary" onClick={()=>state.questionIndex?go('questions',{questionIndex:state.questionIndex-1}):go('choose')}>Back</button><button className="pulse-button" onClick={()=>next()}>{state.questionIndex===questions.length-1?'See my ideas':'Next area →'}</button><button className="pulse-text" onClick={()=>next(true)}>Skip this for now</button></div></>}
     {(state.screen === 'context' || state.screen === 'questions' && !question) && <><p className="pulse-eyebrow">One useful check</p><h1 ref={heading} tabIndex={-1}>What kind of information is involved?</h1><p className="pulse-lead">This helps keep the next steps sensible. No documents, account access or private details are needed.</p><section className="pulse-panel"><label className="pulse-field">Information your team would use<select value={state.information} onChange={e=>update({information:e.target.value})}><option value="">Choose, or leave this unanswered</option>{options(INFO)}</select></label><label className="pulse-field">What does your team already work in?<select value={state.tools} onChange={e=>update({tools:e.target.value})}><option value="">Optional</option>{options(TOOLS)}</select></label><p className="pulse-small">We will start with what you already have. Whether a feature is included or needs a subscription must be checked against your actual tools and licence.</p><label className="pulse-field">Anything we missed? (optional)<textarea className="ph-no-capture ph-mask" data-ph-mask="true" name="pulse_note" maxLength={600} rows={4} value={state.note} onChange={e=>update({note:e.target.value})} aria-describedby="pulse-note-help" placeholder="For example, a task that keeps getting put off." /></label><p id="pulse-note-help" className="pulse-small">Up to 600 characters. Leave out names and confidential details. This stays in your tab unless you choose to email your snapshot.</p></section><div className="pulse-actions"><button className="pulse-button secondary" onClick={()=>go('questions',{questionIndex:Math.max(0,questions.length-1)})}>Back</button><button className="pulse-button" onClick={()=>go('result')}>Show my AI starting points →</button></div></>}
@@ -97,13 +96,11 @@ export default function AiPulseDiscovery() {
       <details className="pulse-scale-toggle"><summary>See how a small weekly time saving adds up</summary><PulseScale /></details>
       <section className="pulse-panel pulse-next" id="plan-next-step">
         <p className="pulse-eyebrow">The AI Handoff Plan</p>
-        <h2>Could three hours a week be worth {Math.floor(PLAN_TIME_VALUE_EXAMPLE.annualValue / PLAN_FEE)}× your investment?</h2>
-        <p>A practical AI plan for your team's actual work. You decide what to hand over.</p>
-        <h3>One-time investment: {dollars(PLAN_FEE)}</h3>
-        <p className="pulse-small pulse-value-example">Illustration if achieved: {PLAN_TIME_VALUE_EXAMPLE.hours} net team hours/week × {PLAN_TIME_VALUE_EXAMPLE.weeks} working weeks × {dollars(PLAN_TIME_VALUE_EXAMPLE.hourlyRate)}/hour = {dollars(PLAN_TIME_VALUE_EXAMPLE.annualValue)}/year in staff-time value. This is not cash savings. Net allows for checking and upkeep.</p>
+        <h2>Want help choosing what to try first?</h2>
+        <p>We’ll look at how your team works and put together a written plan for where AI could help and what needs staff review.</p>
         <p className="pulse-small">{SAFETY_NET}</p>
         <div className="pulse-actions"><a className="pulse-button" href={PLAN}>See how the plan works →</a></div>
-        <p className="pulse-small">The Pulse and its results are free. The AI Handoff Plan is a separate paid service. {FUTURE_PRICE_NOTICE}</p>
+        <p className="pulse-small">The Pulse and its results are free. The AI Handoff Plan is a separate paid service. We’ll confirm the scope and fee before you book.</p>
         <hr /><h3>Not sure whether the AI Handoff Plan is right for your team?</h3><a className="pulse-button secondary" href="#chat?topic=ai-handoff-plan">Ask us →</a>
       </section>
       <p className="pulse-small">Use a non-sensitive example in tools your organization approves. Check permissions and who reviews the work before trying an integration.</p>

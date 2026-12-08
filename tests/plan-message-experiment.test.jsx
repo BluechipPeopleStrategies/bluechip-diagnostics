@@ -21,7 +21,7 @@ it('uses the assigned outcome variant and records views and conversation clicks 
     onFeatureFlags: (ready) => { ready(); return () => {}; },
   };
   renderPage();
-  expect(screen.getByRole('heading', { name: 'Give your team time back from repeat work.' })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'Find where AI could help with everyday work.' })).toBeInTheDocument();
   fireEvent.click(screen.getByRole('link', { name: 'Ask us' }));
   expect(capture).toHaveBeenCalledWith('plan_message_view', {
     experiment: 'ai-handoff-message-v1', variant: 'b', edition: 'general',
@@ -35,7 +35,7 @@ it('lets the owner preview either variant without creating experiment events', (
   const capture = vi.fn(), getFeatureFlag = vi.fn(() => 'a');
   window.posthog = { capture, getFeatureFlag, onFeatureFlags: vi.fn() };
   renderPage('/ai-handoff-plan?message-variant=b');
-  expect(screen.getByRole('heading', { name: 'Give your team time back from repeat work.' })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'Find where AI could help with everyday work.' })).toBeInTheDocument();
   fireEvent.click(screen.getByRole('link', { name: 'Ask us' }));
   expect(capture).not.toHaveBeenCalled();
   expect(getFeatureFlag).not.toHaveBeenCalled();
@@ -61,7 +61,7 @@ it('reads the loaded SDK when it replaces the asynchronous bootstrap object', ()
   const capture = vi.fn();
   window.posthog = { getFeatureFlag: () => 'b', capture };
   act(() => ready());
-  expect(screen.getByRole('heading', { name: 'Give your team time back from repeat work.' })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'Find where AI could help with everyday work.' })).toBeInTheDocument();
   expect(capture).toHaveBeenCalledWith('plan_message_view', expect.objectContaining({ variant: 'b' }));
 });
 

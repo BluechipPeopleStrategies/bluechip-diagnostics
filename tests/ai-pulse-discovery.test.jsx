@@ -26,19 +26,20 @@ it('asks about current work and teaches an idea after an unsure answer',()=>{
   expect(screen.getByRole('status')).toHaveTextContent('A searchable home for team knowledge');
   expect(globalThis.fetch).not.toHaveBeenCalled();
 });
-it('discloses the optional fee after selection without interrupting the free check',()=>{
+it('distinguishes the optional service after selection without interrupting the free check',()=>{
   mount();start();
-  expect(screen.queryByRole('complementary',{name:'Optional plan pricing'})).not.toBeInTheDocument();
+  expect(screen.queryByRole('complementary',{name:'Optional AI Handoff Plan'})).not.toBeInTheDocument();
   choose('Documents');
-  const disclosure=screen.getByRole('complementary',{name:'Optional plan pricing'});
+  const disclosure=screen.getByRole('complementary',{name:'Optional AI Handoff Plan'});
   expect(disclosure).toHaveTextContent('Your AI Pulse and results are free.');
-  expect(disclosure).toHaveTextContent('C$795');
+  expect(disclosure).toHaveTextContent('fee confirmed before booking');
+  expect(disclosure).not.toHaveTextContent('C$795');
   expect(screen.getByRole('button',{name:/Documents/})).toHaveAttribute('aria-pressed','true');
   expect(screen.getByRole('button',{name:/Show me what could help/})).toBeEnabled();
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   expect(globalThis.fetch).not.toHaveBeenCalled();
   choose('Documents');
-  expect(screen.queryByRole('complementary',{name:'Optional plan pricing'})).not.toBeInTheDocument();
+  expect(screen.queryByRole('complementary',{name:'Optional AI Handoff Plan'})).not.toBeInTheDocument();
 });
 it('learns after an answer, keeps choice focus and can go back without losing progress',()=>{mount();start();choose('Documents');fireEvent.click(screen.getByRole('button',{name:/Show me what could help/}));const answer=screen.getByRole('button',{name:/Finding documents slows us down/});answer.focus();fireEvent.click(answer);expect(answer).toHaveFocus();expect(screen.getByText(/An option worth exploring/)).toBeInTheDocument();fireEvent.click(screen.getByRole('button',{name:/See my ideas/}));fireEvent.click(screen.getByRole('button',{name:'Back'}));expect(screen.getByRole('button',{name:/Finding documents slows us down/})).toHaveAttribute('aria-pressed','true');});
 it('leads with useful starting points, keeps the scale optional and has no print or extra catalogue',()=>{
@@ -83,13 +84,12 @@ it('keeps newsletter consent separate from the free result and opens the existin
   expect(window.posthog.capture).toHaveBeenCalledWith('newsletter_signup_opened',{source:'ai_pulse',placement:'result'});
   expect(globalThis.fetch).not.toHaveBeenCalled();
 });
-it('leads the paid next step with a conditional time-value example and preserves the findings-based refund',()=>{
+it('explains the next step and keeps the findings-based refund',()=>{
   const {container}=mount();showEmptyResult();
   const offer=container.querySelector('#plan-next-step');
-  expect(offer.querySelector('h2')).toHaveTextContent('Could three hours a week be worth 7× your investment?');
-  expect(offer).toHaveTextContent('One-time investment: C$795');
-  expect(offer.querySelector('.pulse-value-example')).toHaveTextContent('Illustration if achieved: 3 net team hours/week × 48 working weeks × C$40/hour = C$5,760/year');
-  expect(offer).toHaveTextContent('This is not cash savings. Net allows for checking and upkeep.');
+  expect(offer.querySelector('h2')).toHaveTextContent('Want help choosing what to try first?');
+  expect(offer).not.toHaveTextContent('C$795');
+  expect(offer).toHaveTextContent('confirm the scope and fee before you book');
   expect(offer).toHaveTextContent('This covers plan findings, not actual implementation savings.');
   expect(offer).toHaveTextContent('The Pulse and its results are free.');
   expect(offer.querySelector('h2')).not.toHaveTextContent(/money back|guaranteed return/i);

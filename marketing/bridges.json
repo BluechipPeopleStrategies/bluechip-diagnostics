@@ -1,7 +1,7 @@
 {
   "li-handoff": {
     "title": "AI Handoff Plan",
-    "description": "Review the agreed work with your team, then receive a prioritised AI plan, a starter kit, a findings and setup call, and a 30-day check-in. Fee-back guarantee on plan findings.",
+    "description": "Look at where AI could help your team, then get a written plan, a starter kit, a setup call and a short follow-up.",
     "destination": "https://check.bluechip-people-strategies.com/ai-handoff-plan",
     "campaignContent": "thomas-featured-ai-handoff-plan",
     "label": "Continue to the AI Handoff Plan"
@@ -37,7 +37,7 @@
   },
   "ai-handoff-plan": {
     "title": "AI Handoff Plan",
-    "description": "See the C$795 AI Handoff Plan on BlueChip’s diagnostics site. To discuss scope and next steps, choose Start the conversation to open chat. Public bodies can ask to pay by purchase order and invoice.",
+    "description": "See how we review your team’s work and help you choose a first step. Use chat to discuss what you need. We’ll confirm the scope and fee before you book.",
     "destination": "https://check.bluechip-people-strategies.com/ai-handoff-plan",
     "forwardCampaign": true,
     "label": "Continue to the AI Handoff Plan"

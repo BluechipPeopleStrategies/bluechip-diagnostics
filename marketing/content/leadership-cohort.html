@@ -115,6 +115,34 @@ body{background:#081426!important}
 @media (max-width:900px){#bcx .shero,#bcx .incl,#bcx .cta-band{grid-template-columns:1fr}#bcx .shero{margin-top:-40px}#bcx .svis{max-width:260px}#bcx .steps3{grid-template-columns:1fr}}
 
 #bcx .tltrack .tm.gap{background:transparent;z-index:1}#bcx .tltrack .tm.gap i{visibility:hidden}#bcx .tltrack .tm.gap em{position:absolute;top:0;left:0;right:0;margin:0;font-size:24px;line-height:26px;color:var(--gold)}
+
+#bcx .simg{border:0;box-shadow:none;border-radius:0;mask-image:radial-gradient(ellipse 68% 68% at 53% 47%,#000 40%,transparent 75%)}
+#bcx .program-jumps{display:flex;flex-wrap:wrap;gap:8px 24px;margin:18px 0 0}
+#bcx .program-jumps a{display:inline-flex;align-items:center;min-height:44px;color:var(--gold-soft);text-decoration:underline;text-underline-offset:4px}
+#bcx .program-intro{max-width:68ch;margin:0 0 22px;color:var(--muted)}
+#bcx .program-paths,#bcx .program-steps{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+#bcx .program-path{display:grid;grid-template-columns:1fr 1.32fr 1fr;gap:24px;padding:clamp(18px,3vw,30px);border-radius:16px;background:linear-gradient(108deg,rgba(55,81,130,.32),rgba(55,81,130,.05));border-left:2px solid rgba(226,194,122,.58)}
+#bcx .program-path:nth-child(2){margin-inline-start:20px;background:linear-gradient(108deg,rgba(67,96,147,.38),rgba(55,81,130,.05))}
+#bcx .program-path:nth-child(3){margin-inline-start:40px;background:linear-gradient(108deg,rgba(86,109,157,.42),rgba(55,81,130,.05))}
+#bcx .program-path h3,#bcx .program-steps h3{margin:0 0 7px;font-size:clamp(21px,2vw,27px);line-height:1.15}
+#bcx .program-path h4{margin:0 0 6px;color:var(--gold-soft);font:600 .91rem var(--body)}
+#bcx .program-path p,#bcx .program-steps p{font-size:.97rem;line-height:1.55;margin:0;color:var(--muted)}
+#bcx .program-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:20px}
+#bcx .program-steps li{position:relative;padding:22px 18px 6px 0;border-top:1px solid rgba(226,194,122,.40)}
+#bcx .program-steps li::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--gold-soft)}
+#bcx .program-format{margin-block:24px 26px}
+@media (max-width:760px){
+  #bcx .program-path{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  #bcx .program-role{grid-column:1/-1}
+  #bcx .program-path:nth-child(n){margin-inline-start:0}
+}
+@media (max-width:480px){
+  #bcx .shero{gap:14px}
+  #bcx .simg{width:100%;aspect-ratio:1.7}
+  #bcx .program-path,#bcx .program-steps{grid-template-columns:1fr}
+  #bcx .program-steps li{border-top:0;border-left:1px solid rgba(226,194,122,.40);padding:0 0 20px 16px}
+  #bcx .program-steps li::before{top:7px;left:-5px}
+}
 </style>
 <div id="bcx">
 
@@ -123,24 +151,51 @@ body{background:#081426!important}
 
   <nav aria-label="Main">
     <a class="lockup" href="/" aria-label="BlueChip People Strategies, home"><img class="wordmark" src="/marketing-assets/0b46efde98e061208022.png" alt=""><span class="ps">People Strategies</span></a>
-    <div class="links"><a href="/ai-handoff-plan">AI Handoff Plan</a><a href="/leadership">Leadership</a><a href="/#also" aria-current="page">More services</a><a href="/about">About</a><a class="btn" href="/contact?topic=leadership-cohort">Ask about the Leadership Cohort</a></div>
+    <div class="links"><a href="/ai-handoff-plan">AI Handoff Plan</a><a href="/leadership">Leadership</a><a href="/#also" aria-current="page">More services</a><a href="/about">About</a><a class="btn" href="/contact?topic=leadership-cohort">Talk about your leadership program</a></div>
   </nav>
 
   <section class="shero" aria-labelledby="h1">
     <div class="hero-text">
       <div class="eyebrow rise d1">Leadership development</div>
-      <h1 id="h1" class="rise d2">Leadership Cohort</h1>
-      <span class="who rise d2" id="who">For senior public-sector leaders</span>
-      <p class="lead rise d3" id="slead">Work through real decisions with peers and apply what you learn between sessions. Run a cohort within your organization or bring together senior leaders from neighbouring organizations.</p>
-      <div class="ctas rise d4"><a class="btn" href="/contact?topic=leadership-cohort">Ask about the Leadership Cohort</a><small>We’ll reply within two business days to discuss your group.</small></div>
-      <p class="fine"><a href="#municipal-leadership-example">See an Alberta municipal leadership example</a></p>
+      <h1 id="h1" class="rise d2">Leadership programs</h1>
+      <p class="lead rise d3" id="slead">BlueChip runs tailored leadership programs for organizations across Alberta. Emerging leaders, new supervisors and senior leaders practise the decisions and conversations they face at work, then bring what they learn back to their teams.</p>
+      <div class="ctas rise d4"><a class="btn" href="/contact?topic=leadership-cohort">Talk about your leadership program</a><small>We’ll reply within two business days to discuss your group.</small></div>
+      <p class="program-jumps"><a href="#program-options">Compare program options</a><a href="#municipal-leadership-example">See a municipal leadership example</a></p>
     </div>
     <div class="simg"><img id="simg" src="/marketing-assets/10dbc413d1f0a51d224d.webp" alt=""></div>
   </section>
 
+
+  <section id="program-options" aria-labelledby="program-options-title">
+    <div class="sec-head"><h2 id="program-options-title">Choose a program for your leaders</h2></div>
+    <p class="program-intro">Choose one group or build a series for different levels. Each group works on situations that match the responsibility they carry.</p>
+    <ol class="program-paths">
+      <li class="program-path">
+        <div class="program-role"><h3>Emerging leaders</h3><p>For people getting ready to lead a project or step into management.</p></div>
+        <div><h4>What they practise</h4><p>Lead without formal authority, recognise how their work style affects others and use team values to work through competing priorities.</p></div>
+        <div><h4>What they take back</h4><p>A development plan with one behaviour to practise and an assignment to apply it.</p></div>
+      </li>
+      <li class="program-path">
+        <div class="program-role"><h3>New supervisors</h3><p>For first-time managers taking responsibility for people and performance.</p></div>
+        <div><h4>What they practise</h4><p>Set clear expectations, delegate with follow-up, give feedback and handle difficult conversations early.</p></div>
+        <div><h4>What they take back</h4><p>A plan for their first 90 days and tools for feedback and one-to-one meetings.</p></div>
+      </li>
+      <li class="program-path">
+        <div class="program-role"><h3>Senior leaders</h3><p>For experienced managers, directors and executives leading across teams.</p></div>
+        <div><h4>What they practise</h4><p>Guide teams through change, clarify who decides and who’s accountable, and plan for succession. Public-sector groups can include governance and working with council.</p></div>
+        <div><h4>What they take back</h4><p>A plan for a live change, succession or cross-team decision they need to move forward.</p></div>
+      </li>
+    </ol>
+  </section>
+
   <section aria-labelledby="inclh">
-    <div class="sec-head"><div class="eyebrow">What it includes</div><h2 id="inclh">Measured at both ends</h2></div>
-    <div class="diag" id="diag"><div class="tlw glass"><div class="tltrack" role="img" aria-label="One full day a month, with the length set to fit your leaders, and the same assessment at the start and the end"><div class="tm ends"><small>Baseline</small><i></i><em></em></div><div class="tm"><i></i><em></em></div><div class="tm gap"><i></i><em>…</em></div><div class="tm"><i></i><em></em></div><div class="tm ends"><small>Endline</small><i></i><em></em></div></div><p class="tlnote">Whatever the length, the same validated assessment opens and closes the cohort. Between sessions, leaders take what they worked through back to the job.</p><div class="tlfacts"><div class="tlfact"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3"></circle><path d="M3.5 19c0-3 2.5-5.4 5.5-5.4s5.5 2.4 5.5 5.4"></path><circle cx="17" cy="9" r="2.4"></circle><path d="M15.8 14.4c2.6.3 4.7 2.5 4.7 5.6"></path></svg></span><div><b>Usually up to 15 leaders</b><span>comparable senior roles</span></div></div><div class="tlfact"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15" rx="2"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></svg></span><div><b>One full day a month</b><span>length set to fit your leaders</span></div></div><div class="tlfact"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5h16v10H8.5L4 19.5z"></path><path d="M8 10h8M8 13h5"></path></svg></span><div><b>Live decisions</b><span>brought into the room</span></div></div></div><div class="tltopics"><span>Self-knowledge</span><span>Difficult conversations</span><span>Talent</span><span>Strategy</span><span>Change</span><span>Governance</span><span>Political navigation</span></div></div></div>
+    <div class="sec-head"><h2 id="inclh">How the program works</h2></div>
+    <ol class="program-steps">
+      <li><h3>Set a baseline</h3><p>Agree on the outcomes and use an assessment or reflection suited to the group to establish a starting point.</p></li>
+      <li><h3>Practise on the job</h3><p>Bring actual work to the sessions. Between sessions, participants try a new behaviour or tool and return with what they learned.</p></li>
+      <li><h3>Review progress</h3><p>Revisit the starting assessment or reflection and agree on what participants should keep practising.</p></li>
+    </ol>
+    <p class="program-intro program-format"><strong>Build it around your team.</strong> Run a series for one organization or bring together people in comparable roles from neighbouring organizations. We agree on the group size, session length and schedule with you.</p>
 
     <div class="bc-service-proof" id="municipal-leadership-example">
       <h3>Alberta municipal leadership program</h3>
@@ -148,7 +203,7 @@ body{background:#081426!important}
       <p><strong>What participants took back.</strong> Participants came away with a clearer understanding of their own leadership behaviours and how to apply leadership principles in their work.</p>
     </div>
     <div class="bc-service-proof bc-related-note" id="scope-and-budget">
-      <p><strong>Budget for the full cohort.</strong> Plan around the number of monthly sessions and participants, the baseline and closing assessments, and any extra coaching or reporting you want. If your budget is set, share it early so we can discuss what will fit.</p>
+      <p><strong>Scope and budget.</strong> The fee depends on the number of groups and sessions, the assessment format, and whether you want coaching or a leadership debrief. Share your budget and schedule early so we can discuss what fits.</p>
     </div>
   </section>
 
@@ -156,11 +211,10 @@ body{background:#081426!important}
     <div class="sec-head"><h2 class="eyebrow" id="pairh" style="font-family:var(--body)">Often paired with</h2></div>
     <div class="pairs" id="pairs"><a href="/assessments"><span class="ticon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 20h18"></path><rect x="5" y="11" width="3" height="7" rx=".6"></rect><rect x="10.5" y="6" width="3" height="12" rx=".6"></rect><rect x="16" y="9" width="3" height="9" rx=".6"></rect></svg></span>Assessments</a></div>
   </section>
-  <section class="glass" id="indep" hidden="" style="padding:24px 28px;border-left:3px solid var(--gold)"><p style="margin:0">Independent where it counts. If we're your HR partner, we handle lower-risk investigations ourselves. Higher-risk ones, including any complaint about a senior leader, go to an independent investigator, and we'll refer you to one. We'll agree with you up front which route a complaint takes.</p></section>
 
   <section class="cta-band glass" aria-labelledby="ctah">
-    <div><h2 id="ctah" style="font-size:clamp(26px,3vw,36px)">Ask about the cohort</h2><p>Tell us how many leaders you’re developing and what they need to handle better. We’ll talk through the format and agree on scope and fee before work starts.</p></div>
-    <a class="btn" href="/contact?topic=leadership-cohort">Ask about the Leadership Cohort</a>
+    <div><h2 id="ctah" style="font-size:clamp(26px,3vw,36px)">Plan a program for your leaders</h2><p>Tell us who you’re developing, how many people are involved and what you want them to do differently. We’ll suggest a format and confirm the scope and fee before work starts.</p></div>
+    <a class="btn" href="/contact?topic=leadership-cohort">Talk about your leadership program</a>
   </section>
 
   <footer><span class="tag">Data-informed, people-decided.</span><nav class="flinks" aria-label="Footer"><a href="/free-diagnostics">Free checks</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refund-policy">Refund policy</a></nav><span>BlueChip People Strategies · North America</span></footer>
@@ -169,4 +223,4 @@ body{background:#081426!important}
 
 
 </div>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "BlueChip Leadership Cohort", "url": "https://www.bluechip-people-strategies.com/leadership-cohort", "audience": "For senior public-sector leaders", "description": "Real decisions, worked through with senior leaders at your level. Usually up to 15 leaders, one full day a month, with the length set to fit your leaders. Live decisions brought into the room, with time to apply them between sessions. Self-knowledge, difficult conversations, talent, strategy, change, governance and political navigation. The same validated assessment opens and closes the cohort, so you can show what changed.", "provider": {"@type": "ProfessionalService", "@id": "https://www.bluechip-people-strategies.com/#org", "name": "BlueChip People Strategies", "url": "https://www.bluechip-people-strategies.com/"}, "areaServed": [{"@type": "Country", "name": "Canada"}, {"@type": "Country", "name": "United States"}], "offers": {"@type": "Offer", "description": "Scoped to what you need. The investment follows the conversation."}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "BlueChip Leadership Programs", "url": "https://www.bluechip-people-strategies.com/leadership-cohort", "audience": {"@type": "Audience", "audienceType": "Emerging leaders, new supervisors and senior leaders"}, "description": "Tailored leadership programs for emerging leaders, new supervisors and senior leaders. Participants practise on real situations and reflect on their progress.", "provider": {"@type": "ProfessionalService", "@id": "https://www.bluechip-people-strategies.com/#org", "name": "BlueChip People Strategies", "url": "https://www.bluechip-people-strategies.com/"}, "areaServed": [{"@type": "Country", "name": "Canada"}, {"@type": "Country", "name": "United States"}], "offers": {"@type": "Offer", "description": "BlueChip confirms the program scope, schedule and fee before work starts."}}</script>

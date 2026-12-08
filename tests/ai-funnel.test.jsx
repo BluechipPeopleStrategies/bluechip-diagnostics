@@ -943,7 +943,7 @@ describe('Email my results (item 61)', () => {
 });
 
 describe('the AI Handoff Plan page', () => {
-  it('names the AI Handoff Plan, its C$795 fee and the automatic refund of plan findings', () => {
+  it('names the AI Handoff Plan and explains the automatic refund', () => {
     render(<MemoryRouter><AiHandoffPlanPage /></MemoryRouter>);
     expect(screen.getByRole('heading', { name: 'The AI Handoff Plan', level: 1 })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'What your AI Handoff Plan includes', level: 2 })).toBeInTheDocument();
@@ -1023,6 +1023,6 @@ describe('the AI Handoff Plan page', () => {
   it('sets the document title and meta description for the general edition', () => {
     render(<MemoryRouter><AiHandoffPlanPage /></MemoryRouter>);
     expect(document.title).toBe('The AI Handoff Plan | BlueChip');
-    expect(document.querySelector('meta[name="description"]').getAttribute('content')).toMatch(/Current fee C\$795, confirmed before booking/);
+    expect(document.querySelector('meta[name="description"]').getAttribute('content')).toMatch(/confirm the scope and fee before booking/);
   });
 });
