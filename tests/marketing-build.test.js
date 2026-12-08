@@ -332,10 +332,13 @@ describe('Cloudflare marketing build', () => {
     const options = [...hr.querySelectorAll('#hr-options .bc-hr-result')];
     expect(options.map(option => option.textContent)).toEqual([
       'You leave with A written handoff and next steps.',
-      'We agree on When to meet and review your priorities.',
+      'We agree on When to check in, how to reach us between meetings and how we’ll review priorities as needs change.',
     ]);
     expect(hr.querySelector('section[aria-labelledby="ctah"] p').textContent).toMatch(/agree in writing on scope, fees and any access/);
-    expect(hr.querySelector('section[aria-labelledby="ctah"] a').getAttribute('href')).toBe('/contact?topic=one-off-hr');
+    const inquiries = [...hr.querySelectorAll('section[aria-labelledby="ctah"] a')];
+    expect(inquiries.map(inquiry => inquiry.getAttribute('href'))).toEqual([
+      '/contact?topic=one-off-hr', '/contact?topic=embedded-hr',
+    ]);
   });
 
   it('presents the three assessment scopes and describes the shared deliverable once', () => {
