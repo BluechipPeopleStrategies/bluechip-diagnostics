@@ -56,7 +56,7 @@ describe('Cloudflare marketing build', () => {
     ]);
   });
 
-  it('serves marketing pages without analytics and keeps the chat widget on public hosts', () => {
+  it('runs analytics only on the public hosts, never on preview, and keeps page markup free of inline trackers', () => {
     for (const name of readdirSync(output).filter((file) => file.endsWith('.html'))) {
       const doc = new JSDOM(read(name));
       try {
@@ -69,18 +69,35 @@ describe('Cloudflare marketing build', () => {
     }
 
     const loader = read('marketing-assets/site-services.js');
-    for (const [host, expected] of [
-      ['www.bluechip-people-strategies.com', [checkSite + '/widget.js']],
-      ['bluechip-people-strategies.com', [checkSite + '/widget.js']],
-      ['migration-review.bluechip-migration-staging.pages.dev', []],
-    ]) {
-      const doc = new JSDOM('<!doctype html><head></head><body></body>', {
+    for (const host of ['www.bluechip-people-strategies.com', 'bluechip-people-strategies.com']) {
+      const doc = new JSDOM('<!doctype html><head></head><body><script></script></body>', {
         runScripts: 'outside-only',
         url: 'https://' + host + '/?bc_internal=0',
       });
       try {
         doc.window.eval(loader);
-        expect([...doc.window.document.scripts].map((script) => script.src), host).toEqual(expected);
+        const sources = [...doc.window.document.scripts].map((script) => script.src).filter(Boolean);
+        expect(sources, host).toEqual(expect.arrayContaining([
+          'https://www.googletagmanager.com/gtag/js?id=G-VZBXPJQXWK',
+          'https://us-assets.i.posthog.com/static/array.js',
+          checkSite + '/click-tracking.js',
+          checkSite + '/widget.js',
+        ]));
+        expect(typeof doc.window.gtag, host).toBe('function');
+        expect(doc.window.posthog, host).toBeDefined();
+      } finally {
+        doc.window.close();
+      }
+    }
+
+    for (const host of ['migration-review.bluechip-migration-staging.pages.dev', 'localhost']) {
+      const doc = new JSDOM('<!doctype html><head></head><body><script></script></body>', {
+        runScripts: 'outside-only',
+        url: 'https://' + host + '/?bc_internal=0',
+      });
+      try {
+        doc.window.eval(loader);
+        expect([...doc.window.document.scripts].map((script) => script.src).filter(Boolean), host).toEqual([]);
         expect(doc.window.gtag, host).toBeUndefined();
         expect(doc.window.posthog, host).toBeUndefined();
       } finally {
@@ -88,7 +105,10 @@ describe('Cloudflare marketing build', () => {
       }
     }
 
-    expect(page('privacy').body.textContent).toContain('We do not use analytics or session recording on our marketing website.');
+    const privacy = page('privacy').body.textContent;
+    expect(privacy).not.toContain('We do not use analytics or session recording on our marketing website.');
+    expect(privacy).toContain('Google Analytics');
+    expect(privacy).toContain('PostHog');
   });
 
   it('includes the missing service and policy pages as readable HTML', () => {
