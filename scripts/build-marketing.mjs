@@ -76,6 +76,11 @@ function writePage(slug, html) {
 
 function authoredPage(slug, { title, description, shell, noIndex }) {
   const content = readFileSync(join(source, 'content', slug + '.html'), 'utf8');
+  if (shell === 'standalone') {
+    // A complete page (own head, styles, header, footer, JSON-LD). Only the shared site script is added.
+    writePage(slug, content.replace('</body>', '<script src="/marketing-assets/site-services.js"></script>\n</body>'));
+    return;
+  }
   let body;
   let extraHead = fontLink;
   if (shell === 'authored') {
