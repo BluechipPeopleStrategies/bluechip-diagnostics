@@ -373,7 +373,8 @@ describe('Cloudflare marketing build', () => {
   it('makes the founder, safe contact path and FAQ findable across marketing entry points', () => {
     const about = page('about');
     expect(about.querySelector('#founder h2').textContent).toBe('Thomas Slifka');
-    expect(about.querySelector('.lhero .ctas a').getAttribute('href')).toBe('/contact');
+    expect(about.querySelector('.lhero .ctas a').getAttribute('href')).toBe('/contact?topic=about');
+    expect(page('contact').querySelector('input[data-topic="about"]')).toBeTruthy();
     expect(about.querySelector('#why a[href="/services"]')).toBeTruthy();
     expect(about.querySelector('.avis figure')).toBeNull();
     expect(about.querySelector('#founder a[href="https://www.psychometrics.com/"]')).toBeTruthy();
