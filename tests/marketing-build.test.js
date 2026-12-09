@@ -39,7 +39,11 @@ describe('Cloudflare marketing build', () => {
     const expected = ['/services', '/leadership', '/embedded-hr-retainers', '/#practical-ai', '/about', '/contact'];
     for (const name of ['index', 'services', 'leadership', 'embedded-hr-retainers', 'about', 'workplace-investigations', 'faq']) {
       const doc = page(name);
-      for (const selector of ['#bcx > .wrap > nav .links > a', '.bc-mobile-nav li a']) {
+      const redesigned = ['about', 'embedded-hr-retainers', 'workplace-investigations'].includes(name);
+      const navSelectors = redesigned
+        ? ['header.site-header nav[aria-label="Main"] a', 'header.site-header nav[aria-label="Main menu"] a']
+        : ['#bcx > .wrap > nav .links > a', '.bc-mobile-nav li a'];
+      for (const selector of navSelectors) {
         const links = [...doc.querySelectorAll(selector)].map(link => link.getAttribute('href'));
         expect(links, name + ' ' + selector).toEqual(expected);
       }
@@ -51,7 +55,7 @@ describe('Cloudflare marketing build', () => {
     expect(services.querySelector('a[href="/leadership#path"]')).toBeTruthy();
     expect(services.querySelector('a[href="/embedded-hr-retainers#hr-options"]')).toBeTruthy();
     const hr = page('embedded-hr-retainers');
-    expect([...hr.querySelectorAll('#hr-options > .bc-choice-grid h3')].map(heading => heading.textContent)).toEqual([
+    expect([...hr.querySelectorAll('#hr-options .path h3')].map(heading => heading.textContent)).toEqual([
       'One-off HR support', 'Embedded HR',
     ]);
   });
@@ -349,13 +353,13 @@ describe('Cloudflare marketing build', () => {
 
   it('compares the outcomes of each HR option and explains written scoping before the inquiry', () => {
     const hr = page('embedded-hr-retainers');
-    const options = [...hr.querySelectorAll('#hr-options .bc-hr-result')];
-    expect(options.map(option => option.textContent)).toEqual([
-      'You leave with A written handoff and next steps.',
-      'We agree on When to check in, how to reach us between meetings and how we’ll review priorities as needs change.',
+    const options = [...hr.querySelectorAll('#hr-options .path .facts div:first-child')];
+    expect(options.map(option => option.querySelector('dt').textContent + ': ' + option.querySelector('dd').textContent)).toEqual([
+      'You leave with: A written handoff and next steps.',
+      "We agree on: When to check in, how to reach us between meetings and how we'll review priorities as needs change.",
     ]);
     expect(hr.querySelector('section[aria-labelledby="ctah"] p').textContent).toMatch(/agree in writing on scope, fees and any access/);
-    const inquiries = [...hr.querySelectorAll('section[aria-labelledby="ctah"] a')];
+    const inquiries = [...hr.querySelectorAll('#hr-options .path a')];
     expect(inquiries.map(inquiry => inquiry.getAttribute('href'))).toEqual([
       '/contact?topic=one-off-hr', '/contact?topic=embedded-hr',
     ]);
@@ -372,15 +376,13 @@ describe('Cloudflare marketing build', () => {
 
   it('makes the founder, safe contact path and FAQ findable across marketing entry points', () => {
     const about = page('about');
-    expect(about.querySelector('#founder h2').textContent).toBe('Thomas Slifka');
-    expect(about.querySelector('.lhero .ctas a').getAttribute('href')).toBe('/contact?topic=about');
+    expect(about.querySelector('#founder h2').textContent).toMatch(/^Thomas Slifka/);
+    expect(about.querySelector('section[aria-labelledby="ctah"] a.btn').getAttribute('href')).toBe('/contact?topic=about');
     expect(page('contact').querySelector('input[data-topic="about"]')).toBeTruthy();
-    expect(about.querySelector('#why a[href="/services"]')).toBeTruthy();
     expect(about.querySelector('.avis figure')).toBeNull();
-    expect(about.querySelector('#founder a[href="https://www.psychometrics.com/"]')).toBeTruthy();
     const expectedLinks = ['/services', '/about', '/contact', '/partner-with-bluechip', '/free-diagnostics', '/faq', '/privacy', '/terms', '/refund-policy'];
     for (const slug of ['index', 'about', 'services', 'leadership', 'contact', 'terms', 'partner-with-bluechip']) {
-      const footer = page(slug).querySelector('footer.bc-footer');
+      const footer = page(slug).querySelector('footer.bc-footer, footer.site-footer');
       expect(footer.querySelector('.tag'), slug).toBeNull();
       expect([...footer.querySelectorAll('a')].map(link => link.getAttribute('href')), slug).toEqual(expectedLinks);
     }

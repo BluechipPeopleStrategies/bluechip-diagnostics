@@ -5,9 +5,9 @@
     "shell": "authored"
   },
   "about": {
-    "title": "About Us | BlueChip People Strategies",
-    "description": "Meet Thomas Slifka and explore BlueChip’s leadership development, HR support, governance evaluations and practical AI services.",
-    "shell": "authored"
+    "title": "About Thomas Slifka | BlueChip People Strategies",
+    "description": "Thomas Slifka, founder of BlueChip People Strategies in Edmonton, Alberta: embedded HR, team building, employee relations and workplace investigations.",
+    "shell": "standalone"
   },
   "services": {
     "title": "Leadership, HR and Governance Services | BlueChip People Strategies",
@@ -25,9 +25,9 @@
     "shell": "authored"
   },
   "workplace-investigations": {
-    "title": "Workplace Investigations | BlueChip People Strategies",
-    "description": "Independent, fair and documented workplace investigations: interviews with the people involved, a careful review of the evidence and a written finding of fact your organization can act on.",
-    "shell": "authored"
+    "title": "Workplace Investigations in Alberta | BlueChip",
+    "description": "Fair, documented workplace investigations for Alberta employers, with an independent investigator when we already advise your organization.",
+    "shell": "standalone"
   },
   "org-architecture": {
     "title": "Organizational design | BlueChip People Strategies",
@@ -65,9 +65,9 @@
     "shell": "authored"
   },
   "embedded-hr-retainers": {
-    "title": "One-off and Embedded HR Support | BlueChip People Strategies",
-    "description": "Senior HR judgment beside your leadership team, with practical AI built in. Scoped to what you need. Start with the free AI Pulse or the AI Handoff Plan.",
-    "shell": "authored"
+    "title": "HR Support in Alberta | BlueChip People Strategies",
+    "description": "Senior HR judgment for a specific people decision, or an ongoing embedded (fractional) HR partner, with team building, for leadership teams in Alberta.",
+    "shell": "standalone"
   },
   "assessments": {
     "title": "Assessments | BlueChip People Strategies",
