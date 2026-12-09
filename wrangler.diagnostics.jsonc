@@ -5,7 +5,10 @@
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": false,
   "preview_urls": false,
-  // Add the 0 14 * * * trigger at cutover, after the Vercel schedule is disabled.
+  // Never let a deploy erase the keys Thomas typed into the dashboard (Dec 9). Same as --keep-vars.
+  "keep_vars": true,
+  // Daily lead self-test at 14:00 UTC. Vercel schedule disabled Dec 9.
+  "triggers": { "crons": ["0 14 * * *"] },
   "assets": {
     "directory": "dist",
     "binding": "ASSETS",

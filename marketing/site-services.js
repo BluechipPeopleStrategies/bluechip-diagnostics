@@ -39,18 +39,24 @@ try { var bcq = location.search.match(/[?&]bc_internal=([01])/); if (bcq) localS
       : (/^https?:/.test(href) && href.indexOf(location.hostname) < 0) ? 'outbound'
       : href ? 'internal' : 'control';
     var p = { link_text: label, link_url: href.replace(/^(mailto|tel):.*/, '$1'), click_kind: kind, page_area: area, page_path: location.pathname, transport_type: 'beacon' };
-    bcSend('bc_click', p);
-    if (kind === 'chat') bcSend('bc_chat_open', p);
-    if (kind === 'ai_pulse') bcSend('bc_ai_pulse_click', p);
-    if (kind === 'ai_handoff_plan') bcSend('bc_handoff_plan_click', p);
+    /* bc_click, bc_chat_open, bc_ai_pulse_click and bc_handoff_plan_click come from click-tracking.js (ui-v1).
+       Sending them here too counted every click twice (found Dec 9). Only events that script lacks are sent here. */
     if (kind === 'email' || kind === 'phone') bcSend('bc_contact_click', p);
     if (el.hasAttribute('data-offer')) bcSend('bc_offer_open', { offer: el.getAttribute('data-offer'), page_path: location.pathname });
   }, true);
   document.addEventListener('submit', function (e) {
     var f = e.target; if (!f || f.tagName !== 'FORM') return;
     var t = (location.search.match(/[?&]topic=([a-z-]{1,40})/) || [])[1] || '';
+    /* The contact form counts only after a successful send: it redirects to /contact-thanks, which fires bc_form_submit below. */
+    if (f.classList.contains('bc-contact-form')) { try { sessionStorage.setItem('bc_form_topic', t); sessionStorage.removeItem('bc_form_counted'); } catch (x) {} return; }
     bcSend('bc_form_submit', { form_id: f.id || f.getAttribute('name') || 'form', topic: t, page_path: location.pathname, transport_type: 'beacon' });
   }, true);
+  try {
+    if (/^\/contact-thanks\/?$/.test(location.pathname) && !sessionStorage.getItem('bc_form_counted')) {
+      sessionStorage.setItem('bc_form_counted', '1');
+      bcSend('bc_form_submit', { form_id: 'contact', topic: sessionStorage.getItem('bc_form_topic') || '', page_path: location.pathname, transport_type: 'beacon' });
+    }
+  } catch (x) {}
   document.addEventListener('focusin', function (e) {
     var f = e.target && e.target.form; if (!f || f.__bcStarted) return; f.__bcStarted = 1;
     var t = (location.search.match(/[?&]topic=([a-z-]{1,40})/) || [])[1] || '';
