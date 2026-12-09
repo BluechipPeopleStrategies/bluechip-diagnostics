@@ -77,7 +77,7 @@
   "governance-evaluations": {
     "title": "CAO and Executive Director Evaluations | BlueChip People Strategies",
     "description": "Independent, facilitated evaluations of CAOs and executive directors for Alberta councils and boards, built so the board and the leader both come out stronger.",
-    "shell": "authored"
+    "shell": "standalone"
   },
   "partner-with-bluechip": {
     "title": "Subcontracting Partnerships | BlueChip People Strategies",

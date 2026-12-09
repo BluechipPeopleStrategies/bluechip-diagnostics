@@ -71,7 +71,10 @@ const wordmark = homeWindow.document.querySelector('img.wordmark').getAttribute(
 homeWindow.close();
 const header = `<header class="bc-shell bc-header"><a href="/" aria-label="BlueChip People Strategies, home"><img src="${wordmark}" alt=""> <span>People Strategies</span></a><nav aria-label="Main">${primaryNav}</nav></header>`;
 
+const socialCard = `<meta property="og:image" content="${site}/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${site}/og-image.png">`;
+
 function writePage(slug, html) {
+  if (!html.includes('og:image')) html = html.replace('</head>', socialCard + '\n</head>');
   writeFileSync(join(destination, slug + '.html'), html);
 }
 
