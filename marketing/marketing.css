@@ -648,6 +648,43 @@ body { margin: 0; }
 #bcx .bc-collaboration-flow h3 { margin: 0; font-size: 1.18rem; }
 #bcx .bc-collaboration-flow p { margin: 6px 0 0; color: var(--muted); }
 #bcx .bc-collaboration-flow a { text-underline-offset: 3px; }
+/* "Who you'll work with": a people-centred layered backdrop and a lead-plus-support layout,
+   deliberately unlike the three step cards above it. */
+#bcx .bc-people-backdrop {
+  position: absolute;
+  z-index: -1;
+  inset: -40px -24px -40px;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse 78% 82% at 50% 55%, #000 35%, transparent 100%);
+}
+#bcx .bc-people { padding-bottom: 72px; }
+#bcx .bc-people-backdrop svg { display: block; width: 100%; height: 100%; }
+#bcx .bc-pl-back { fill: rgba(124, 157, 219, .17); }
+#bcx .bc-pl-mid { fill: rgba(124, 157, 219, .13); stroke: rgba(159, 186, 230, .3); stroke-width: 1; }
+#bcx .bc-pl-front { fill: none; stroke: rgba(176, 198, 235, .42); stroke-width: 1.3; }
+#bcx .bc-pl-front .bc-pl-gold { fill: rgba(226, 194, 122, .14); stroke: rgba(226, 194, 122, .7); }
+#bcx .bc-pl-links path { stroke: rgba(226, 194, 122, .3); stroke-width: 1; stroke-dasharray: 2 7; stroke-linecap: round; }
+#bcx .bc-people-flow { grid-template-columns: 1.35fr 1fr 1fr; gap: 0; margin-top: 28px; }
+#bcx .bc-people-flow li {
+  padding: 22px 26px;
+  border-radius: 0;
+  background: none;
+  border-left: 1px solid rgba(159, 186, 230, .22);
+}
+#bcx .bc-people-flow li + li::before { content: none; }
+#bcx .bc-people-flow li:first-child {
+  border-left: 2px solid #e2c27a;
+  border-radius: 0 14px 14px 0;
+  background: linear-gradient(90deg, rgba(8, 16, 34, .34), rgba(8, 16, 34, .08));
+}
+#bcx .bc-people-flow li:first-child h3 { font-size: 1.32rem; }
+#bcx .bc-people-flow li:not(:first-child) {
+  background: linear-gradient(180deg, rgba(8, 16, 34, .2), rgba(8, 16, 34, .04));
+}
+@media (max-width: 640px) {
+  #bcx .bc-people-flow { grid-template-columns: 1fr; }
+  #bcx .bc-people-flow li:first-child { border-radius: 0 14px 14px 0; }
+}
 #bcx .bc-hr-paths .bc-choice {
   border-color: rgba(170, 188, 218, .16);
   background: linear-gradient(145deg, rgba(89, 127, 192, .15), rgba(89, 127, 192, .04));

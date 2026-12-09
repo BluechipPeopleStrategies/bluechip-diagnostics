@@ -161,10 +161,50 @@ body{background:#081426!important}
 
   </section>
 
-  <section class="bc-data-hero" id="why" aria-labelledby="whyh">
-    <div class="bc-data-backdrop" aria-hidden="true"><span class="bc-data-path"></span><span class="bc-data-path"></span><span class="bc-data-path"></span></div>
+  <section class="bc-data-hero bc-people" id="why" aria-labelledby="whyh">
+    <div class="bc-people-backdrop" aria-hidden="true">
+      <svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid slice" focusable="false">
+        <defs>
+          <symbol id="bc-person" viewBox="0 0 100 130" overflow="visible">
+            <circle cx="50" cy="28" r="20"/>
+            <path d="M8 130C8 82 28 62 50 62s42 20 42 68Z"/>
+          </symbol>
+          <filter id="bc-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter>
+          <filter id="bc-soft2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2"/></filter>
+        </defs>
+        <g class="bc-pl-back" filter="url(#bc-soft)">
+          <use width="100" height="130" href="#bc-person" transform="translate(20 128) scale(2.6)"/>
+          <use width="100" height="130" href="#bc-person" transform="translate(300 73) scale(2.9)"/>
+          <use width="100" height="130" href="#bc-person" transform="translate(600 112) scale(2.6)"/>
+          <use width="100" height="130" href="#bc-person" transform="translate(880 81) scale(2.9)"/>
+          <use width="100" height="130" href="#bc-person" transform="translate(1100 154) scale(2.4)"/>
+        </g>
+        <g class="bc-pl-mid" filter="url(#bc-soft2)">
+          <use width="100" height="130" href="#bc-person" transform="translate(110 261) scale(1.5)"/>
+          <use width="100" height="130" href="#bc-person" transform="translate(250 227) scale(1.7)"/>
+          <use width="100" height="130" href="#bc-person" transform="translate(470 274) scale(1.4)"/>
+          <use width="100" height="130" href="#bc-person" transform="translate(690 232) scale(1.6)"/>
+          <use width="100" height="130" href="#bc-person" transform="translate(840 258) scale(1.4)"/>
+          <use width="100" height="130" href="#bc-person" transform="translate(1010 248) scale(1.6)"/>
+        </g>
+        <g class="bc-pl-front">
+          <use width="100" height="130" href="#bc-person" transform="translate(60 316) scale(.8)"/>
+          <use width="100" height="130" href="#bc-person" transform="translate(190 311) scale(.9)"/>
+          <use width="100" height="130" href="#bc-person" transform="translate(330 322) scale(.75)"/>
+          <use width="100" height="130" href="#bc-person" transform="translate(520 311) scale(.9)"/>
+          <use class="bc-pl-gold" width="100" height="130" href="#bc-person" transform="translate(640 298) scale(1)"/>
+          <use width="100" height="130" href="#bc-person" transform="translate(790 324) scale(.8)"/>
+          <use width="100" height="130" href="#bc-person" transform="translate(930 303) scale(.9)"/>
+          <use width="100" height="130" href="#bc-person" transform="translate(1080 322) scale(.75)"/>
+        </g>
+        <g class="bc-pl-links" fill="none">
+          <path d="M100 330C220 250 320 360 380 330S520 250 570 320 690 230 690 300 820 360 840 335 960 250 1000 315 1090 360 1130 335"/>
+          <path d="M240 305C330 220 450 250 560 300"/>
+        </g>
+      </svg>
+    </div>
     <div class="sec-head"><h2 id="whyh">Who you’ll work with</h2></div>
-    <ol class="bc-collaboration-flow" role="list">
+    <ol class="bc-collaboration-flow bc-people-flow" role="list">
       <li><h3>Thomas leads the work</h3><p><a href="/about#founder">Thomas Slifka, founder and principal consultant</a>, is your main contact. He brings municipal HR experience and holds a master’s in coaching from the University of Alberta.</p></li>
       <li><h3>We match expertise to the project</h3><p>When the work calls for it, we draw on people with experience leading municipalities and nonprofits, teaching at post-secondary institutions or supporting trauma-informed work.</p></li>
       <li><h3>You approve who joins</h3><p>We explain what a specialist would contribute and agree with you before they join.</p></li>
