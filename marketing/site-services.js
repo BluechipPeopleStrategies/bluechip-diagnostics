@@ -47,8 +47,16 @@ try { var bcq = location.search.match(/[?&]bc_internal=([01])/); if (bcq) localS
   document.addEventListener('submit', function (e) {
     var f = e.target; if (!f || f.tagName !== 'FORM') return;
     var t = (location.search.match(/[?&]topic=([a-z-]{1,40})/) || [])[1] || '';
+    /* The contact form counts only after a successful send: it redirects to /contact-thanks, which fires bc_form_submit below. */
+    if (f.classList.contains('bc-contact-form')) { try { sessionStorage.setItem('bc_form_topic', t); sessionStorage.removeItem('bc_form_counted'); } catch (x) {} return; }
     bcSend('bc_form_submit', { form_id: f.id || f.getAttribute('name') || 'form', topic: t, page_path: location.pathname, transport_type: 'beacon' });
   }, true);
+  try {
+    if (/^\/contact-thanks\/?$/.test(location.pathname) && !sessionStorage.getItem('bc_form_counted')) {
+      sessionStorage.setItem('bc_form_counted', '1');
+      bcSend('bc_form_submit', { form_id: 'contact', topic: sessionStorage.getItem('bc_form_topic') || '', page_path: location.pathname, transport_type: 'beacon' });
+    }
+  } catch (x) {}
   document.addEventListener('focusin', function (e) {
     var f = e.target && e.target.form; if (!f || f.__bcStarted) return; f.__bcStarted = 1;
     var t = (location.search.match(/[?&]topic=([a-z-]{1,40})/) || [])[1] || '';
