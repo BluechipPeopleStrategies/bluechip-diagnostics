@@ -50,7 +50,7 @@ export async function sendVisitorEmail({ to, subject, html, text }) {
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from, to, subject, html, text, reply_to: 'hello@bluechip-people-strategies.com' }),
+      body: JSON.stringify({ from, to, subject, html, text, reply_to: 'thomas@bluechip-people-strategies.com' }),
     });
     if (!r.ok) { console.error('lead: auto-reply send failed', r.status, await r.text()); return false; }
     return true;

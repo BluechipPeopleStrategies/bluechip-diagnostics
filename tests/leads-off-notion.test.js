@@ -145,7 +145,7 @@ describe('contact form and chat (both post to /api/lead): no Notion row', () => 
     const toVisitor = resendCalls().filter(s => s.to === 'jane@acme.org');
     expect(toVisitor).toHaveLength(1);
     expect(toVisitor[0].subject).toBe("We've got your message");
-    expect(toVisitor[0].reply_to).toBe('hello@bluechip-people-strategies.com');
+    expect(toVisitor[0].reply_to).toBe('thomas@bluechip-people-strategies.com');
     expect(toVisitor[0].html).toContain('Hi Jane,');
     expect(toVisitor[0].html).toContain('#chat');
     expect(toVisitor[0].html).not.toMatch(/—/);
