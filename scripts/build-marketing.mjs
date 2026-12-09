@@ -15,7 +15,7 @@ const navItems = [
   ['/services', 'Services'],
   ['/leadership', 'Leadership'],
   ['/embedded-hr-retainers', 'HR support'],
-  ['/#practical-ai', 'Practical AI'],
+  ['/practical-ai', 'Practical AI'],
   ['/about', 'About'],
   ['/contact', 'Contact'],
 ];

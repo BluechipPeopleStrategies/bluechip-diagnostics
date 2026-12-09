@@ -36,7 +36,7 @@ describe('Cloudflare marketing build', () => {
   });
 
   it('provides the same main navigation and working inquiry links across marketing pages', () => {
-    const expected = ['/services', '/leadership', '/embedded-hr-retainers', '/#practical-ai', '/about', '/contact'];
+    const expected = ['/services', '/leadership', '/embedded-hr-retainers', '/practical-ai', '/about', '/contact'];
     for (const name of ['index', 'services', 'leadership', 'embedded-hr-retainers', 'about', 'workplace-investigations', 'faq']) {
       const doc = page(name);
       const redesigned = ['about', 'embedded-hr-retainers', 'workplace-investigations'].includes(name);
