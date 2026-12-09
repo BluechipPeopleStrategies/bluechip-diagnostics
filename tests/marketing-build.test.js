@@ -342,7 +342,7 @@ describe('Cloudflare marketing build', () => {
     expect(introduction.querySelector('.lead').textContent).toMatch(/workshops and cohort programs.*critical conversations.*prepare successors/);
     expect(introduction.querySelector('.leadership-structure').textContent).toBe('Our organizational design work clarifies who makes decisions and who’s accountable.');
     expect(introduction.querySelector('a.btn').getAttribute('href')).toBe('/contact?topic=leadership-development');
-    expect(introduction.querySelector('.ctas small').textContent).toMatch(/reply within two business days/);
+    expect(introduction.querySelector('.ctas small').textContent).toMatch(/reply within one business day/);
     expect(introduction.querySelector('a[href="#path"]')).toBeTruthy();
     expect(leadership.querySelector('.ladder a[href="/assessments#assessment-scope"]')).toBeTruthy();
   });
@@ -389,7 +389,7 @@ describe('Cloudflare marketing build', () => {
     expect(contact.querySelector('form a[href^="mailto:"]')).toBeTruthy();
     const confirmation = page('contact-thanks');
     expect(confirmation.querySelector('section[aria-labelledby="h1"] a[href="/faq"]')).toBeTruthy();
-    expect(confirmation.querySelector('section[aria-labelledby="h1"]').textContent).toMatch(/reply within two business days/);
+    expect(confirmation.querySelector('section[aria-labelledby="h1"]').textContent).toMatch(/reply within one business day/);
     expect(confirmation.querySelector('a[href*="ai-opportunity-check"]')).toBeNull();
   });
 

@@ -8,7 +8,7 @@ import { safeFirstName } from '../_lib/first-name.js';
 export const AUTO_REPLY_CHAT_URL = 'https://www.bluechip-people-strategies.com/?utm_source=auto-reply&utm_medium=email&utm_campaign=contact-ack#chat';
 export const AUTO_REPLY_SUBJECT = "We've got your message";
 export const AUTO_REPLY_LINES = {
-  thanks: "Thanks for getting in touch. We'll reply within two business days.",
+  thanks: "Thanks for getting in touch. We'll reply within one business day.",
   sooner: 'Need a quicker answer? Chat with Chip on our website and leave your number. We usually text back within a few hours on business days.',
   button: 'Chat with Chip',
   closing: 'We look forward to talking to you.',
