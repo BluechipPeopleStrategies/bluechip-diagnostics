@@ -54,6 +54,7 @@ function basePage(slug, title, description, body, { extraHead = '', beforeBody =
 <meta property="og:description" content="${escape(description)}">
 ${indexing}
 ${extraHead}
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/marketing-assets/marketing.css">
 </head>
 <body>
@@ -156,6 +157,7 @@ function bridgePage(slug, { title, description, destination: target, campaignCon
 mkdirSync(destination, { recursive: true });
 const assets = join(destination, 'marketing-assets');
 cpSync(join(source, 'assets'), assets, { recursive: true });
+cpSync(join(source, 'icons'), destination, { recursive: true });
 for (const file of ['marketing.css', 'bridges.js', 'site-services.js']) {
   cpSync(join(source, file), join(assets, file));
 }
