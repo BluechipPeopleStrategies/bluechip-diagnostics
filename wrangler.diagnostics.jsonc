@@ -5,6 +5,8 @@
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": false,
   "preview_urls": false,
+  // Never let a deploy erase the keys Thomas typed into the dashboard (Dec 9). Same as --keep-vars.
+  "keep_vars": true,
   // Add the 0 14 * * * trigger at cutover, after the Vercel schedule is disabled.
   "assets": {
     "directory": "dist",
