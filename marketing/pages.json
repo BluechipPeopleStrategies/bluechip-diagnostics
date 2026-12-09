@@ -89,5 +89,10 @@
     "description": "Your message has been sent to BlueChip People Strategies.",
     "shell": "authored",
     "noIndex": true
+  },
+  "practical-ai": {
+    "title": "Practical AI and the AI Handoff Plan | BlueChip People Strategies",
+    "description": "Practical AI for leadership teams. Take the free AI Pulse to see where AI might help, then explore a written AI Handoff Plan. People first, AI second.",
+    "shell": "standalone"
   }
 }
